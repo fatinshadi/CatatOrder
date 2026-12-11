@@ -1435,6 +1435,24 @@
   html[lang="zh-Hans"] body, html[lang="ta"] body { line-height: 1.6; }
   html[lang="zh-Hans"] body { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; }
   html[lang="ta"] body { font-family: "Noto Sans Tamil", "Latha", "Nirmala UI", system-ui, sans-serif; }
+
+  /* ---------- Fixes: header, floating button, toasts ---------- */
+  .theme-btn { white-space: nowrap; }
+  @media (max-width: 360px) {
+    .nav-inner { padding-left: 10px; padding-right: 10px; gap: 4px; }
+    .nav-right { gap: 0; }
+    .nav-title { font-size: 1rem; }
+  }
+  @media (max-width: 430px) {
+    /* icon-only on phones so the header never wraps or overflows; the text stays for screen readers */
+    .theme-btn { font-size: 0; width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    .theme-btn::before { content: ""; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--text); background: linear-gradient(90deg, var(--text) 50%, transparent 50%); }
+  }
+  @media (max-width: 899px) {
+    .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+    body:has(#cartBar:not([hidden])) .toast { bottom: calc(150px + env(safe-area-inset-bottom)); }
+    body:has(#cartBar:not([hidden])) .assistant-fab { bottom: calc(150px + env(safe-area-inset-bottom)); }
+  }
 </style>
 </head>
 <body>
@@ -1484,7 +1502,7 @@
 
   <main class="wrap" id="mainContent">
 
-  <div class="tab-page" id="page-today" role="tabpanel" aria-labelledby="tab-today">
+  <div class="tab-page" id="page-today" aria-labelledby="tab-today">
 <!-- Hero -->
     <div class="hero">
       <h1>Catat<span class="grad">Order</span><span class="hero-sparkle" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 18 18"><path d="M9 0 L10.8 7.2 L18 9 L10.8 10.8 L9 18 L7.2 10.8 L0 9 L7.2 7.2 Z" fill="#7B61E8"/></svg></span></h1>
@@ -1539,7 +1557,7 @@
     </section>
 
       </div>
-  <div class="tab-page" id="page-sell" role="tabpanel" aria-labelledby="tab-sell" hidden>
+  <div class="tab-page" id="page-sell" aria-labelledby="tab-sell" hidden>
 <!-- New order -->
     <section class="panel panel-purple reveal" aria-labelledby="newOrderHeading">
       <h2 id="newOrderHeading" data-i18n="order.heading">New order</h2>
@@ -1587,7 +1605,7 @@
 
 
       </div>
-  <div class="tab-page" id="page-orders" role="tabpanel" aria-labelledby="tab-orders" hidden>
+  <div class="tab-page" id="page-orders" aria-labelledby="tab-orders" hidden>
 <!-- Orders -->
     <section class="panel panel-lav reveal" aria-labelledby="ordersHeading">
       <h2 id="ordersHeading" data-i18n="orders.heading">Orders</h2>
@@ -1605,7 +1623,7 @@
       <button class="btn btn-primary" id="copyExcelBtnOrders" style="flex:1;height:48px;" data-i18n="nav.excel">Copy for Excel</button>
     </div>
   </div>
-  <div class="tab-page" id="page-money" role="tabpanel" aria-labelledby="tab-money" hidden>
+  <div class="tab-page" id="page-money" aria-labelledby="tab-money" hidden>
 <!-- Financial summary -->
     <section class="panel panel-white reveal" aria-labelledby="finHeading">
       <h2 id="finHeading" data-i18n="fin.heading">Financial summary</h2>
@@ -1687,7 +1705,7 @@
     </section>
 
   </div>
-  <div class="tab-page" id="page-more" role="tabpanel" aria-labelledby="tab-more" hidden>
+  <div class="tab-page" id="page-more" aria-labelledby="tab-more" hidden>
 <!-- Products -->
     <section class="panel panel-lav reveal" aria-labelledby="prodHeading">
       <h2 id="prodHeading" data-i18n="prod.heading">Products</h2>
@@ -1733,7 +1751,6 @@
             </div>
             <div class="eocq-results" id="eocqResults"></div>
           </div>
-        </div>
         <div class="stock-grid" id="stockGrid"></div>
       </div>
     </section>
@@ -1802,24 +1819,24 @@
     </div>
 
 <nav class="tabbar" id="tabBar" aria-label="Sections">
-    <a href="#today" class="tab-link" id="tab-today" data-tab="today" role="tab">
+    <a href="#today" class="tab-link" id="tab-today" data-tab="today">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <span data-i18n="tab.today">Today</span>
     </a>
-    <a href="#sell" class="tab-link" id="tab-sell" data-tab="sell" role="tab">
+    <a href="#sell" class="tab-link" id="tab-sell" data-tab="sell">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="2" fill="currentColor"/><circle cx="17" cy="20" r="2" fill="currentColor"/><path d="M4 4h2l2.5 12h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span data-i18n="tab.sell">Sell</span>
     </a>
-    <a href="#orders" class="tab-link" id="tab-orders" data-tab="orders" role="tab">
+    <a href="#orders" class="tab-link" id="tab-orders" data-tab="orders">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <span data-i18n="tab.orders">Orders</span>
       <span class="tab-badge" id="ordersBadge" hidden></span>
     </a>
-    <a href="#money" class="tab-link" id="tab-money" data-tab="money" role="tab">
+    <a href="#money" class="tab-link" id="tab-money" data-tab="money">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       <span data-i18n="tab.money">Money</span>
     </a>
-    <a href="#more" class="tab-link" id="tab-more" data-tab="more" role="tab">
+    <a href="#more" class="tab-link" id="tab-more" data-tab="more">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       <span data-i18n="tab.more">More</span>
       <span class="tab-dot" id="moreDot" hidden></span>
@@ -4249,7 +4266,7 @@
       function (root) {
         root.querySelector(".dialog").insertAdjacentHTML("beforeend",
           '<div class="actions">' +
-          '<button class="btn btn-outline" id="dlgNo">Keep</button>' +
+          '<button class="btn btn-outline" id="dlgNo">' + esc(t("del.keep")) + '</button>' +
           '<button class="btn btn-yes" id="dlgYes">Yes, remove</button></div>');
         $("dlgNo").onclick = closeDialog;
         $("dlgYes").onclick = function () {
@@ -4400,7 +4417,7 @@
     });
     return total;
   }
-  function updateTotal() { $("orderTotal").textContent = rm(orderTotal()); }
+  function updateTotal() { $("orderTotal").textContent = rm(orderTotal()); updateCartBar(); }
 
   /* ---------- Sell tab: cart bar, customer chips, same-as-last ---------- */
   function cartCount() {
@@ -4618,8 +4635,8 @@
         function (root) {
           root.querySelector(".dialog").insertAdjacentHTML("beforeend",
             '<div class="actions">' +
-            '<button class="btn btn-outline" id="dlgNo">Go back</button>' +
-            '<button class="btn btn-navy" id="dlgYes">Save anyway</button></div>');
+            '<button class="btn btn-outline" id="dlgNo">' + esc(t("order.bigQty.back")) + '</button>' +
+            '<button class="btn btn-navy" id="dlgYes">' + esc(t("order.bigQty.anyway")) + '</button></div>');
           $("dlgNo").onclick = closeDialog;
           $("dlgYes").onclick = function () { closeDialog(); if (dupToday) dupCheck(); else doSaveOrder(); };
         }
@@ -4632,8 +4649,8 @@
         function (root) {
           root.querySelector(".dialog").insertAdjacentHTML("beforeend",
             '<div class="actions">' +
-            '<button class="btn btn-outline" id="dlgNo">Go back</button>' +
-            '<button class="btn btn-navy" id="dlgYes">Save anyway</button></div>');
+            '<button class="btn btn-outline" id="dlgNo">' + esc(t("order.bigQty.back")) + '</button>' +
+            '<button class="btn btn-navy" id="dlgYes">' + esc(t("order.bigQty.anyway")) + '</button></div>');
           $("dlgNo").onclick = closeDialog;
           $("dlgYes").onclick = function () { closeDialog(); doSaveOrder(); };
         }
@@ -4701,7 +4718,7 @@
       function (root) {
         root.querySelector(".dialog").insertAdjacentHTML("beforeend",
           '<div class="actions">' +
-          '<button class="btn btn-outline" id="dlgNo">Keep</button>' +
+          '<button class="btn btn-outline" id="dlgNo">' + esc(t("del.keep")) + '</button>' +
           '<button class="btn btn-yes" id="dlgYes">' + t("del.confirm") + '</button></div>');
         $("dlgNo").onclick = closeDialog;
         $("dlgYes").onclick = function () {
@@ -4758,7 +4775,7 @@
           function (root) {
             root.querySelector(".dialog").insertAdjacentHTML("beforeend",
               '<div class="actions">' +
-              '<button class="btn btn-outline" id="dlgNo">Keep</button>' +
+              '<button class="btn btn-outline" id="dlgNo">' + esc(t("del.keep")) + '</button>' +
               '<button class="btn btn-yes" id="dlgYes">' + t("trash.purge.confirm") + '</button></div>');
             $("dlgNo").onclick = closeDialog;
             $("dlgYes").onclick = function () { closeDialog(); purgeTrashForever(no); };
@@ -4823,7 +4840,7 @@
       function (root) {
         root.querySelector(".dialog").insertAdjacentHTML("beforeend",
           '<div class="actions">' +
-          '<button class="btn btn-outline" id="dlgNo">Keep</button>' +
+          '<button class="btn btn-outline" id="dlgNo">' + esc(t("del.keep")) + '</button>' +
           '<button class="btn btn-yes" id="dlgYes">' + t("del.confirm") + '</button></div>');
         $("dlgNo").onclick = closeDialog;
         $("dlgYes").onclick = function () {
@@ -6064,7 +6081,7 @@
             function (root2) {
               root2.querySelector(".dialog").insertAdjacentHTML("beforeend",
                 '<div class="actions">' +
-                '<button class="btn btn-outline" id="dlgNo">Keep</button>' +
+                '<button class="btn btn-outline" id="dlgNo">' + esc(t("del.keep")) + '</button>' +
                 '<button class="btn btn-yes" id="dlgYes">' + t("corrupt.fresh.confirm") + '</button></div>');
               $("dlgNo").onclick = closeDialog;
               $("dlgYes").onclick = function () {
@@ -6724,7 +6741,7 @@
     menu.innerHTML = LANGS.map(function (l) {
       var current = l.code === lang;
       var active = l.enabled;
-      return '<button type="button" role="menuitem' + (active ? "" : "itemradio") + '" lang="' +
+      return '<button type="button" role="menuitemradio" aria-checked="' + (current ? "true" : "false") + '" lang="' +
         (l.code === "ms-MY" ? "ms" : (l.code === "zh-Hans-MY" ? "zh-Hans" : (l.code === "ta-MY" ? "ta" : "en"))) + '"' +
         (active ? ' data-lang="' + l.code + '"' : " disabled") +
         (current ? ' class="lang-current" aria-current="true"' : "") + '>' +

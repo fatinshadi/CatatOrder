@@ -1,6 +1,6 @@
 # Accessibility — CatatOrder
 
-CatatOrder aims to meet **WCAG 2.2 Level AA**. If something is hard to use, please tell me at [GitHub issues/contact — placeholder] and I will try to fix it.
+CatatOrder aims to meet **WCAG 2.2 Level AA**. If something is hard to use, please report it in the [GitHub issues](https://github.com/fatinshadi/CatatOrder/issues).
 
 ## What was checked
 
@@ -18,6 +18,6 @@ CatatOrder aims to meet **WCAG 2.2 Level AA**. If something is hard to use, plea
 ## Known gaps
 
 - The file inputs ("Attach proof", "Restore backup") are hidden and triggered by button clicks — works with keyboard and most screen readers, but the OS picker itself is outside the app's control.
-- The "Terms" and "Accessibility" dialogs link to contact details that are placeholders until real links are added.
+- The "Terms" and "Accessibility" dialogs link to the project's GitHub profile for contact and feedback.
 - Automated contrast checks were done on the main colour pairs by hand calculation, not with a full audit tool; a targeted run with axe or Lighthouse is recommended before final submission.
 - The service worker page (offline mode) was not separately tested with a screen reader.

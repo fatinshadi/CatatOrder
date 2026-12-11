@@ -10,21 +10,21 @@ CatatOrder started as an entry for the ILMUcode Jom Bina hackathon. I missed the
 <!-- TODO: add a screenshot here -->
 **Screenshot:** <img width="1300" height="760" alt="catatorder landing page" src="https://github.com/user-attachments/assets/640f7174-4a1e-423f-af85-579572e4a807" />
 
-
+**Repository:** [github.com/fatinshadi/CatatOrder](https://github.com/fatinshadi/CatatOrder)
 
 ## Features
 
-- Product list with prices (RM) — add and remove products
-- New order form with tap-to-add tiles, +/− buttons and a type-any-number field for bulk orders
-- Live order total, "Already paid" checkbox, and validation before saving
-- Orders list with Paid/Unpaid tags, delete with undo, and a 30-day Recently deleted bin
-- Plain-text receipt with Copy, Save as image, Save as PDF and Share (WhatsApp) options
-- Payment proof attachments (photos and PDFs), compressed and stored on the device
-- Dashboard with order count, total paid and total unpaid
-- "What to prepare" summary of total quantities per product
-- Copy all orders as tab-separated text for Excel or Google Sheets
+- Five simple tabs: Today, Sell, Orders, Money and More
+- Four languages: English, Bahasa Melayu, Chinese and Tamil
+- Tap-to-add product tiles with a type-any-number field for bulk orders, plus a bottom bar that always shows the running total
+- Orders list with search, Paid/Unpaid filters, delete with undo and a 30-day Recently deleted bin
+- Receipts as text, image or PDF, and sharing to WhatsApp, in the language you choose
+- Payment proof attachments (photos and PDFs), compressed and kept on the device
+- Expenses, financial summary and a "What to prepare" list
+- Copy all records as tab-separated text for Excel or Google Sheets
 - Backup download and safe restore (with a safety copy before restoring)
-- Privacy notice, Terms, offline support and a service worker
+- Accessibility menu (reduce motion, larger text, high contrast, dark mode)
+- Works offline, with a small on-device helper that answers questions about your sales
 
 ## How to use it
 
@@ -38,11 +38,11 @@ All data (orders, products and attachments) is stored in your browser — localS
 
 ## Privacy
 
-Data stays on this device only. The app sends nothing to a server — no analytics, no tracking, no cookies. Anyone who can open the browser can see the orders, so keep your device locked.
+Data stays on this device only. The app sends nothing to a server — no analytics, no tracking, no cookies. The only outside request is the Poppins font from Google Fonts. Anyone who can open the browser can see the orders, so keep your device locked.
 
 ## Accessibility
 
-CatatOrder aims to meet WCAG 2.2 Level AA. If something is hard to use, please tell me at [GitHub issues/contact — placeholder] and I will try to fix it. See [ACCESSIBILITY.md](ACCESSIBILITY.md) for what was checked and known gaps.
+CatatOrder aims to meet WCAG 2.2 Level AA. If something is hard to use, please report it in the [GitHub issues](https://github.com/fatinshadi/CatatOrder/issues). See [ACCESSIBILITY.md](ACCESSIBILITY.md) for what was checked and known gaps.
 
 ## Credits
 
