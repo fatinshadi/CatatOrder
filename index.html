@@ -1316,6 +1316,16 @@
   .theme-btn[aria-pressed="true"] { color: var(--text); }
   .theme-btn[aria-pressed="false"] { color: var(--muted); }
 
+
+  /* ---------- Burger menu toggle for the nav ---------- */
+  #navHideIcon line { transition: transform .25s ease, opacity .2s ease; }
+  html[data-reduce-motion] #navHideIcon line { transition: none; }
+  /* open state: top line slides right, middle shortens (hamburger look) */
+  #navHideIcon line:nth-child(2) { }
+  html.nav-hidden #navHideIcon line:nth-child(1) { transform: translateX(2px); }
+  html.nav-hidden #navHideIcon line:nth-child(2) { transform: translateX(4px); opacity: .55; }
+  html.nav-hidden #navHideIcon line:nth-child(3) { transform: translateX(2px); }
+
   /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -1441,7 +1451,11 @@
           </div>
         </div>
         <button class="theme-btn" id="themeBtn" title="Toggle dark mode" data-i18n-title="nav.theme.dark">Dark mode</button>
-        <button class="theme-btn" id="navHideBtn" title="Show or hide the navigation bar" data-i18n-title="nav.hideNav" aria-pressed="true" aria-label="Show or hide the navigation bar">Hide nav</button>
+        <button class="icon-btn" id="navHideBtn" aria-pressed="true" aria-expanded="true" aria-controls="tabBar" title="Show or hide the navigation bar" data-i18n-title="nav.hideNav" aria-label="Show or hide the navigation bar">
+          <svg id="navHideIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
       </div>
     </div>
   </nav>
@@ -6643,8 +6657,10 @@
     document.documentElement.classList.toggle("nav-hidden", hidden);
     var btn = $("navHideBtn");
     btn.setAttribute("aria-pressed", String(!hidden));
-    btn.textContent = hidden ? t("nav.showNav") : t("nav.hideNav");
-    btn.setAttribute("title", hidden ? t("nav.showNav") : t("nav.hideNav"));
+    btn.setAttribute("aria-expanded", String(!hidden));
+    var label = hidden ? t("nav.showNav") : t("nav.hideNav");
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
   }
   $("navHideBtn").addEventListener("click", function () {
     var hidden = localStorage.getItem(LS_NAVHIDE) === "1";
