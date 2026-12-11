@@ -1118,6 +1118,111 @@
   /* 12. Hero glow: slightly stronger in light */
   .hero::before { background: radial-gradient(closest-side, rgba(106, 80, 214, 0.18), transparent); }
 
+
+  /* ---------- Floating assistant (on-device, rule-based) ---------- */
+  .assistant-fab {
+    position: fixed;
+    right: 16px; bottom: calc(78px + env(safe-area-inset-bottom));
+    width: 56px; height: 56px; min-height: 56px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #6A50D6, #14196B);
+    color: #fff;
+    border: none;
+    box-shadow: 0 6px 20px rgba(106, 80, 214, 0.45);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 160;
+    transition: transform .15s ease;
+  }
+  .assistant-fab:active { transform: scale(.94); }
+  [data-theme="dark"] .assistant-fab { background: linear-gradient(135deg, #A693F5, #6A50D6); }
+  @media (min-width: 900px) {
+    .assistant-fab { bottom: 24px; right: 24px; }
+  }
+  .assistant-panel {
+    position: fixed;
+    right: 12px; bottom: calc(146px + env(safe-area-inset-bottom));
+    width: min(360px, calc(100vw - 24px));
+    max-height: min(520px, 70vh);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(20, 16, 40, 0.22);
+    z-index: 165;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  @media (min-width: 900px) { .assistant-panel { bottom: 92px; right: 24px; } }
+  .assistant-panel[hidden] { display: none; }
+  .assistant-head {
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .assistant-head .a-icon {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--purple-soft); color: var(--purple);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .assistant-head h3 { margin: 0; font-size: 0.9375rem; font-weight: 600; }
+  .assistant-head .a-sub { font-size: 0.75rem; color: var(--muted); }
+  .assistant-head .a-close {
+    margin-left: auto; background: none; border: none;
+    color: var(--muted); min-width: 44px; min-height: 44px;
+    font-size: 1.2rem; cursor: pointer; border-radius: 10px;
+  }
+  .assistant-body {
+    overflow-y: auto; padding: 12px 16px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .assistant-msg {
+    max-width: 88%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.875rem; line-height: 1.5;
+  }
+  .assistant-msg.bot {
+    background: var(--grey-pill);
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+  }
+  .assistant-msg.user {
+    background: var(--purple);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+    align-self: flex-end;
+  }
+  .assistant-msg .a-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .assistant-msg .a-links button {
+    background: var(--card); border: 1px solid var(--purple);
+    color: var(--purple);
+    border-radius: 999px; padding: 6px 14px; min-height: 38px;
+    font-family: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer;
+  }
+  .assistant-chips { padding: 8px 12px 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .assistant-chips button {
+    background: var(--grey-pill); color: var(--body);
+    border: none; border-radius: 999px;
+    padding: 7px 12px; min-height: 36px;
+    font-family: inherit; font-size: 0.75rem; font-weight: 500; cursor: pointer;
+  }
+  .assistant-chips button:hover { background: var(--purple-soft); color: var(--purple); }
+  .assistant-input {
+    display: flex; gap: 8px; padding: 10px 12px 12px;
+    border-top: 1px solid var(--line);
+  }
+  .assistant-input input {
+    flex: 1; padding: 10px 14px; font-size: 0.875rem; font-family: inherit;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--bg); color: var(--text); min-width: 0;
+  }
+  .assistant-input button {
+    width: 44px; height: 44px; min-height: 44px; border-radius: 999px;
+    background: var(--purple); color: #fff; border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+  }
+  html[data-reduce-motion] .assistant-fab, html[data-reduce-motion] .assistant-panel { transition: none; }
+
   /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -1623,6 +1728,36 @@
   <p class="welcome-footer-note" data-i18n="landing.note">Free and open source. Built by a student seller, for student sellers.</p>
 </div>
 
+
+<!-- Floating assistant (on-device, rule-based; nothing leaves the device) -->
+<button class="assistant-fab" id="assistantFab" aria-label="Open assistant" title="Assistant" hidden>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 2a7 7 0 0 1 7 7v1h1a2 2 0 0 1 0 4h-1v3a2 2 0 0 1-2 2H9a7 7 0 0 1-7-7v-3a7 7 0 0 1 7-7z"/>
+    <circle cx="9.5" cy="11" r="1" fill="currentColor"/><circle cx="14.5" cy="11" r="1" fill="currentColor"/>
+    <path d="M9 15h6"/>
+  </svg>
+</button>
+<div class="assistant-panel" id="assistantPanel" role="dialog" aria-modal="false" aria-labelledby="assistantTitle" hidden>
+  <div class="assistant-head">
+    <span class="a-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7v1h1a2 2 0 0 1 0 4h-1v3a2 2 0 0 1-2 2H9a7 7 0 0 1-7-7v-3a7 7 0 0 1 7-7z"/><path d="M9 15h6"/></svg>
+    </span>
+    <div>
+      <h3 id="assistantTitle" data-i18n="ai.name">Assistant</h3>
+      <div class="a-sub" data-i18n="ai.tagline">On-device helper · private</div>
+    </div>
+    <button class="a-close" id="assistantClose" aria-label="Close assistant" data-i18n-aria="ai.close">×</button>
+  </div>
+  <div class="assistant-body" id="assistantBody" aria-live="polite"></div>
+  <div class="assistant-chips" id="assistantChips"></div>
+  <form class="assistant-input" id="assistantForm">
+    <input type="text" id="assistantInput" maxlength="100" autocomplete="off" data-i18n-ph="ai.placeholder" aria-label="Ask the assistant">
+    <button type="submit" id="assistantSend" aria-label="Send">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+    </button>
+  </form>
+</div>
+
 <div id="dialogRoot"></div>
 <div id="printArea"></div>
 <div id="srLive" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;"></div>
@@ -2119,6 +2254,39 @@
       "storage.ok": "OK",
       "lang.menuTitle": "Language",
       "lang.comingSoon": "Coming soon",
+
+      "ai.name": "Assistant",
+      "ai.tagline": "On-device helper · private",
+      "ai.close": "Close assistant",
+      "ai.placeholder": "Ask me anything…",
+      "ai.greeting": "Hi! I can answer questions about your sales, expenses and orders, or show you around. Tap a suggestion or type below.",
+      "ai.dontknow": "I'm not sure about that one. I answer best about money, orders, receipts and backups — or tap for examples.",
+      "ai.askExamples": "Show examples",
+      "ai.ctx.unpaid": "You have {n} unpaid order(s). Want to send reminders?",
+      "ai.ctx.backup": "It's been a while since your last backup. Keep a copy safe?",
+      "ai.goOrders": "Go to Orders",
+      "ai.goSell": "Go to Sell",
+      "ai.goMoney": "Go to Money",
+      "ai.backupNow": "Backup now",
+      "ai.ans.profit": "Sales {rev} − expenses {exp} = net profit {net}. Open Money for the full breakdown.",
+      "ai.ans.unpaid": "{n} unpaid order(s) totalling {total}. The Orders tab lets you remind them with one tap.",
+      "ai.ans.unpaid.none": "No unpaid orders — everything is collected. Nice!",
+      "ai.ans.best": "Your best seller is {name} with {qty} sold.",
+      "ai.ans.best.none": "Save an order first, then I can tell you your best seller.",
+      "ai.ans.today": "{n} order(s) today totalling {total}.",
+      "ai.ans.backup": "Backup lives in More → Backup. It downloads one file with everything — orders, expenses and photos.",
+      "ai.ans.receipt": "Open any order and tap Receipt. You can copy the text, save it as an image or PDF, or share it straight to WhatsApp.",
+      "ai.ans.share": "In the receipt dialog, tap Share (phones) or Copy text, then paste in WhatsApp. You can even send the receipt in a different language.",
+      "ai.ans.excel": "Money tab → Copy for Excel pastes a full ledger into Excel or Google Sheets. Export records also gives an income statement.",
+      "ai.ans.neworder": "Tap a product to start, add the customer, then hit Save. I can take you there.",
+      "ai.ans.language": "Tap the globe in the header — English, Bahasa Melayu, 中文 and தமிழ் are all available.",
+      "ai.ans.offline": "Yes! The app works fully offline. Your data lives on this device, and the page is cached for when you have no signal.",
+      "ai.ans.privacy": "Everything stays on your device — names, orders, photos. Nothing is sent to any server. Tap Privacy in the footer for the full statement.",
+      "ai.q.profit": "What's my profit?",
+      "ai.q.unpaid": "Who hasn't paid?",
+      "ai.q.best": "Best seller?",
+      "ai.q.backup": "How do I back up?",
+      "ai.q.neworder": "New order",
       "lang.changed": "Language set to English."
     },
 "ms-MY": {
@@ -2486,6 +2654,39 @@
       "storage.ok": "OK",
       "lang.menuTitle": "Bahasa",
       "lang.comingSoon": "Akan datang",
+
+      "ai.name": "Pembantu",
+      "ai.tagline": "Pembantu peranti · peribadi",
+      "ai.close": "Tutup pembantu",
+      "ai.placeholder": "Tanya saya apa-apa…",
+      "ai.greeting": "Hai! Saya boleh jawab soalan tentang jualan, perbelanjaan dan order anda, atau tunjukkan jalan. Tap cadangan atau taip di bawah.",
+      "ai.dontknow": "Saya tak pasti untuk itu. Saya paling pandai pasal wang, order, resit dan backup — atau tap untuk contoh.",
+      "ai.askExamples": "Tunjuk contoh",
+      "ai.ctx.unpaid": "Ada {n} order belum bayar. Nak hantar peringatan?",
+      "ai.ctx.backup": "Dah lama tak backup. Nak simpan salinan?",
+      "ai.goOrders": "Pergi ke Order",
+      "ai.goSell": "Pergi ke Jual",
+      "ai.goMoney": "Pergi ke Wang",
+      "ai.backupNow": "Backup sekarang",
+      "ai.ans.profit": "Jualan {rev} − perbelanjaan {exp} = untung bersih {net}. Buka Wang untuk pecahan penuh.",
+      "ai.ans.unpaid": "{n} order belum bayar, jumlah {total}. Tab Order boleh remind mereka dengan satu tap.",
+      "ai.ans.unpaid.none": "Tiada order belum bayar — semua dah terkumpul. Bagus!",
+      "ai.ans.best": "Produk terlaris anda ialah {name} dengan {qty} terjual.",
+      "ai.ans.best.none": "Simpan satu order dulu, lepas tu saya boleh beritahu produk terlaris.",
+      "ai.ans.today": "{n} order hari ini, jumlah {total}.",
+      "ai.ans.backup": "Backup ada di Lagi → Backup. Ia muat turun satu fail dengan segalanya — order, perbelanjaan dan gambar.",
+      "ai.ans.receipt": "Buka mana-mana order dan tap Resit. Boleh copy teks, simpan sebagai imej atau PDF, atau kongsi terus ke WhatsApp.",
+      "ai.ans.share": "Dalam dialog resit, tap Kongsi ( telefon ) atau Copy teks, lepas tu paste dalam WhatsApp. Resit pun boleh hantar dalam bahasa lain.",
+      "ai.ans.excel": "Tab Wang → Copy untuk Excel paste ledger penuh ke Excel atau Google Sheets. Eksport rekod ada penyata pendapatan sekali.",
+      "ai.ans.neworder": "Tap produk untuk mula, isi pelanggan, lepas tu Simpan. Saya boleh bawa ke sana.",
+      "ai.ans.language": "Tap globe di header — Bahasa Melayu, English, 中文 dan தமிழ் semuanya ada.",
+      "ai.ans.offline": "Boleh! App berfungsi sepenuhnya offline. Data anda ada di peranti ini, dan halaman dicache bila tiada isyarat.",
+      "ai.ans.privacy": "Semua kekal di peranti anda — nama, order, gambar. Tiada apa dihantar ke pelayan. Tap Privasi di footer untuk penyata penuh.",
+      "ai.q.profit": "Berapa untung saya?",
+      "ai.q.unpaid": "Siapa belum bayar?",
+      "ai.q.best": "Produk terlaris?",
+      "ai.q.backup": "Macam mana nak backup?",
+      "ai.q.neworder": "Order baharu",
       "lang.changed": "Bahasa ditetapkan ke Bahasa Melayu."
     },
 "zh-Hans-MY": {
@@ -2853,6 +3054,39 @@
       "storage.ok": "好",
       "lang.menuTitle": "语言",
       "lang.comingSoon": "即将推出",
+
+      "ai.name": "助手",
+      "ai.tagline": "本机助手 · 隐私",
+      "ai.close": "关闭助手",
+      "ai.placeholder": "问我任何问题…",
+      "ai.greeting": "你好！我可以回答关于销售、开支和订单的问题，也可以带你熟悉功能。点建议或直接输入。",
+      "ai.dontknow": "这个我不太确定。金额、订单、收据和备份我最擅长 — 点一下看例子。",
+      "ai.askExamples": "看例子",
+      "ai.ctx.unpaid": "有 {n} 笔订单未付款。要发提醒吗？",
+      "ai.ctx.backup": "有一段时间没备份了。要保存一份吗？",
+      "ai.goOrders": "去订单",
+      "ai.goSell": "去开单",
+      "ai.goMoney": "去账目",
+      "ai.backupNow": "立即备份",
+      "ai.ans.profit": "销售 {rev} − 开支 {exp} = 净利润 {net}。打开账目看完整明细。",
+      "ai.ans.unpaid": "{n} 笔订单未付款，共 {total}。订单页可以一键提醒。",
+      "ai.ans.unpaid.none": "没有未付款订单 — 全部收齐了，不错！",
+      "ai.ans.best": "你的最畅销产品是 {name}，卖了 {qty} 件。",
+      "ai.ans.best.none": "先保存一笔订单，我就能告诉你最畅销产品。",
+      "ai.ans.today": "今天有 {n} 笔订单，共 {total}。",
+      "ai.ans.backup": "备份在 更多 → 备份。会下载一个包含所有内容的文件 — 订单、开支和照片。",
+      "ai.ans.receipt": "打开任意订单，点收据。可以复制文字、存成图片或 PDF，或直接分享到 WhatsApp。",
+      "ai.ans.share": "在收据窗口点分享（手机）或复制文字，然后贴到 WhatsApp。收据还可以换成别的语言发送。",
+      "ai.ans.excel": "账目页 → 复制到 Excel 可把完整账目贴进 Excel 或 Google 表格。导出记录还有损益表。",
+      "ai.ans.neworder": "点产品开始，填顾客，然后保存。我可以带你过去。",
+      "ai.ans.language": "点顶栏的地球 — 中文、English、Bahasa Melayu 和 தமிழ் 都有。",
+      "ai.ans.offline": "可以！应用完全离线可用。数据就在这台设备上，没信号时页面也有缓存。",
+      "ai.ans.privacy": "一切都在你的设备上 — 姓名、订单、照片。不会传到任何服务器。点页脚的隐私看完整说明。",
+      "ai.q.profit": "我赚了多少？",
+      "ai.q.unpaid": "谁还没付款？",
+      "ai.q.best": "最畅销产品？",
+      "ai.q.backup": "怎么备份？",
+      "ai.q.neworder": "新订单",
       "lang.changed": "语言已切换为中文。"
     },
 "ta-MY": {
@@ -3220,6 +3454,39 @@
       "storage.ok": "சரி",
       "lang.menuTitle": "மொழி",
       "lang.comingSoon": "விரைவில்",
+
+      "ai.name": "உதவியாளர்",
+      "ai.tagline": "சாதன உதவியாளர் · தனிப்பட்டது",
+      "ai.close": "உதவியாளரை மூடு",
+      "ai.placeholder": "எதையும் கேளுங்கள்…",
+      "ai.greeting": "வணக்கம்! விற்பனை, செலவு மற்றும் ஆர்டர்கள் பற்றி கேள்விகளுக்கு பதில் சொல்வேன், அல்லது வழிகாட்டுவேன். பரிந்துரையை தட்டவும் அல்லது கீழே தட்டச்சு செய்யவும்.",
+      "ai.dontknow": "அது எனக்குத் தெரியவில்லை. பணம், ஆர்டர், ரசீது, பேக்கப் பற்றி நான் நன்றாக பதில் சொல்வேன் — உதாரணங்களுக்கு தட்டவும்.",
+      "ai.askExamples": "உதாரணங்கள்",
+      "ai.ctx.unpaid": "{n} ஆர்டர்கள் பணம் செலுத்தப்படவில்லை. நினைவூட்டல் அனுப்பலாமா?",
+      "ai.ctx.backup": "பேக்கப் எடுத்தது நாட்கள் ஆகிவிட்டது. ஒரு நகல் வைக்கவா?",
+      "ai.goOrders": "ஆர்டர்களுக்கு செல்",
+      "ai.goSell": "விற்பனைக்கு செல்",
+      "ai.goMoney": "பணத்திற்கு செல்",
+      "ai.backupNow": "இப்போதே பேக்கப்",
+      "ai.ans.profit": "விற்பனை {rev} − செலவு {exp} = நிகர லாபம் {net}. முழு விவரத்திற்கு பணம் திறக்கவும்.",
+      "ai.ans.unpaid": "{n} ஆர்டர்கள் பணம் செலுத்தப்படவில்லை, மொத்தம் {total}. ஆர்டர் பக்கத்தில் ஒரு தட்டலில் நினைவூட்டலாம்.",
+      "ai.ans.unpaid.none": "பணம் செலுத்தப்படாத ஆர்டர்கள் இல்லை — எல்லாம் வசூலாகிவிட்டது!",
+      "ai.ans.best": "உங்கள் நல்ல விற்பனை {name}, {qty} விற்றது.",
+      "ai.ans.best.none": "முதலில் ஒரு ஆர்டர் சேமியுங்கள், பிறகு நல்ல விற்பனையை சொல்வேன்.",
+      "ai.ans.today": "இன்று {n} ஆர்டர்கள், மொத்தம் {total}.",
+      "ai.ans.backup": "பேக்கப் மேலும் → பேக்கப் இல் உள்ளது. எல்லாம் ஒரே கோப்பாக பதிவிறக்கும் — ஆர்டர், செலவு, படங்கள்.",
+      "ai.ans.receipt": "எந்த ஆர்டரையும் திறந்து ரசீது தட்டவும். உரை காப்பி, படம்/PDF ஆக சேமி, அல்லது WhatsApp-க்கு பங்கிடலாம்.",
+      "ai.ans.share": "ரசீது சாளரத்தில் பங்கிடு (மொபைல்) அல்லது உரை காப்பி செய்து WhatsApp-இல் ஒட்டவும். வேறு மொழியிலும் ரசீது அனுப்பலாம்.",
+      "ai.ans.excel": "பணம் பக்கம் → Excel-க்கு காப்பி முழு கணக்கை Excel அல்லது Google Sheets-இல் ஒட்டும். ஏற்றுமதி பதிவுகளில் வருவாய் அறிக்கையும் உண்டு.",
+      "ai.ans.neworder": "தயாரிப்பை தட்டி தொடங்கவும், வாடிக்கையாளரை நிரப்பி சேமிக்கவும். அங்கே கூட்டிச் செல்லலாம்.",
+      "ai.ans.language": "மேலே கோளத்தை தட்டவும் — தமிழ், English, Bahasa Melayu, 中文 எல்லாம் உண்டு.",
+      "ai.ans.offline": "முடியும்! ஆப் முழுவதும் ஆஃப்லைனில் வேலை செய்யும். தரவு இந்த சாதனத்திலேயே, சிக்னல் இல்லாதபோதும் பக்கம் கேச் ஆகியிருக்கும்.",
+      "ai.ans.privacy": "எல்லாம் உங்கள் சாதனத்திலேயே — பெயர், ஆர்டர், படங்கள். எதுவும் சேவையகத்திற்கு போகாது. முழு விவரம் பாத தனியுரிமையில்.",
+      "ai.q.profit": "எனது லாபம்?",
+      "ai.q.unpaid": "யார் பணம் கட்டவில்லை?",
+      "ai.q.best": "நல்ல விற்பனை?",
+      "ai.q.backup": "பேக்கப் எப்படி?",
+      "ai.q.neworder": "புதிய ஆர்டர்",
       "lang.changed": "மொழி தமிழாக மாற்றப்பட்டது."
     }
   };
@@ -5384,6 +5651,7 @@
       el.hidden = true;
       el.remove();
       firstUseNotice();
+      $("assistantFab").hidden = false;
     };
     $("welcomeGithubBtn").onclick = function () {
       window.open("https://github.com/fatinshadi/catatorder", "_blank", "noopener,noreferrer");
@@ -5593,6 +5861,184 @@
     }
   }
 
+  /* ---------- Floating assistant (rule-based, on-device) ---------- */
+  // Shows the FAB once the welcome is dismissed so new users aren't overwhelmed.
+  var assistantOpen = false;
+
+  function aMsg(text, links) {
+    var body = $("assistantBody");
+    var div = document.createElement("div");
+    div.className = "assistant-msg bot";
+    div.textContent = text;
+    if (links && links.length) {
+      var wrap = document.createElement("div");
+      wrap.className = "a-links";
+      links.forEach(function (l) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = l.label;
+        b.addEventListener("click", l.fn);
+        wrap.appendChild(b);
+      });
+      div.appendChild(wrap);
+    }
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+  }
+  function aUserMsg(text) {
+    var body = $("assistantBody");
+    var div = document.createElement("div");
+    div.className = "assistant-msg user";
+    div.textContent = text;
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function aGreeting() {
+    var unpaid = orders.filter(function (o) { return !o.paid; }).length;
+    var lastBackup = null;
+    try { lastBackup = localStorage.getItem(LS_LAST_BACKUP); } catch (e) {}
+    var backupOld = !lastBackup || (Date.now() - new Date(lastBackup).getTime() > 3 * 86400000);
+    aMsg(t("ai.greeting"));
+    if (unpaid > 0) {
+      aMsg(t("ai.ctx.unpaid", { n: unpaid }), [{
+        label: t("ai.goOrders"),
+        fn: function () { location.hash = "orders"; }
+      }]);
+    }
+    if (backupOld && orders.length) {
+      aMsg(t("ai.ctx.backup"), [{
+        label: t("ai.backupNow"),
+        fn: function () { downloadBackup(); }
+      }]);
+    }
+  }
+
+  // quick-answer engine: keyword match across enabled languages
+  function aAnswer(q) {
+    var text = q.toLowerCase();
+    var has = function () {
+      for (var i = 0; i < arguments.length; i++) if (text.indexOf(arguments[i]) !== -1) return true;
+      return false;
+    };
+
+    // --- data answers (computed live from your real data) ---
+    if (has("profit", "untung", "利润", "赚", "盈利", "லாபம்", "லாப")) {
+      var rev = 0, exp = 0;
+      orders.forEach(function (o) { rev += o.total; });
+      expenses.forEach(function (e) { exp += e.amount; });
+      return { text: t("ai.ans.profit", { rev: rm(rev), exp: rm(exp), net: rm(rev - exp) }), links: [
+        { label: t("ai.goMoney"), fn: function () { location.hash = "money"; } }
+      ]};
+    }
+    if (has("unpaid", "paid", "pay", "owe", "bayar", "collect", "belum", "未付款", "付款", "收款", "செலுத்தப்படவில்ல")) {
+      var unpaid = orders.filter(function (o) { return !o.paid; });
+      var tot = 0;
+      unpaid.forEach(function (o) { tot += o.total; });
+      return { text: unpaid.length
+          ? t("ai.ans.unpaid", { n: unpaid.length, total: rm(tot) })
+          : t("ai.ans.unpaid.none"), links: [
+        { label: t("ai.goOrders"), fn: function () { location.hash = "orders"; } }
+      ]};
+    }
+    if (has("best", "popular", "top", "terlaris", "terbaik", "最好", "最多", "அதிக")) {
+      var sold = {};
+      orders.forEach(function (o) { o.items.forEach(function (it) { sold[it.name] = (sold[it.name] || 0) + it.qty; }); });
+      var names = Object.keys(sold);
+      if (!names.length) return { text: t("ai.ans.best.none") };
+      names.sort(function (a, b) { return sold[b] - sold[a]; });
+      var top = names[0];
+      return { text: t("ai.ans.best", { name: top, qty: sold[top] }) };
+    }
+    if (has("today", "hari ini", "今天", "今日", "இன்றைய")) {
+      var st = 0, oc = 0;
+      orders.forEach(function (o) { if (isToday(o.date)) { st += o.total; oc++; } });
+      return { text: t("ai.ans.today", { n: oc, total: rm(st) }) };
+    }
+    if (has("backup", "备份", "பேக்கப்")) {
+      return { text: t("ai.ans.backup"), links: [
+        { label: t("ai.backupNow"), fn: function () { downloadBackup(); } }
+      ]};
+    }
+
+    // --- help topics ---
+    if (has("receipt", "resit", "收据", "ரசீது")) {
+      return { text: t("ai.ans.receipt") };
+    }
+    if (has("share", "whatsapp", "kongsi", "分享", "பங்கிடு")) {
+      return { text: t("ai.ans.share") };
+    }
+    if (has("excel", "sheet", "export", "eksport", "导出", "ஏற்றுமதி")) {
+      return { text: t("ai.ans.excel"), links: [
+        { label: t("ai.goMoney"), fn: function () { location.hash = "money"; } }
+      ]};
+    }
+    if (has("new order", "order baru", "开单", "新订单", "புதிய ஆர்டர்")) {
+      return { text: t("ai.ans.neworder"), links: [
+        { label: t("ai.goSell"), fn: function () { location.hash = "sell"; } }
+      ]};
+    }
+    if (has("language", "bahasa", "语言", "மொழி")) {
+      return { text: t("ai.ans.language") };
+    }
+    if (has("offline", "signal", "离线", "ஆஃப்லைன்")) {
+      return { text: t("ai.ans.offline") };
+    }
+    if (has("privacy", "data", "privasi", "隐私", "தனியுரிமை")) {
+      return { text: t("ai.ans.privacy") };
+    }
+
+    return null;
+  }
+
+  function aSubmit(text) {
+    if (!text.trim()) return;
+    aUserMsg(text);
+    var ans = aAnswer(text);
+    if (ans) aMsg(ans.text, ans.links);
+    else aMsg(t("ai.dontknow"), [
+      { label: t("ai.askExamples"), fn: function () { aShowChips(); } }
+    ]);
+  }
+
+  function aShowChips() {
+    var chips = $("assistantChips");
+    var items = ["ai.q.profit", "ai.q.unpaid", "ai.q.best", "ai.q.backup", "ai.q.neworder"];
+    chips.innerHTML = items.map(function (k) {
+      return '<button type="button" data-aq="' + k + '">' + t(k) + "</button>";
+    }).join("");
+    chips.querySelectorAll("[data-aq]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        aSubmit(t(b.getAttribute("data-aq")));
+      });
+    });
+  }
+
+  function aOpen() {
+    assistantOpen = true;
+    $("assistantPanel").hidden = false;
+    if (!$("assistantBody").children.length) aGreeting();
+    aShowChips();
+    $("assistantInput").focus();
+  }
+  function aClose() {
+    assistantOpen = false;
+    $("assistantPanel").hidden = true;
+    $("assistantFab").focus();
+  }
+  $("assistantFab").addEventListener("click", function () {
+    if (assistantOpen) aClose(); else aOpen();
+  });
+  $("assistantClose").addEventListener("click", aClose);
+  $("assistantForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    aSubmit($("assistantInput").value);
+    $("assistantInput").value = "";
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && assistantOpen) aClose();
+  });
+
   /* ---------- Language switcher: apply translations, menu ---------- */
   function applyTranslations() {
     document.documentElement.setAttribute("lang", lang === "en" ? "en" : (lang === "ms-MY" ? "ms" : (lang === "zh-Hans-MY" ? "zh-Hans" : "ta")));
@@ -5663,6 +6109,7 @@
     }
   });
 
+  $("assistantFab").hidden = !localStorage.getItem(LS_NOTICE);
   applyTheme();
   applyTranslations();
   currentTab = null;
