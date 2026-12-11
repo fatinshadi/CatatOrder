@@ -1309,6 +1309,12 @@
   .theme-btn[aria-pressed="false"] { color: var(--muted); }
 
 
+
+  /* Burger only where nav can be hidden: phones/tablets. Desktop keeps its persistent rail. */
+  @media (min-width: 900px) {
+    #navHideBtn { display: none; }
+  }
+
   /* ---------- Burger menu toggle for the nav ---------- */
   #navHideIcon line { transition: transform .25s ease, opacity .2s ease; }
   html[data-reduce-motion] #navHideIcon line { transition: none; }
