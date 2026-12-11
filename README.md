@@ -6,7 +6,9 @@ CatatOrder started as an entry for the ILMUcode Jom Bina hackathon. I missed the
 
 **Live link:** [catat-order.netlify.app](https://catat-order.netlify.app/)
 
-**Screenshot:** The live app includes the latest interface and feature updates.
+**Screenshot:**
+
+<img width="1300" height="760" alt="CatatOrder landing page" src="https://github.com/user-attachments/assets/640f7174-4a1e-423f-af85-579572e4a807" />
 
 ## Features
 
