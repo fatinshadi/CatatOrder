@@ -1305,14 +1305,6 @@
 
 
   /* ---------- Nav bar hide toggle ---------- */
-  html.nav-hidden .tabbar { display: none !important; }
-  @media (min-width: 900px) {
-    html.nav-hidden body { padding-bottom: 40px !important; }
-    html.nav-hidden .wrap, html.nav-hidden .footer, html.nav-hidden .nav-inner { margin-left: 0 !important; max-width: 1000px; }
-  }
-  html.nav-hidden .tabbar { display: none; }
-  html.nav-hidden body { padding-bottom: calc(20px + env(safe-area-inset-bottom)) !important; }
-  html.nav-hidden .cart-bar { bottom: calc(12px + env(safe-area-inset-bottom)); margin-bottom: 0; }
   .theme-btn[aria-pressed="true"] { color: var(--text); }
   .theme-btn[aria-pressed="false"] { color: var(--muted); }
 
@@ -1325,6 +1317,27 @@
   html.nav-hidden #navHideIcon line:nth-child(1) { transform: translateX(2px); }
   html.nav-hidden #navHideIcon line:nth-child(2) { transform: translateX(4px); opacity: .55; }
   html.nav-hidden #navHideIcon line:nth-child(3) { transform: translateX(2px); }
+
+
+  /* ---------- Header layout: burger left, title beside it ---------- */
+  .nav-left { display: flex; align-items: center; gap: 8px; }
+  .nav-inner { display: flex; align-items: center; gap: 10px; }
+  .nav-title { flex: 1; }
+
+  /* ---------- No-reflow nav hiding: overlay instead of layout removal ---------- */
+  html.nav-hidden .tabbar {
+    display: none;
+  }
+  /* body padding stays CONSTANT whether nav is visible or not (no content shift) */
+  html.nav-hidden body { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+  @media (min-width: 900px) {
+    body { padding-bottom: 40px; }
+    html.nav-hidden body { padding-bottom: 40px !important; }
+    /* desktop: rail space stays reserved — content does NOT re-centre */
+    html.nav-hidden .wrap, html.nav-hidden .footer, html.nav-hidden .nav-inner { margin-left: calc(240px + max(0px, calc((100vw - 240px - 920px) / 2))); max-width: 920px; }
+  }
+  /* cart bar keeps its position in both states */
+  html.nav-hidden .cart-bar { bottom: calc(10px + 64px + env(safe-area-inset-bottom)); margin: 0 12px; }
 
   /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
@@ -1432,6 +1445,13 @@
   <!-- Sticky nav -->
   <nav class="nav" aria-label="Main">
     <div class="nav-inner">
+      <div class="nav-left">
+      <button class="icon-btn" id="navHideBtn" aria-pressed="true" aria-expanded="true" aria-controls="tabBar" title="Show or hide the navigation bar" data-i18n-title="nav.hideNav" aria-label="Show or hide the navigation bar">
+          <svg id="navHideIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
       <p class="nav-title">CatatOrder</p>
       <div class="nav-right">
         <button class="icon-btn" id="a11yMenuBtn" aria-label="Accessibility settings" title="Accessibility settings" data-i18n-aria="a11y.settings" data-i18n-title="a11y.settings">
@@ -1451,11 +1471,7 @@
           </div>
         </div>
         <button class="theme-btn" id="themeBtn" title="Toggle dark mode" data-i18n-title="nav.theme.dark">Dark mode</button>
-        <button class="icon-btn" id="navHideBtn" aria-pressed="true" aria-expanded="true" aria-controls="tabBar" title="Show or hide the navigation bar" data-i18n-title="nav.hideNav" aria-label="Show or hide the navigation bar">
-          <svg id="navHideIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
-          </svg>
-        </button>
+        
       </div>
     </div>
   </nav>
