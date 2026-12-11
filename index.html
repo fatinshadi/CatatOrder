@@ -1657,11 +1657,13 @@
         <h3 id="stockHeading" style="margin:24px 0 0;font-size:1rem;" data-i18n="stock.heading">Stock advisor</h3>
         <p class="form-note" data-i18n="stock.note">Enter your current stock for each product. The app works out how long it lasts and suggests how much to buy.</p>
         <div class="chip-row" id="stockCoverChips" role="group" aria-label="Coverage days"></div>
-        <div style="margin-top:12px;">
+        <div style="margin-top:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <button class="eocq-toggle" id="eocqToggle" aria-expanded="false" aria-controls="eocqPanel">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
             <span data-i18n="eocq.toggle">EOQ calculator (advanced)</span>
           </button>
+          <button type="button" class="info-btn" data-info="eocq.info.q" aria-label="What is EOQ?">i</button>
+        </div>
           <div class="eocq-panel" id="eocqPanel" hidden>
             <div>
               <label for="eocqProduct" data-i18n="eocq.product">Product</label>
