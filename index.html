@@ -1257,6 +1257,38 @@
   .stock-days-chip.warn { background: var(--amber-bg); color: var(--amber-text); }
   .stock-days-chip.bad { background: rgba(163, 74, 46, 0.10); color: var(--danger); }
 
+
+  /* ---------- EOQ calculator (advanced) ---------- */
+  .eocq-toggle {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: none; border: none; cursor: pointer;
+    font-family: inherit; font-size: 0.8125rem; font-weight: 600;
+    color: var(--purple); padding: 8px 4px; min-height: 44px;
+  }
+  .eocq-panel {
+    margin-top: 12px; padding: 16px;
+    background: var(--grey-pill); border-radius: 14px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  @media (max-width: 480px) { .eocq-panel { grid-template-columns: 1fr; } }
+  .eocq-panel label { display: block; font-size: 0.75rem; color: var(--body); margin: 0 0 4px; }
+  .eocq-panel input {
+    width: 100%; padding: 10px 12px; font-size: 0.875rem; font-family: inherit;
+    border: 1px solid var(--line); border-radius: 10px;
+    background: var(--card); color: var(--text); height: 42px;
+  }
+  .eocq-results { grid-column: 1 / -1; margin-top: 4px; }
+  .eocq-line {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.875rem;
+  }
+  .eocq-line:last-child { border-bottom: none; }
+  .eocq-line b { font-variant-numeric: tabular-nums; }
+  .eocq-formula {
+    grid-column: 1 / -1; font-size: 0.75rem; color: var(--muted);
+    margin: 0; padding-top: 8px; border-top: 1px dashed var(--line);
+  }
+
   /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -1611,6 +1643,31 @@
         <h3 id="stockHeading" style="margin:24px 0 0;font-size:1rem;" data-i18n="stock.heading">Stock advisor</h3>
         <p class="form-note" data-i18n="stock.note">Enter your current stock for each product. The app works out how long it lasts and suggests how much to buy.</p>
         <div class="chip-row" id="stockCoverChips" role="group" aria-label="Coverage days"></div>
+        <div style="margin-top:12px;">
+          <button class="eocq-toggle" id="eocqToggle" aria-expanded="false" aria-controls="eocqPanel">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span data-i18n="eocq.toggle">EOQ calculator (advanced)</span>
+          </button>
+          <div class="eocq-panel" id="eocqPanel" hidden>
+            <div>
+              <label for="eocqProduct" data-i18n="eocq.product">Product</label>
+              <select id="eocqProduct"></select>
+            </div>
+            <div>
+              <label for="eocqLead" data-i18n="eocq.lead">Lead time (days)</label>
+              <input type="number" id="eocqLead" min="0" max="90" step="1" value="3" inputmode="numeric">
+            </div>
+            <div>
+              <label for="eocqS" data-i18n="eocq.s">Ordering cost (RM per order)</label>
+              <input type="number" id="eocqS" min="0" step="0.5" value="5" inputmode="decimal">
+            </div>
+            <div>
+              <label for="eocqH" data-i18n="eocq.h">Holding cost (RM per unit per year)</label>
+              <input type="number" id="eocqH" min="0.01" step="0.1" value="0.5" inputmode="decimal">
+            </div>
+            <div class="eocq-results" id="eocqResults"></div>
+          </div>
+        </div>
         <div class="stock-grid" id="stockGrid"></div>
       </div>
     </section>
@@ -2341,6 +2398,17 @@
       "ai.goStock": "Go to Stock advisor",
       "ai.ans.restock": "Based on your sales, restock: {list}",
       "ai.ans.restock.ok": "Your stock looks healthy — nothing to buy right now.",
+      "eocq.toggle": "EOQ calculator (advanced)",
+      "eocq.product": "Product",
+      "eocq.lead": "Lead time (days)",
+      "eocq.s": "Ordering cost (RM per order)",
+      "eocq.h": "Holding cost (RM per unit per year)",
+      "eocq.d": "Annual demand",
+      "eocq.unitsYear": "units/year",
+      "eocq.units": "units",
+      "eocq.q": "EOQ — best order size",
+      "eocq.rop": "Reorder point (incl. 2-day safety)",
+      "eocq.orders": "Orders per year",
       "ai.ans.count": "You have {n} order(s) in total.",
       "ai.ans.count.none": "No orders yet — your first sale will show up here.",
       "ai.ans.prepare": "You still need to prepare: {list}.",
@@ -2766,6 +2834,17 @@
       "ai.goStock": "Pergi ke penasihat stok",
       "ai.ans.restock": "Berdasarkan jualan anda, restock: {list}",
       "ai.ans.restock.ok": "Stok anda nampak cukup — tak perlu beli apa-apa sekarang.",
+      "eocq.toggle": "Kalkulator EOQ (lanjutan)",
+      "eocq.product": "Produk",
+      "eocq.lead": "Masa menunggu (hari)",
+      "eocq.s": "Kos pesanan (RM setiap pesanan)",
+      "eocq.h": "Kos simpan (RM seunit setahun)",
+      "eocq.d": "Permintaan tahunan",
+      "eocq.unitsYear": "unit/tahun",
+      "eocq.units": "unit",
+      "eocq.q": "EOQ — saiz pesanan terbaik",
+      "eocq.rop": "Titik pesan semula (termasuk 2 hari selamat)",
+      "eocq.orders": "Pesanan setahun",
       "ai.ans.count": "Anda ada {n} order kesemuanya.",
       "ai.ans.count.none": "Belum ada order — jualan pertama anda akan muncul di sini.",
       "ai.ans.prepare": "Anda perlu siapkan: {list}.",
@@ -3191,6 +3270,17 @@
       "ai.goStock": "去库存助手",
       "ai.ans.restock": "根据你的销售，建议补货：{list}",
       "ai.ans.restock.ok": "库存看起来够用 — 现在不用买。",
+      "eocq.toggle": "EOQ 计算器（进阶）",
+      "eocq.product": "产品",
+      "eocq.lead": "到货时间（天）",
+      "eocq.s": "订货成本（RM/次）",
+      "eocq.h": "持有成本（RM/件/年）",
+      "eocq.d": "年需求量",
+      "eocq.unitsYear": "件/年",
+      "eocq.units": "件",
+      "eocq.q": "EOQ — 最佳订货量",
+      "eocq.rop": "再订货点（含2天安全量）",
+      "eocq.orders": "每年订货次数",
       "ai.ans.count": "总共有 {n} 笔订单。",
       "ai.ans.count.none": "还没有订单 — 第一笔生意会出现在这里。",
       "ai.ans.prepare": "还需要准备：{list}。",
@@ -3616,6 +3706,17 @@
       "ai.goStock": "சரக்கு ஆலோசகருக்கு செல்",
       "ai.ans.restock": "உங்கள் விற்பனையின்படி வாங்கவும்: {list}",
       "ai.ans.restock.ok": "சரக்கு போதுமாக உள்ளது — இப்போது ஒன்றும் வாங்க வேண்டாம்.",
+      "eocq.toggle": "EOQ கணிப்பான் (மேம்பட்ட)",
+      "eocq.product": "தயாரிப்பு",
+      "eocq.lead": "பெறும் நேரம் (நாட்கள்)",
+      "eocq.s": "ஆர்டர் செலவு (RM ஒரு ஆர்டருக்கு)",
+      "eocq.h": "சேமிப்பு செலவு (RM ஒரு அலகுக்கு ஆண்டுக்கு)",
+      "eocq.d": "ஆண்டு தேவை",
+      "eocq.unitsYear": "அலகுகள்/ஆண்டு",
+      "eocq.units": "அலகுகள்",
+      "eocq.q": "EOQ — சிறந்த ஆர்டர் அளவு",
+      "eocq.rop": "மீண்டும் ஆர்டர் செய்யும் இடம் (2 நாள் பாதுகாப்பு உட்பட)",
+      "eocq.orders": "ஆண்டுக்கு ஆர்டர்கள்",
       "ai.ans.count": "மொத்தம் {n} ஆர்டர்கள் உள்ளன.",
       "ai.ans.count.none": "இன்னும் ஆர்டர்கள் இல்லை — உங்கள் முதல் விற்பனை இங்கே தோன்றும்.",
       "ai.ans.prepare": "தயார் செய்ய வேண்டியது: {list}.",
@@ -6371,6 +6472,67 @@
       });
     });
   }
+
+  /* ---------- EOQ calculator (STPM Business Studies formula) ---------- */
+  var LS_EOQ = "ob_eoq";
+  var eocqCfg = (function () {
+    try { return JSON.parse(localStorage.getItem(LS_EOQ)) || { S: 5, H: 0.5, lead: 3 }; } catch (e) { return { S: 5, H: 0.5, lead: 3 }; }
+  })();
+  function saveEocq() {
+    try { localStorage.setItem(LS_EOQ, JSON.stringify(eocqCfg)); } catch (e) {}
+  }
+
+  function eocqCalc(p) {
+    var D = Math.max(1, dailyRate(p.name) * 365); // annualised demand from real sales
+    var S = Math.max(0.01, eocqCfg.S);
+    var H = Math.max(0.01, eocqCfg.H);
+    // EOQ = sqrt(2DS/H) — the textbook formula
+    var eocq = Math.sqrt(2 * D * S / H);
+    // Reorder point = daily demand × lead time (+ safety stock = 2 days of demand default)
+    var rop = dailyRate(p.name) * eocqCfg.lead + dailyRate(p.name) * 2;
+    var ordersPerYear = D / eocq;
+    return {
+      D: D, eocq: Math.ceil(eocq), rop: Math.ceil(rop),
+      ordersPerYear: Math.round(ordersPerYear * 10) / 10
+    };
+  }
+
+  function fillEocqProduct() {
+    var sel = $("eocqProduct");
+    sel.innerHTML = products.map(function (p) {
+      return '<option value="' + p.id + '">' + esc(p.name) + "</option>";
+    }).join("");
+    if (products.length) sel.value = String(products[0].id);
+  }
+
+  function renderEocq() {
+    if (!products.length) { $("eocqResults").innerHTML = '<p class="small-note">' + t("stock.enough") + "</p>"; return; }
+    var p = products.find(function (x) { return String(x.id) === $("eocqProduct").value; }) || products[0];
+    var r = eocqCalc(p);
+    $("eocqResults").innerHTML =
+      '<div class="eocq-line"><span>' + t("eocq.d") + ' (' + esc(p.name) + ')</span><b>' + Math.round(r.D) + ' ' + t("eocq.unitsYear") + '</b></div>' +
+      '<div class="eocq-line"><span>' + t("eocq.q") + '</span><b>' + r.eocq + ' ' + t("eocq.units") + '</b></div>' +
+      '<div class="eocq-line"><span>' + t("eocq.rop") + '</span><b>' + r.rop + ' ' + t("eocq.units") + '</b></div>' +
+      '<div class="eocq-line"><span>' + t("eocq.orders") + '</span><b>' + r.ordersPerYear + '/year</b></div>' +
+      '<p class="eocq-formula">EOQ = √(2DS ÷ H) &nbsp;·&nbsp; D=' + Math.round(r.D) + ', S=' + eocqCfg.S + ', H=' + eocqCfg.H + '</p>';
+  }
+
+  $("eocqToggle").addEventListener("click", function () {
+    var panel = $("eocqPanel");
+    panel.hidden = !panel.hidden;
+    this.setAttribute("aria-expanded", String(!panel.hidden));
+    if (!panel.hidden) { fillEocqProduct(); renderEocq(); }
+  });
+  ["eocqS", "eocqH", "eocqLead"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      eocqCfg.S = Math.max(0.01, parseFloat($("eocqS").value) || 5);
+      eocqCfg.H = Math.max(0.01, parseFloat($("eocqH").value) || 0.5);
+      eocqCfg.lead = Math.max(0, parseInt($("eocqLead").value, 10) || 3);
+      saveEocq();
+      renderEocq();
+    });
+  });
+  $("eocqProduct").addEventListener("change", renderEocq);
 
   /* ---------- Language switcher: apply translations, menu ---------- */
   function applyTranslations() {
