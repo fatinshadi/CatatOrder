@@ -788,6 +788,12 @@
         <p class="form-note" data-i18n="order.allRequired">All fields are required.</p>
         <label for="custName" data-i18n="order.customer">Customer name</label>
         <input type="text" id="custName" name="customer-name" placeholder="e.g. Aisyah" data-i18n-ph="order.customerPlaceholder" maxlength="60" autocomplete="off" aria-required="true" aria-describedby="orderError">
+        <div class="products-row" style="margin-top:14px;">
+          <div class="field field-name">
+            <label for="saleChannel" data-i18n="order.channel">Sold via</label>
+            <select id="saleChannel"></select>
+          </div>
+        </div>
         <div id="qtyList"></div>
         <div class="total-line"><span data-i18n="order.total">Total</span><span id="orderTotal">RM0.00</span></div>
         <label class="checkbox-line"><input type="checkbox" id="paidCheck"> <span data-i18n="order.paid">Already paid</span></label>
@@ -882,7 +888,24 @@
     <section class="panel panel-white reveal" aria-labelledby="settingsHeading">
       <h2 id="settingsHeading" data-i18n="settings.heading">Settings</h2>
       <div class="form-card">
-        <div class="row" style="align-items:center;">
+        <h3 style="margin:0 0 4px;font-size:1rem;" data-i18n="biz.heading">Business profile</h3>
+        <p class="form-note" data-i18n="biz.note">Shown on receipts. Leave empty to use the default.</p>
+        <div class="products-row">
+          <div class="field field-name">
+            <label for="bizName" data-i18n="biz.name">Business name</label>
+            <input type="text" id="bizName" maxlength="60" autocomplete="off" placeholder="CatatOrder">
+          </div>
+        </div>
+        <div class="products-row" style="margin-top:12px;">
+          <div class="field field-name">
+            <label for="bizContact" data-i18n="biz.contact">Contact / social (one line)</label>
+            <input type="text" id="bizContact" maxlength="80" autocomplete="off" placeholder="e.g. wa.me/60123456789 · IG: @mybusiness">
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px;">
+          <button class="btn btn-secondary" id="saveBizBtn" style="flex:1;height:48px;" data-i18n="biz.save">Save profile</button>
+        </div>
+        <div class="row" style="align-items:center;margin-top:18px;">
           <span style="flex:1;"><span data-i18n="settings.lastBackup">Last backup:</span> <b id="lastBackupDate">Never</b></span>
         </div>
         <div id="safetyRow" hidden style="margin-top:10px;">
@@ -1102,6 +1125,15 @@
       "order.attach": "Attach proof",
       "order.save": "Save order",
       "order.attachNote": "Payment proofs may show bank details. Crop out anything you don't need, and delete the proof once payment is confirmed.",
+      "order.channel": "Sold via",
+      "sale.whatsapp": "WhatsApp",
+      "sale.instagram": "Instagram",
+      "sale.tiktok": "TikTok",
+      "sale.telegram": "Telegram",
+      "sale.facebook": "Facebook",
+      "sale.inperson": "In person",
+      "sale.other": "Other",
+      "sale.none": "",
       "order.errName": "Error: please enter the customer's name.",
       "order.errItems": "Error: please add at least one item to the order.",
       "order.savedToast": "Order #{no} saved",
@@ -1236,8 +1268,11 @@
       "excel.col.type": "Type",
       "excel.col.category": "Category",
       "excel.col.channel": "Channel",
+      "excel.col.soldVia": "Sold via",
       "excel.type.sale": "Sale",
       "excel.type.expense": "Expense",
+      "fin.byChannel": "Sales by channel",
+      "fin.byChannel.empty": "Channel totals appear once you save orders with a channel.",
       "backup.heading": "Backup",
       "backup.download": "Download backup",
       "backup.restore": "Restore backup",
@@ -1265,6 +1300,13 @@
       "settings.noSafetyToast": "No safety copy found.",
       "settings.version": "Data version:",
       "settings.deleteAll": "Delete all data",
+      "biz.heading": "Business profile",
+      "biz.note": "Shown on receipts. Leave empty to use the default.",
+      "biz.name": "Business name",
+      "biz.contact": "Contact / social (one line)",
+      "biz.save": "Save profile",
+      "biz.savedToast": "Business profile saved",
+      "biz.key": "ob_profile",
       "settings.deleteAll.title": "Delete all data?",
       "settings.deleteAll.body": "This permanently deletes all products, orders and attachments on this device. Download a backup first if you need it.",
       "settings.deleteAll.backupFirst": "Download backup first",
@@ -1851,7 +1893,8 @@
       localStorage.setItem(LS_DRAFT, JSON.stringify({
         c: $("custName").value,
         q: quantities.map(function (q) { return { id: q.id, qty: q.qty }; }),
-        p: $("paidCheck").checked
+        p: $("paidCheck").checked,
+        ch: $("saleChannel").value
       }));
     } catch (e) {}
   }
@@ -1861,6 +1904,7 @@
       if (!d) return;
       if (d.c) $("custName").value = String(d.c).slice(0, 60);
       if (d.p) $("paidCheck").checked = true;
+      if (d.ch) $("saleChannel").value = d.ch;
       if (Array.isArray(d.q)) {
         d.q.forEach(function (dq) {
           var q = quantities.find(function (x) { return x.id === dq.id; });
@@ -1912,7 +1956,8 @@
       customer: name,
       items: items,
       total: savedTotal,
-      paid: $("paidCheck").checked
+      paid: $("paidCheck").checked,
+      channel: $("saleChannel").value
     });
     if (!safeSave(LS_ORDERS, orders)) {
       nextOrderNo--; // roll back so a retry doesn't skip a number
@@ -1921,6 +1966,7 @@
     quantities = [];
     $("custName").value = "";
     $("paidCheck").checked = false;
+    $("saleChannel").value = "whatsapp";
     var recs = pendingAtts.map(function (r, i) {
       return Object.assign({}, r, { orderNo: savedNo, id: Date.now() + i });
     });
@@ -2188,15 +2234,34 @@
   }
   var receiptLang = null; // follows app language unless changed in the dialog
 
+  /* ---------- Business profile (shown on receipts) ---------- */
+  var LS_PROFILE = "ob_profile";
+  var biz = (function () {
+    try { return JSON.parse(localStorage.getItem(LS_PROFILE)) || { name: "", contact: "" }; }
+    catch (e) { return { name: "", contact: "" }; }
+  })();
+  function saveBiz() {
+    biz.name = $("bizName").value.trim().slice(0, 60);
+    biz.contact = $("bizContact").value.trim().slice(0, 80);
+    try { localStorage.setItem(LS_PROFILE, JSON.stringify(biz)); } catch (e) {}
+    renderSettings();
+    toast(t("biz.savedToast"));
+  }
+  $("saveBizBtn").addEventListener("click", saveBiz);
+
   function receiptText(o, langOverride) {
     var prev = receiptLang;
     if (langOverride) receiptLang = langOverride;
     var lines = [];
-    lines.push("CatatOrder");
+    lines.push(biz.name || "CatatOrder");
+    if (biz.contact) lines.push(biz.contact);
     lines.push("=====================");
     lines.push(rt("receipt.heading", { no: o.no }));
     lines.push(rt("receipt.date", { date: o.date }));
     lines.push(rt("receipt.customer", { name: o.customer }));
+    if (o.channel && SALE_CHANNELS.indexOf(o.channel) !== -1 && o.channel !== "other") {
+      lines.push(t("order.channel") + ": " + t("sale." + o.channel));
+    }
     lines.push("---------------------");
     o.items.forEach(function (it) {
       lines.push(it.name);
@@ -2215,9 +2280,13 @@
     var prev = receiptLang;
     if (langOverride) receiptLang = langOverride;
     var lines = [];
-    lines.push({ t: "CatatOrder", size: 26, bold: true, center: true });
+    lines.push({ t: biz.name || "CatatOrder", size: 26, bold: true, center: true });
+    if (biz.contact) lines.push({ t: biz.contact, size: 12, center: true });
     lines.push({ t: rt("receipt.heading", { no: o.no }), size: 17, bold: true, center: true });
     lines.push({ t: rt("receipt.date", { date: o.date }) + "    " + rt("receipt.customer", { name: o.customer }), size: 14, center: true });
+    if (o.channel && SALE_CHANNELS.indexOf(o.channel) !== -1 && o.channel !== "other") {
+      lines.push({ t: t("order.channel") + ": " + t("sale." + o.channel), size: 14, center: true });
+    }
     lines.push({ t: "", size: 8 });
     o.items.forEach(function (it) {
       lines.push({ t: it.name, size: 15, bold: true });
@@ -2362,7 +2431,7 @@
     var rows = [[
       t("excel.col.type"), t("excel.col.no"), t("excel.col.date"), t("excel.col.customer"),
       t("excel.col.items"), t("excel.col.category"), t("excel.col.channel"),
-      t("excel.col.total"), t("excel.col.paid")
+      t("excel.col.soldVia"), t("excel.col.total"), t("excel.col.paid")
     ]];
     // sales (money in)
     orders.slice().reverse().forEach(function (o) {
@@ -2374,6 +2443,7 @@
         o.items.map(function (it) { return it.name + " x" + it.qty; }).join(", "),
         "",
         "",
+        o.channel && SALE_CHANNELS.indexOf(o.channel) !== -1 && o.channel !== "other" ? t("sale." + o.channel) : "",
         o.total.toFixed(2),
         o.paid ? t("excel.col.paid") : t("excel.col.unpaid")
       ]);
@@ -2388,6 +2458,7 @@
         e.desc,
         t("exp.cat." + (EXP_CATEGORIES.indexOf(e.category) !== -1 ? e.category : "other")),
         t("exp.channel." + (EXP_CHANNELS.indexOf(e.channel) !== -1 ? e.channel : "other")),
+        "",
         "-" + e.amount.toFixed(2),
         t("excel.col.paid")
       ]);
@@ -2423,6 +2494,9 @@
         '<div class="order-items">' +
           o.items.map(function (it) { return esc(it.name) + " × " + it.qty; }).join(" · ") +
         "</div>" +
+        (o.channel && SALE_CHANNELS.indexOf(o.channel) !== -1 && o.channel !== "other"
+          ? '<div class="order-date">' + t("order.channel") + ": " + t("sale." + o.channel) + "</div>"
+          : "") +
         '<div class="order-total">' + rm(o.total) + "</div>" +
         '<div class="order-actions">' +
           '<button class="btn btn-secondary" data-receipt="' + o.no + '">' + receiptSvg + t("orders.receipt") + "</button>" +
@@ -2490,6 +2564,14 @@
   /* ---------- Expenses ---------- */
   var EXP_CATEGORIES = ["materials", "packaging", "transport", "ads", "equipment", "other"];
   var EXP_CHANNELS = ["cash", "online", "card", "ewallet", "other"];
+  var SALE_CHANNELS = ["whatsapp", "instagram", "tiktok", "telegram", "facebook", "inperson", "other"];
+
+  function fillSaleChannel() {
+    $("saleChannel").innerHTML = SALE_CHANNELS.map(function (c) {
+      return '<option value="' + c + '">' + t("sale." + c) + "</option>";
+    }).join("");
+    $("saleChannel").value = "whatsapp";
+  }
 
   function fillExpenseSelects() {
     var cat = $("expCategory");
@@ -2586,16 +2668,35 @@
     profitEl.classList.toggle("fin-profit-neg", profit < 0);
     var el = $("finByCategory");
     var names = Object.keys(byCat);
-    if (!names.length) {
-      el.innerHTML = '<p class="small-note">' + t("fin.byCategory.empty") + "</p>";
-      return;
+    var byChannel = {};
+    orders.forEach(function (o) {
+      if (o.channel && SALE_CHANNELS.indexOf(o.channel) !== -1 && o.channel !== "other") {
+        byChannel[o.channel] = (byChannel[o.channel] || 0) + o.total;
+      }
+    });
+    var chanNames = Object.keys(byChannel);
+    chanNames.sort(function (a, b) { return byChannel[b] - byChannel[a]; });
+    var catHtml = "";
+    if (names.length) {
+      names.sort(function (a, b) { return byCat[b] - byCat[a]; });
+      catHtml = '<h3 style="margin:18px 0 4px;font-size:1rem;">' + t("fin.byCategory") + "</h3>" +
+        names.map(function (n) {
+          var label = t("exp.cat." + (EXP_CATEGORIES.indexOf(n) !== -1 ? n : "other"));
+          return '<div class="fin-cat-row"><span>' + esc(label) + '</span><span class="fin-cat-pill">−' + rm(byCat[n]) + "</span></div>";
+        }).join("");
     }
-    names.sort(function (a, b) { return byCat[b] - byCat[a]; });
-    el.innerHTML = '<h3 style="margin:18px 0 4px;font-size:1rem;">' + t("fin.byCategory") + "</h3>" +
-      names.map(function (n) {
-        var label = t("exp.cat." + (EXP_CATEGORIES.indexOf(n) !== -1 ? n : "other"));
-        return '<div class="fin-cat-row"><span>' + esc(label) + '</span><span class="fin-cat-pill">−' + rm(byCat[n]) + "</span></div>";
-      }).join("");
+    var chanHtml = "";
+    if (chanNames.length) {
+      chanHtml = '<h3 style="margin:18px 0 4px;font-size:1rem;">' + t("fin.byChannel") + "</h3>" +
+        chanNames.map(function (n) {
+          return '<div class="fin-cat-row"><span>' + esc(t("sale." + n)) + '</span><span class="prep-pill">+' + rm(byChannel[n]) + "</span></div>";
+        }).join("");
+    }
+    if (!catHtml && !chanHtml) {
+      el.innerHTML = '<p class="small-note">' + t("fin.byCategory.empty") + "</p>";
+    } else {
+      el.innerHTML = catHtml + chanHtml;
+    }
   }
 
   $("addExpenseBtn").addEventListener("click", addExpense);
@@ -2613,6 +2714,7 @@
         orders: orders,
         trash: trash,
         expenses: expenses,
+        profile: biz,
         attachments: all
       };
     });
@@ -2706,12 +2808,14 @@
                 products: products,
                 orders: orders,
                 trash: trash,
-                expenses: expenses
+                expenses: expenses,
+                profile: biz
               }));
             } catch (e) {}
             orders = data.orders;
             trash = Array.isArray(data.trash) ? data.trash : [];
             expenses = Array.isArray(data.expenses) ? data.expenses : [];
+            biz = data.profile && typeof data.profile === "object" ? { name: String(data.profile.name || "").slice(0, 60), contact: String(data.profile.contact || "").slice(0, 80) } : biz;
             safeSave(LS_ORDERS, orders);
             safeSave(LS_TRASH, trash);
             safeSave(LS_EXPENSES, expenses);
@@ -2735,6 +2839,8 @@
   /* ---------- Settings ---------- */
   function renderSettings() {
     var last = localStorage.getItem(LS_LAST_BACKUP);
+    $("bizName").value = biz.name || "";
+    $("bizContact").value = biz.contact || "";
     $("lastBackupDate").textContent = last ? fmtDateTime(last) : t("settings.never");
     $("dataVersionLabel").textContent = "v" + DATA_VERSION;
     var safety = null;
@@ -2763,6 +2869,7 @@
           products = safety.products || products;
           trash = Array.isArray(safety.trash) ? safety.trash : [];
           expenses = Array.isArray(safety.expenses) ? safety.expenses : [];
+          biz = safety.profile || biz;
           safeSave(LS_ORDERS, orders);
           safeSave(LS_PRODUCTS, products);
           safeSave(LS_TRASH, trash);
@@ -3006,6 +3113,7 @@
 
   function renderAll() {
     fillExpenseSelects();
+    fillSaleChannel();
     renderProducts();
     renderQty();
     renderOrders();
