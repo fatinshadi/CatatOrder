@@ -1303,6 +1303,19 @@
   .info-btn:hover { background: var(--purple); color: #fff; }
   .eocq-panel label { display: inline-flex; align-items: center; }
 
+
+  /* ---------- Nav bar hide toggle ---------- */
+  html.nav-hidden .tabbar { display: none !important; }
+  @media (min-width: 900px) {
+    html.nav-hidden body { padding-bottom: 40px !important; }
+    html.nav-hidden .wrap, html.nav-hidden .footer, html.nav-hidden .nav-inner { margin-left: 0 !important; max-width: 1000px; }
+  }
+  html.nav-hidden .tabbar { display: none; }
+  html.nav-hidden body { padding-bottom: calc(20px + env(safe-area-inset-bottom)) !important; }
+  html.nav-hidden .cart-bar { bottom: calc(12px + env(safe-area-inset-bottom)); margin-bottom: 0; }
+  .theme-btn[aria-pressed="true"] { color: var(--text); }
+  .theme-btn[aria-pressed="false"] { color: var(--muted); }
+
   /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -1428,6 +1441,7 @@
           </div>
         </div>
         <button class="theme-btn" id="themeBtn" title="Toggle dark mode" data-i18n-title="nav.theme.dark">Dark mode</button>
+        <button class="theme-btn" id="navHideBtn" title="Show or hide the navigation bar" data-i18n-title="nav.hideNav" aria-pressed="true" aria-label="Show or hide the navigation bar">Hide nav</button>
       </div>
     </div>
   </nav>
@@ -2014,6 +2028,10 @@
       "nav.excel": "Copy for Excel",
       "nav.theme.dark": "Dark mode",
       "nav.theme.light": "Light mode",
+      "nav.hideNav": "Hide nav",
+      "nav.showNav": "Show nav",
+      "nav.hidden": "Navigation bar hidden.",
+      "nav.shown": "Navigation bar shown.",
       "a11y.settings": "Accessibility settings",
       "a11y.title": "Accessibility settings",
       "a11y.reduceMotion": "Reduce motion",
@@ -2460,6 +2478,10 @@
       "nav.excel": "Copy untuk Excel",
       "nav.theme.dark": "Mod gelap",
       "nav.theme.light": "Mod cerah",
+      "nav.hideNav": "Sembunyi nav",
+      "nav.showNav": "Papar nav",
+      "nav.hidden": "Bar navigasi disembunyikan.",
+      "nav.shown": "Bar navigasi dipaparkan.",
       "a11y.settings": "Tetapan aksesibiliti",
       "a11y.title": "Tetapan aksesibiliti",
       "a11y.reduceMotion": "Kurangkan animasi",
@@ -2906,6 +2928,10 @@
       "nav.excel": "复制到 Excel",
       "nav.theme.dark": "深色模式",
       "nav.theme.light": "浅色模式",
+      "nav.hideNav": "隐藏导航",
+      "nav.showNav": "显示导航",
+      "nav.hidden": "导航栏已隐藏。",
+      "nav.shown": "导航栏已显示。",
       "a11y.settings": "无障碍设置",
       "a11y.title": "无障碍设置",
       "a11y.reduceMotion": "减少动画",
@@ -3352,6 +3378,10 @@
       "nav.excel": "Excel-க்கு காப்பி",
       "nav.theme.dark": "இருண்ட முறை",
       "nav.theme.light": "ஒளி முறை",
+      "nav.hideNav": "நேவி மறை",
+      "nav.showNav": "நேவி காட்டு",
+      "nav.hidden": "நேவிகேஷன் பட்டை மறைக்கப்பட்டது.",
+      "nav.shown": "நேவிகேஷன் பட்டை காட்டப்பட்டது.",
       "a11y.settings": "அணுகல் அமைப்புகள்",
       "a11y.title": "அணுகல் அமைப்புகள்",
       "a11y.reduceMotion": "அனிமேஷன் குறை",
@@ -6606,6 +6636,23 @@
     );
   });
 
+  /* ---------- Nav bar show/hide toggle ---------- */
+  var LS_NAVHIDE = "ob_nav_hidden";
+  function applyNavHidden() {
+    var hidden = localStorage.getItem(LS_NAVHIDE) === "1";
+    document.documentElement.classList.toggle("nav-hidden", hidden);
+    var btn = $("navHideBtn");
+    btn.setAttribute("aria-pressed", String(!hidden));
+    btn.textContent = hidden ? t("nav.showNav") : t("nav.hideNav");
+    btn.setAttribute("title", hidden ? t("nav.showNav") : t("nav.hideNav"));
+  }
+  $("navHideBtn").addEventListener("click", function () {
+    var hidden = localStorage.getItem(LS_NAVHIDE) === "1";
+    try { localStorage.setItem(LS_NAVHIDE, hidden ? "0" : "1"); } catch (e) {}
+    applyNavHidden();
+    announce(hidden ? t("nav.shown") : t("nav.hidden"));
+  });
+
   /* ---------- Language switcher: apply translations, menu ---------- */
   function applyTranslations() {
     document.documentElement.setAttribute("lang", lang === "en" ? "en" : (lang === "ms-MY" ? "ms" : (lang === "zh-Hans-MY" ? "zh-Hans" : "ta")));
@@ -6630,6 +6677,7 @@
     checkBackupReminder();
     updateOfflinePill();
     $("themeBtn").textContent = a11y.dark ? t("nav.theme.light") : t("nav.theme.dark");
+    applyNavHidden();
     updateTabBadges();
     $("themeBtn").setAttribute("aria-label", a11y.dark ? t("nav.theme.light") : t("nav.theme.dark"));
   }
@@ -6679,6 +6727,7 @@
   $("assistantFab").hidden = !localStorage.getItem(LS_NOTICE);
   applyTheme();
   applyTranslations();
+  applyNavHidden();
   currentTab = null;
   showTab(currentRoute(), false);
   renderAll();
