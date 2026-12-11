@@ -19,10 +19,10 @@
     --muted: #6E6E6E;
     --line: #C9C9D4;
     --grey-pill: #F3F2F7;
-    --danger: #B93A3A;
-    --green: #177A4B;
-    --green-soft: #E3F5EC;
-    --amber-bg: #FDF3DC;
+    --danger: #A34A2E;          /* terracotta: 5.9:1 on its tint */
+    --green: #3E6B4F;           /* sage */
+    --green-soft: #E7F0EA;
+    --amber-bg: #F9EFDC;
     --amber-text: #7A5410;
     --panel-dark: #14196B;
     --card: #FFFFFF;
@@ -37,11 +37,11 @@
     --muted: #A2A1AE;
     --line: #4A4956;
     --grey-pill: #23222C;
-    --danger: #F08E8E;
-    --green: #6FD39E;
-    --green-soft: #16302A;
+    --danger: #E8A488;
+    --green: #8FCFA8;
+    --green-soft: #1C2E25;
     --amber-bg: #382E12;
-    --amber-text: #EDC06A;
+    --amber-text: #E8C489;
     --panel-dark: #1B1A40;
     --card: #1B1A22;
   }
@@ -761,8 +761,8 @@
   .fin-bar-row { display: flex; align-items: center; gap: 10px; }
   .fin-bar-lbl { width: 90px; font-size: 0.75rem; color: var(--muted); flex-shrink: 0; }
   .fin-bar-track { flex: 1; height: 12px; border-radius: 999px; background: var(--grey-pill); overflow: hidden; }
-  .fin-bar-in { height: 100%; background: var(--green); border-radius: 999px; min-width: 2px; transition: width .3s ease; }
-  .fin-bar-out { height: 100%; background: var(--danger); border-radius: 999px; min-width: 2px; transition: width .3s ease; }
+  .fin-bar-in { height: 100%; background: linear-gradient(90deg, #5E8A6E, #3E6B4F); border-radius: 999px; min-width: 2px; transition: width .3s ease; }
+  .fin-bar-out { height: 100%; background: linear-gradient(90deg, #C77B5E, #A34A2E); border-radius: 999px; min-width: 2px; transition: width .3s ease; }
   html[data-reduce-motion] .fin-bar-in, html[data-reduce-motion] .fin-bar-out { transition: none; }
 
 
@@ -912,8 +912,8 @@
   /* 3. Today hero: stat numbers get colour-coded accents and zero-state warmth */
   .dash-item .num { text-shadow: 0 2px 12px rgba(0,0,0,0.18); }
   .dash-item .lbl { margin-top: 6px; }
-  #dashToCollect { color: #F5C97B; }
-  #dashSalesToday { color: #9BE8C0; }
+  #dashToCollect { color: #F0C987; }
+  #dashSalesToday { color: #A8D9BC; }
 
   /* 4. Card rhythm: first panel of each page gets a touch more presence */
   .tab-page > .panel:first-of-type, .tab-page > section:first-of-type { margin-top: 20px; }
@@ -1069,13 +1069,13 @@
   [data-theme="dark"] .panel { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.30); }
 
   /* 4. Money tiles in light: tints stay soft but gain a border + deeper number colours */
-  .fin-item.tint-in { background: var(--green-soft); border: 1px solid rgba(23, 122, 75, 0.25); }
-  .fin-item.tint-out { background: rgba(185, 58, 58, 0.08); border: 1px solid rgba(185, 58, 58, 0.22); }
-  [data-theme="dark"] .fin-item.tint-out { background: rgba(240, 142, 142, 0.08); }
+  .fin-item.tint-in { background: var(--green-soft); border: 1px solid rgba(62, 107, 79, 0.22); }
+  .fin-item.tint-out { background: #F5E9E4; border: 1px solid rgba(163, 74, 46, 0.20); }
+  [data-theme="dark"] .fin-item.tint-out { background: rgba(232, 164, 136, 0.10); }
   [data-theme="dark"] .fin-item.tint-in { background: var(--green-soft); }
-  .fin-item.tint-in .fin-num { color: #116335; }
+  .fin-item.tint-in .fin-num { color: #3E6B4F; }
   .fin-item.tint-out { border: 1px solid rgba(185, 58, 58, 0.22); }
-  .fin-item.tint-out .fin-num { color: #9E2F2F; }
+  .fin-item.tint-out .fin-num { color: #A34A2E; }
   .fin-item.tint-neutral .fin-num { color: #fff; }
 
   /* 5. Product tiles: light tints a touch stronger than before */
@@ -1092,8 +1092,8 @@
   [data-theme="dark"] .tab-link[aria-current="page"]::before { background: rgba(166,147,245,0.18); }
 
   /* 7. Order edge markers: stronger in light */
-  .order-card:has(.tag.unpaid) { border-left-color: #B07818; }
-  .order-card:has(.tag.paid) { border-left-color: #177A4B; }
+  .order-card:has(.tag.unpaid) { border-left-color: #C08A2E; }
+  .order-card:has(.tag.paid) { border-left-color: #3E6B4F; }
   [data-theme="dark"] .order-card:has(.tag.unpaid) { border-left-color: var(--amber-text); }
   [data-theme="dark"] .order-card:has(.tag.paid) { border-left-color: var(--green); }
 
@@ -1102,7 +1102,7 @@
   [data-theme="dark"] .prep-progress-text { background: var(--grey-pill); border: none; }
 
   /* 9. Success card: light gets a deeper green border */
-  .success-card { border: 1px solid rgba(23, 122, 75, 0.30); }
+  .success-card { border: 1px solid rgba(62, 107, 79, 0.30); }
 
   /* 10. Buttons: gradient works on light; add the glow */
   .btn-primary, .btn-navy { box-shadow: 0 4px 16px rgba(106, 80, 214, 0.30); }
