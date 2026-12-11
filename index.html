@@ -460,7 +460,8 @@
   }
 
   /* ---------- Financial summary ---------- */
-  .fin-grid { display: flex; gap: 36px; flex-wrap: wrap; }
+  .fin-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 640px) { .fin-grid { grid-template-columns: repeat(3, 1fr); } }
   .fin-num { font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
   .fin-lbl { font-size: 0.8125rem; color: var(--muted); margin-top: 2px; }
   .fin-cat-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -768,7 +769,7 @@
   /* ---------- Evidence-based refinements ---------- */
   /* Money tab: quiet, bank-statement surfaces (neutral = trust; desaturate fills) */
   #page-money .panel { background: var(--card); border: 1px solid var(--line); }
-  #page-money .fin-grid { gap: 40px; padding: 8px 4px 4px; }
+
   #page-money .fin-lbl { letter-spacing: .02em; }
   #page-money .filter-chip { background: transparent; border: 1px solid var(--line); }
   #page-money .filter-chip[aria-pressed="true"] { background: var(--grey-pill); color: var(--text); border-color: var(--line); }
@@ -821,10 +822,7 @@
   .dash-item .lbl { letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.6875rem; color: rgba(255,255,255,.72); }
 
   /* Tinted stat tiles on Money (semantics via tint, text contrast untouched) */
-  .fin-item.tint-in { background: var(--green-soft); border-radius: 16px; padding: 12px 16px; }
-  .fin-item.tint-out { background: rgba(185, 58, 58, 0.08); border-radius: 16px; padding: 12px 16px; }
-  [data-theme="dark"] .fin-item.tint-out { background: rgba(240, 142, 142, 0.08); }
-  .fin-item.tint-neutral { background: var(--grey-pill); border-radius: 16px; padding: 12px 16px; }
+  .fin-item { border-radius: 16px; padding: 14px 16px; }
 
   /* Floating chips: small pills that sit on card edges */
   .float-chip {
@@ -1027,8 +1025,7 @@
   .fin-item.tint-neutral .fin-lbl { color: rgba(255,255,255,.72); }
   .fin-item.tint-neutral .fin-num { color: #fff; }
   .fin-item.tint-neutral .fin-num.fin-profit-neg { color: #F5C97B; }
-  .fin-grid { gap: 12px; }
-  .fin-item { padding: 14px 16px; }
+
   .fin-num { font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 700; letter-spacing: -0.5px; }
 
   /* MORE: section identity via tinted icon chips */
@@ -1070,7 +1067,10 @@
   [data-theme="dark"] .panel { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.30); }
 
   /* 4. Money tiles in light: tints stay soft but gain a border + deeper number colours */
-  .fin-item.tint-in { border: 1px solid rgba(23, 122, 75, 0.25); }
+  .fin-item.tint-in { background: var(--green-soft); border: 1px solid rgba(23, 122, 75, 0.25); }
+  .fin-item.tint-out { background: rgba(185, 58, 58, 0.08); border: 1px solid rgba(185, 58, 58, 0.22); }
+  [data-theme="dark"] .fin-item.tint-out { background: rgba(240, 142, 142, 0.08); }
+  [data-theme="dark"] .fin-item.tint-in { background: var(--green-soft); }
   .fin-item.tint-in .fin-num { color: #116335; }
   .fin-item.tint-out { border: 1px solid rgba(185, 58, 58, 0.22); }
   .fin-item.tint-out .fin-num { color: #9E2F2F; }
