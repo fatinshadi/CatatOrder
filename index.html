@@ -10,42 +10,42 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --purple: #6A50D6;          /* deepened for 4.5:1 on white */
+    --purple: #6A50D6;
     --purple-soft: #E4E0FB;
     --purple-deep: #14196B;
-    --bg: #FFFFFF;
+    --bg: #FAFAFC;
     --text: #1E1E1E;
-    --body: #4A4A4A;            /* 8.9:1 on white */
-    --muted: #6E6E6E;           /* 4.9:1 on white */
-    --line: #C9C9D4;            /* 2.2:1 vs white — meets 3:1 for UI borders */
+    --body: #4A4A4A;
+    --muted: #6E6E6E;
+    --line: #C9C9D4;
     --grey-pill: #F3F2F7;
-    --danger: #B93A3A;          /* 5.4:1 on white */
-    --green: #177A4B;           /* 5.0:1 on white */
+    --danger: #B93A3A;
+    --green: #177A4B;
     --green-soft: #E3F5EC;
     --amber-bg: #FDF3DC;
-    --amber-text: #7A5410;      /* 6.0:1 on the amber background */
-    --panel-dark: #101010;
+    --amber-text: #7A5410;
+    --panel-dark: #14196B;
     --card: #FFFFFF;
   }
-  [data-theme="dark"] {
-    --purple: #A693F5;          /* 7.0:1 on the dark background */
+    [data-theme="dark"] {
+    --purple: #A693F5;
     --purple-soft: #26224A;
     --purple-deep: #A5B4FF;
     --bg: #121118;
     --text: #F0EFF6;
-    --body: #C9C8D4;            /* 9.5:1 on dark bg */
-    --muted: #A2A1AE;           /* 5.6:1 on dark bg */
-    --line: #4A4956;            /* 3.1:1 vs dark bg */
+    --body: #C9C8D4;
+    --muted: #A2A1AE;
+    --line: #4A4956;
     --grey-pill: #23222C;
-    --danger: #F08E8E;          /* 6.5:1 on dark bg */
-    --green: #6FD39E;           /* 8.0:1 on dark bg */
+    --danger: #F08E8E;
+    --green: #6FD39E;
     --green-soft: #16302A;
     --amber-bg: #382E12;
-    --amber-text: #EDC06A;      /* 8.5:1 on the amber background */
-    --panel-dark: #0A0A0E;
+    --amber-text: #EDC06A;
+    --panel-dark: #1B1A40;
     --card: #1B1A22;
   }
-  /* honour Windows/macOS high-contrast preference with stronger text */
+    /* honour Windows/macOS high-contrast preference with stronger text */
   @media (prefers-contrast: more) {
     :root { --body: #2A2A2A; --muted: #4A4A4A; --line: #9A9AA6; }
     [data-theme="dark"] { --body: #E4E3EE; --muted: #C5C4D1; --line: #767582; }
@@ -57,7 +57,7 @@
     font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--text);
-    font-size: 1rem;
+    font-size: 16px;
     line-height: 1.55;
     padding-bottom: 0;
   }
@@ -181,6 +181,8 @@
     margin: 0; font-size: clamp(1.875rem, 4.5vw, 2.75rem);
     font-weight: 700; letter-spacing: -1px; line-height: 1.15;
   }
+  .hero-sparkle { display: inline-block; vertical-align: 14px; margin-left: 6px; opacity: .5; animation: twinkle 4s ease-in-out infinite; }
+  html[data-reduce-motion] .hero-sparkle { animation: none; }
   .hero .grad {
     background: linear-gradient(90deg, #F5A25D, #B06AE0, #7B61E8);
     -webkit-background-clip: text;
@@ -212,18 +214,21 @@
 
   /* ---------- Panels ---------- */
   .panel {
-    border-radius: 24px;
-    padding: 24px;
-    margin-top: 28px;
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    background: var(--card);
   }
-  @media (min-width: 640px) { .panel { padding: 32px; } }
-  .panel-dark { background: var(--panel-dark); color: #fff; }
-  .panel-purple { background: var(--purple); }
-  .panel-lav { background: var(--purple-soft); }
+  @media (min-width: 640px) { .panel { padding: 24px; } }
+  .panel-dark { background: var(--panel-dark); color: #fff; }  /* the ONE large accent panel */
+  .panel-purple { background: var(--bg); }
+  .panel-lav { background: var(--bg); }
   .panel-white { background: var(--card); border: 1px solid var(--line); }
 
-  h2 { margin: 0 0 16px; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.3px; }
-  .panel-dark h2, .panel-purple h2 { color: #fff; }
+  h2 { margin: 0 0 16px; font-size: 20px; font-weight: 600; letter-spacing: -0.3px; }
+  .panel-dark h2 { color: #fff; }
+  .panel-purple h2 { color: var(--text); }
   label { display: block; font-weight: 500; margin: 14px 0 6px; font-size: 0.875rem; color: var(--body); }
   .small-note { font-size: 0.8125rem; color: var(--muted); margin: 8px 0 0; line-height: 1.5; }
 
@@ -356,6 +361,9 @@
   .qty-input { width: 72px; text-align: center; flex-shrink: 0; padding: 10px 6px !important; }
   .qty-row .psub { width: 100%; text-align: right; color: var(--muted); font-size: 0.8125rem; }
 
+  .order-total, .fin-num, .fin-cat-pill, .prep-pill, .order-compact-right .order-total, .cart-summary, .pprice { font-variant-numeric: tabular-nums; }
+  .order-compact-right .order-total, .order-total, .fin-cat-row .fin-cat-pill, .fin-cat-row .prep-pill, .prep-check-row .prep-pill, .product-item .pprice, .dash-item .num, .tile .tprice { text-align: right; }
+  .dash-item .num, .fin-num { font-variant-numeric: tabular-nums; }
   .total-line {
     display: flex; justify-content: space-between; align-items: center;
     margin-top: 18px; font-size: 1.125rem; font-weight: 600;
@@ -366,7 +374,7 @@
   }
   .checkbox-line input { width: 22px; height: 22px; accent-color: var(--purple); }
   .error-msg { color: var(--danger); font-size: 0.875rem; margin-top: 12px; font-weight: 500; }
-  .empty { color: var(--muted); padding: 12px 0; font-style: italic; }
+  .empty { color: var(--muted); padding: 16px 0; }
 
   /* ---------- Attachments ---------- */
   .att-thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
@@ -433,6 +441,8 @@
     transition: background .3s ease, color .3s ease;
   }
   .tag.paid { background: var(--green-soft); color: var(--green); }
+  .tag.paid::before { content: '¹3'; margin-right: 4px; font-weight: 700; }
+  .tag.unpaid::before { content: 'CF'; margin-right: 4px; font-size: 0.6em; vertical-align: 0.15em; }
   .tag.unpaid { background: var(--amber-bg); color: var(--amber-text); }
   .order-actions { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
   .order-actions .btn { min-height: 44px; padding: 10px 16px; font-size: 0.875rem; }
@@ -455,6 +465,7 @@
   .fin-lbl { font-size: 0.8125rem; color: var(--muted); margin-top: 2px; }
   .fin-cat-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .fin-cat-row:last-child { border-bottom: none; }
+  .fin-cat-pill, .product-item .pprice { color: var(--danger); }
   .fin-cat-pill { background: var(--grey-pill); color: var(--body); border-radius: 999px; padding: 5px 14px; font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
   .fin-profit-pos { color: var(--green); }
   .fin-profit-neg { color: var(--danger); }
@@ -702,6 +713,56 @@
   .success-text { font-weight: 600; font-size: 1rem; margin: 0; }
   html[data-reduce-motion] .success-card.enter-success { animation: none; }
 
+  /* ---------- Today / Orders / Money new components ---------- */
+  .today-date { color: rgba(255,255,255,.75); margin: 0 0 14px; font-size: 0.9375rem; }
+  .btn-new-order { width: 100%; margin-top: 20px; height: 52px; font-size: 1.0625rem; }
+  .setup-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .setup-row:last-child { border-bottom: none; }
+  .setup-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--green); flex-shrink: 0; }
+  .setup-row span { flex: 1; }
+  .setup-row.done span { color: var(--muted); text-decoration: line-through; }
+  .setup-go { min-height: 38px; padding: 6px 14px; font-size: 0.8125rem; }
+  .prep-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .prep-progress-bar { flex: 1; height: 8px; border-radius: 999px; background: var(--grey-pill); overflow: hidden; }
+  .prep-progress-fill { height: 100%; background: var(--green); border-radius: 999px; transition: width .3s ease; }
+  html[data-reduce-motion] .prep-progress-fill { transition: none; }
+  .prep-progress-text { font-size: 0.8125rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .prep-check-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .prep-check-row:last-child { border-bottom: none; }
+  .prep-check-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--green); flex-shrink: 0; }
+  .prep-check-row .prep-name { flex: 1; font-weight: 500; }
+  .prep-check-row.checked .prep-name { color: var(--muted); text-decoration: line-through; }
+  input[type="search"] {
+    width: 100%; padding: 12px 16px; font-size: 1rem; font-family: inherit;
+    border: 1px solid var(--line); border-radius: 14px;
+    background: var(--card); color: var(--text); height: 48px; box-sizing: border-box;
+    margin-bottom: 12px;
+  }
+  .filter-chip {
+    background: var(--grey-pill); color: var(--text);
+    border-radius: 999px; padding: 8px 16px; min-height: 40px;
+    font-family: inherit; font-size: 0.875rem; font-weight: 500;
+    transition: background .2s ease, color .2s ease;
+  }
+  .filter-chip:hover { background: var(--purple-soft); }
+  .filter-chip[aria-pressed="true"], .filter-chip.active { background: var(--purple); color: #fff; }
+  .order-compact {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    cursor: pointer; min-height: 44px;
+  }
+  .order-compact-left { min-width: 0; }
+  .order-compact-left .order-date { margin-left: 4px; }
+  .order-compact-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .order-details { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .order-att-preview { margin-top: 6px; }
+  .fin-bar { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .fin-bar-row { display: flex; align-items: center; gap: 10px; }
+  .fin-bar-lbl { width: 90px; font-size: 0.75rem; color: var(--muted); flex-shrink: 0; }
+  .fin-bar-track { flex: 1; height: 12px; border-radius: 999px; background: var(--grey-pill); overflow: hidden; }
+  .fin-bar-in { height: 100%; background: var(--green); border-radius: 999px; min-width: 2px; transition: width .3s ease; }
+  .fin-bar-out { height: 100%; background: var(--danger); border-radius: 999px; min-width: 2px; transition: width .3s ease; }
+  html[data-reduce-motion] .fin-bar-in, html[data-reduce-motion] .fin-bar-out { transition: none; }
+
   /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -799,22 +860,7 @@
 <div id="offlinePill" hidden data-i18n="offline.pill">Offline — saved on this device</div>
 
 <div class="bg-decor" aria-hidden="true">
-  <span class="sparkle" style="top:10%;left:6%;animation-delay:0s">
-    <svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 0 L10.8 7.2 L18 9 L10.8 10.8 L9 18 L7.2 10.8 L0 9 L7.2 7.2 Z" fill="#7B61E8" opacity=".35"/></svg>
-  </span>
-  <span class="sparkle" style="top:22%;right:10%;animation-delay:1.2s">
-    <svg width="13" height="13" viewBox="0 0 18 18"><path d="M9 0 L10.8 7.2 L18 9 L10.8 10.8 L9 18 L7.2 10.8 L0 9 L7.2 7.2 Z" fill="#7B61E8" opacity=".3"/></svg>
-  </span>
-  <span class="sparkle" style="top:55%;left:3%;animation-delay:2.1s">
-    <svg width="15" height="15" viewBox="0 0 18 18"><path d="M9 0 L10.8 7.2 L18 9 L10.8 10.8 L9 18 L7.2 10.8 L0 9 L7.2 7.2 Z" fill="#7B61E8" opacity=".28"/></svg>
-  </span>
-  <span class="sparkle" style="top:70%;right:6%;animation-delay:.6s">
-    <svg width="20" height="20" viewBox="0 0 18 18"><path d="M9 0 L10.8 7.2 L18 9 L10.8 10.8 L9 18 L7.2 10.8 L0 9 L7.2 7.2 Z" fill="#7B61E8" opacity=".3"/></svg>
-  </span>
-  <span class="sparkle" style="top:88%;left:40%;animation-delay:1.8s">
-    <svg width="14" height="14" viewBox="0 0 18 18"><path d="M9 0 L10.8 7.2 L18 9 L10.8 10.8 L9 18 L7.2 10.8 L0 9 L7.2 7.2 Z" fill="#7B61E8" opacity=".25"/></svg>
-  </span>
-</div>
+          </div>
 
 <a class="skip-link" href="#mainContent">Skip to main content</a>
 
@@ -851,9 +897,15 @@
   <div class="tab-page" id="page-today" role="tabpanel" aria-labelledby="tab-today">
 <!-- Hero -->
     <div class="hero">
-      <h1>Catat<span class="grad">Order</span></h1>
+      <h1>Catat<span class="grad">Order</span><span class="hero-sparkle" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 18 18"><path d="M9 0 L10.8 7.2 L18 9 L10.8 10.8 L9 18 L7.2 10.8 L0 9 L7.2 7.2 Z" fill="#7B61E8"/></svg></span></h1>
       <p data-i18n="app.tagline">Catat semua order, kira siap.</p>
     </div>
+
+    <!-- Setup checklist (auto-hides when complete) -->
+    <section class="panel panel-white reveal" id="setupCard" aria-labelledby="setupHeading" hidden>
+      <h2 id="setupHeading" data-i18n="setup.heading">Getting started</h2>
+      <div id="setupList"></div>
+    </section>
 
     <!-- Backup reminder banner (shown conditionally) -->
     <div class="backup-banner" id="backupBanner" hidden>
@@ -871,7 +923,7 @@
       <button class="banner-later" id="bannerLaterBtn" data-i18n="banner.later">Later</button>
     </div>
 
-    <!-- Dashboard -->
+    <!-- Today -->
     <section class="panel panel-dark reveal" aria-labelledby="dashHeading">
       <span class="corner-sparkle tl" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 18 18"><path d="M9 0 L10.8 7.2 L18 9 L10.8 10.8 L9 18 L7.2 10.8 L0 9 L7.2 7.2 Z" fill="#7B61E8" opacity=".7"/></svg>
@@ -879,17 +931,20 @@
       <span class="corner-sparkle br" aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 18 18"><path d="M9 0 L10.8 7.2 L18 9 L10.8 10.8 L9 18 L7.2 10.8 L0 9 L7.2 7.2 Z" fill="#B06AE0" opacity=".6"/></svg>
       </span>
-      <h2 id="dashHeading" data-i18n="dash.heading">Dashboard</h2>
+      <h2 id="dashHeading" data-i18n="dash.heading">Today</h2>
+      <p class="today-date" id="todayDate"></p>
       <div class="dash-grid">
-        <div class="dash-item"><div class="num" id="dashOrders">0</div><div class="lbl" data-i18n="dash.orders">Orders</div></div>
-        <div class="dash-item"><div class="num" id="dashPaid">RM0</div><div class="lbl" data-i18n="dash.paid">Total paid</div></div>
-        <div class="dash-item"><div class="num" id="dashUnpaid">RM0</div><div class="lbl" data-i18n="dash.unpaid">Still unpaid</div></div>
+        <div class="dash-item"><div class="num" id="dashSalesToday">RM 0.00</div><div class="lbl" data-i18n="dash.salesToday">Sales today</div></div>
+        <div class="dash-item"><div class="num" id="dashToCollect">RM 0.00</div><div class="lbl" data-i18n="dash.toCollect">Still to collect</div></div>
+        <div class="dash-item"><div class="num" id="dashOrdersToday">0</div><div class="lbl" data-i18n="dash.ordersToday">Orders today</div></div>
       </div>
+      <button class="btn btn-primary btn-new-order" id="todayNewOrderBtn" data-i18n="dash.newOrder">New order</button>
     </section>
 
-    <!-- What to prepare -->
+    <!-- What to prepare: tick-off checklist -->
     <section class="panel panel-white reveal" aria-labelledby="prepHeading">
       <h2 id="prepHeading" data-i18n="prep.heading">What to prepare</h2>
+      <div id="prepProgress" class="prep-progress" hidden></div>
       <div id="prepList"></div>
     </section>
 
@@ -944,6 +999,13 @@
 <!-- Orders -->
     <section class="panel panel-lav reveal" aria-labelledby="ordersHeading">
       <h2 id="ordersHeading" data-i18n="orders.heading">Orders</h2>
+      <input type="search" id="orderSearch" placeholder="Search customer or product" autocomplete="off" data-i18n-ph="orders.searchPlaceholder" aria-label="Search orders">
+      <div class="chip-row" id="orderFilters" role="group" aria-label="Filter orders">
+        <button class="filter-chip" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-chip" data-filter="unpaid" aria-pressed="false">Unpaid</button>
+        <button class="filter-chip" data-filter="paid" aria-pressed="false">Paid</button>
+        <button class="filter-chip" data-filter="today" aria-pressed="false">Today</button>
+      </div>
       <div id="orderList"></div>
     </section>
 
@@ -952,56 +1014,82 @@
     </div>
   </div>
   <div class="tab-page" id="page-money" role="tabpanel" aria-labelledby="tab-money" hidden>
-<!-- Expenses -->
-    <section class="panel panel-lav reveal" aria-labelledby="expHeading">
-      <h2 id="expHeading" data-i18n="exp.heading">Expenses</h2>
-      <div class="form-card">
-        <p class="form-note" data-i18n="exp.allRequired">All fields are required except the note.</p>
-        <div class="products-row">
-          <div class="field field-name">
-            <label for="expDesc" data-i18n="exp.desc">Description</label>
-            <input type="text" id="expDesc" maxlength="60" placeholder="e.g. Packaging bags" autocomplete="off" aria-required="true">
-          </div>
-          <div class="field field-price">
-            <label for="expAmount" data-i18n="exp.amount">Amount (RM)</label>
-            <input type="number" id="expAmount" min="0" max="99999" step="0.01" placeholder="0.00" autocomplete="off" aria-required="true">
-          </div>
-        </div>
-        <div class="products-row" style="margin-top:12px;">
-          <div class="field field-name">
-            <label for="expCategory" data-i18n="exp.category">Category</label>
-            <select id="expCategory" aria-required="true"></select>
-          </div>
-          <div class="field field-name">
-            <label for="expChannel" data-i18n="exp.channel">Payment channel</label>
-            <select id="expChannel" aria-required="true"></select>
-          </div>
-        </div>
-        <div class="products-row" style="margin-top:12px;">
-          <div class="field field-name">
-            <label for="expNote" data-i18n="exp.note">Note (optional)</label>
-            <input type="text" id="expNote" maxlength="80" autocomplete="off">
-          </div>
-          <button class="btn btn-primary btn-add-product" id="addExpenseBtn" data-i18n="exp.add">Add expense</button>
-        </div>
-        <div id="expenseList"></div>
-      </div>
-    </section>
-
-    <!-- Financial summary -->
+<!-- Financial summary -->
     <section class="panel panel-white reveal" aria-labelledby="finHeading">
       <h2 id="finHeading" data-i18n="fin.heading">Financial summary</h2>
+      <div class="chip-row" id="moneyFilters" role="group" aria-label="Period">
+        <button class="filter-chip" data-period="today" aria-pressed="false" data-i18n="fin.period.today">Today</button>
+        <button class="filter-chip" data-period="7days" aria-pressed="false" data-i18n="fin.period.7days">7 days</button>
+        <button class="filter-chip" data-period="month" aria-pressed="false" data-i18n="fin.period.month">This month</button>
+        <button class="filter-chip" data-period="all" aria-pressed="true" data-i18n="fin.period.all">All</button>
+      </div>
       <div class="fin-grid">
-        <div class="fin-item"><div class="fin-num" id="finRevenue">RM 0.00</div><div class="fin-lbl" data-i18n="fin.revenue">Revenue</div></div>
-        <div class="fin-item"><div class="fin-num" id="finExpenses">RM 0.00</div><div class="fin-lbl" data-i18n="fin.expenses">Expenses</div></div>
+        <div class="fin-item"><div class="fin-num" id="finRevenue">RM 0.00</div><div class="fin-lbl" data-i18n="fin.in">Money in</div></div>
+        <div class="fin-item"><div class="fin-num" id="finExpenses">RM 0.00</div><div class="fin-lbl" data-i18n="fin.out">Money out</div></div>
         <div class="fin-item"><div class="fin-num" id="finProfit">RM 0.00</div><div class="fin-lbl" data-i18n="fin.profit">Profit</div></div>
+      </div>
+      <div class="fin-bar" id="finBar" role="img" aria-label="Money in and money out comparison">
+        <div class="fin-bar-row"><span class="fin-bar-lbl" data-i18n="fin.in">Money in</span><div class="fin-bar-track"><div class="fin-bar-in" id="finBarIn"></div></div></div>
+        <div class="fin-bar-row"><span class="fin-bar-lbl" data-i18n="fin.out">Money out</span><div class="fin-bar-track"><div class="fin-bar-out" id="finBarOut"></div></div></div>
       </div>
       <div id="finByCategory"></div>
     </section>
 
-        <div class="row" style="margin-top:18px;">
+    <div class="row" style="margin-top:18px;">
       <button class="btn btn-primary" id="copyExcelBtn" style="flex:1;height:48px;" data-i18n="nav.excel">Copy for Excel</button>
     </div>
+<!-- Expenses -->
+    <section class="panel panel-lav reveal" aria-labelledby="expHeading" style="margin-top:28px;">
+      <h2 id="expHeading" data-i18n="exp.heading">Expenses</h2>
+      <div class="form-card">
+        <p class="form-note" data-i18n="exp.quickNote">Quick add: type an amount and pick a category, or open the full form.</p>
+        <div class="products-row">
+          <div class="field field-price">
+            <label for="quickExpAmount" data-i18n="exp.amount">Amount (RM)</label>
+            <input type="number" id="quickExpAmount" min="0" max="99999" step="0.01" placeholder="0.00" autocomplete="off" inputmode="decimal" aria-label="Quick expense amount">
+          </div>
+          <button class="btn btn-primary btn-add-product" id="quickAddExpBtn" data-i18n="exp.quickAdd">Add</button>
+        </div>
+        <div class="chip-row" id="quickCatChips" role="group" aria-label="Expense category"></div>
+        <details style="margin-top:12px;">
+          <summary style="cursor:pointer;font-weight:500;min-height:44px;display:inline-flex;align-items:center;" data-i18n="exp.fullForm">Full expense form</summary>
+          <div style="margin-top:10px;">
+            <p class="form-note" data-i18n="exp.allRequired">All fields are required except the note.</p>
+            <div class="products-row">
+              <div class="field field-name">
+                <label for="expDesc" data-i18n="exp.desc">Description</label>
+                <input type="text" id="expDesc" maxlength="60" placeholder="e.g. Packaging bags" autocomplete="off" aria-required="true">
+              </div>
+              <div class="field field-price">
+                <label for="expAmount" data-i18n="exp.amount">Amount (RM)</label>
+                <input type="number" id="expAmount" min="0" max="99999" step="0.01" placeholder="0.00" autocomplete="off" aria-required="true">
+              </div>
+            </div>
+            <div class="products-row" style="margin-top:12px;">
+              <div class="field field-name">
+                <label for="expCategory" data-i18n="exp.category">Category</label>
+                <select id="expCategory" aria-required="true"></select>
+              </div>
+              <div class="field field-name">
+                <label for="expChannel" data-i18n="exp.channel">Payment channel</label>
+                <select id="expChannel" aria-required="true"></select>
+              </div>
+            </div>
+            <div class="products-row" style="margin-top:12px;">
+              <div class="field field-name">
+                <label for="expNote" data-i18n="exp.note">Note (optional)</label>
+                <input type="text" id="expNote" maxlength="80" autocomplete="off">
+              </div>
+            </div>
+            <div class="row" style="margin-top:12px;">
+              <button class="btn btn-primary btn-add-product" id="addExpenseBtn" data-i18n="exp.add">Add expense</button>
+            </div>
+          </div>
+        </details>
+        <div id="expenseList"></div>
+      </div>
+    </section>
+
   </div>
   <div class="tab-page" id="page-more" role="tabpanel" aria-labelledby="tab-more" hidden>
 <!-- Products -->
@@ -1263,7 +1351,7 @@
   ];
   var TRANSLATIONS = {
     "en": {
-      "app.tagline": "Catat semua order, kira siap.",
+      "app.tagline": "Catat order, kira duit — semua dalam satu tempat.",
       "tab.today": "Today",
       "tab.sell": "Sell",
       "tab.orders": "Orders",
@@ -1295,7 +1383,42 @@
       "banner.backup": "Download backup",
       "banner.later": "Later",
       "banner.never": "never",
-      "dash.heading": "Dashboard",
+      "dash.heading": "Today",
+      "dash.salesToday": "Sales today",
+      "dash.toCollect": "Still to collect",
+      "dash.ordersToday": "Orders today",
+      "dash.newOrder": "New order",
+      "setup.heading": "Getting started",
+      "setup.appReady": "App ready",
+      "setup.addProducts": "Add your products",
+      "setup.firstOrder": "Take your first order",
+      "setup.firstBackup": "Download your first backup",
+      "setup.go": "Go",
+      "prep.progress": "{done} of {total} packed",
+      "prep.check.aria": "Mark {name} ({qty}) as packed",
+      "orders.searchPlaceholder": "Search customer or product",
+      "orders.filter.all": "All",
+      "orders.filter.unpaid": "Unpaid",
+      "orders.filter.paid": "Paid",
+      "orders.filter.today": "Today",
+      "orders.noMatch": "No orders match — try a different search or filter.",
+      "orders.emptyCta": "Take your first order",
+      "orders.expand.aria": "Order {no} for {name}. Expand for details.",
+      "orders.markPaid": "Mark paid",
+      "orders.remind": "Remind",
+      "orders.remind.msg": "Hi {name}, a friendly reminder for order #{no}, {total}. Thank you!",
+      "orders.remind.copied": "Reminder copied! Paste it in WhatsApp.",
+      "fin.in": "Money in",
+      "fin.out": "Money out",
+      "fin.period.today": "Today",
+      "fin.period.7days": "7 days",
+      "fin.period.month": "This month",
+      "fin.period.all": "All",
+      "fin.bar.aria": "Money in {in}, money out {out}.",
+      "exp.quickNote": "Quick add: type an amount and pick a category, or open the full form.",
+      "exp.quickAdd": "Add",
+      "exp.fullForm": "Full expense form",
+      "exp.errAmount": "Type an amount first.",
       "dash.orders": "Orders",
       "dash.paid": "Total paid",
       "dash.unpaid": "Still unpaid",
@@ -1304,9 +1427,9 @@
       "prod.price": "Price (RM)",
       "prod.add": "Add product",
       "prod.remove": "Remove",
-      "prod.empty": "No products yet. Add your first product using the form.",
+      "prod.empty": "No products yet. Add your first product and it appears here.",
       "prod.namePlaceholder": "e.g. Cookies",
-      "prod.err": "Please enter a product name and a price.",
+      "prod.err": "Add the product name and price first, then save.",
       "prod.added": "Product added",
       "prod.removed": "Product removed",
       "prod.removeTitle": "Remove product?",
@@ -1321,7 +1444,7 @@
       "order.attach": "Attach proof",
       "order.save": "Save order",
       "order.attachNote": "Payment proofs may show bank details. Crop out anything you don't need, and delete the proof once payment is confirmed.",
-      "order.hint": "Tap a product to add it. Then fill in the customer below.",
+      "order.hint": "Tap a product to start the order, then add the customer below.",
       "order.attachOptional": "Add proof (optional)",
       "order.tile.each": "each",
       "order.sameAsLast": "Same as last order",
@@ -1340,8 +1463,8 @@
       "sale.inperson": "In person",
       "sale.other": "Other",
       "sale.none": "",
-      "order.errName": "Add the customer's name to save this order.",
-      "order.errItems": "Add at least one item — tap a product above.",
+      "order.errName": "Almost there — just add the customer's name.",
+      "order.errItems": "Almost there — tap a product above to add at least one item.",
       "order.savedToast": "Order #{no} saved",
       "order.savedAnnounce": "Order {no} saved for {name}, total {total}",
       "order.bigQty.title": "Are you sure?",
@@ -1359,7 +1482,7 @@
       "order.subtotal": "Subtotal:",
       "order.draftRestored": "Unfinished order restored.",
       "prep.heading": "What to prepare",
-      "prep.empty": "Nothing to prepare yet. Quantities appear once you save orders.",
+      "prep.empty": "Nothing to prepare yet. Save an order and the packing list appears here.",
       "exp.heading": "Expenses",
       "exp.allRequired": "All fields are required except the note.",
       "exp.desc": "Description",
@@ -1371,7 +1494,7 @@
       "exp.add": "Add expense",
       "exp.added": "Expense added",
       "exp.err": "Please enter a description and an amount.",
-      "exp.empty": "No expenses yet. Track what you spend on the business here.",
+      "exp.empty": "No expenses yet. Note down what you spend so profit stays accurate.",
       "exp.remove": "Remove",
       "exp.removedToast": "Expense deleted.",
       "exp.cat.materials": "Materials / stock",
@@ -1393,7 +1516,7 @@
       "fin.byCategory.empty": "Expense categories appear once you add expenses.",
       "fin.received": "{n} of {total} paid",
       "orders.heading": "Orders",
-      "orders.empty": "No orders yet. Save your first one above.",
+      "orders.empty": "No orders yet — your first sale will show up here.",
       "orders.tag.paid": "Paid",
       "orders.tag.unpaid": "Unpaid",
       "orders.tag.aria.paid": "Order {no}, {name}, paid. Press to mark unpaid.",
@@ -1410,7 +1533,7 @@
       "orders.status.paid": "paid",
       "orders.status.unpaid": "unpaid",
       "trash.heading": "Recently deleted",
-      "trash.empty": "Nothing here. Deleted orders rest for 30 days before they are gone for good.",
+      "trash.empty": "Nothing here. Deleted orders stay 30 days, just in case.",
       "trash.deletedOn": "deleted {date}",
       "trash.daysLeft": "{n} days left",
       "trash.restore": "Restore",
@@ -1461,7 +1584,7 @@
       "receipt.statusUnpaid": "UNPAID",
       "receipt.thanks": "Thank you!",
       "receipt.langLabel": "Receipt language",
-      "excel.noneToast": "No orders to copy yet.",
+      "excel.noneToast": "Nothing to copy yet — save an order or expense first.",
       "excel.copiedToast": "Copied! Paste into Excel or Google Sheets.",
       "excel.copyFailToast": "Could not copy — try a different browser.",
       "excel.col.no": "Order no",
@@ -1738,7 +1861,7 @@
     // screen readers only hear the final value: hide intermediate frames
     el.setAttribute("aria-hidden", "true");
     var t0 = performance.now();
-    var dur = 700;
+    var dur = 400;
     function frame(t) {
       var p = Math.min(1, (t - t0) / dur);
       var eased = 1 - Math.pow(1 - p, 3);
@@ -2791,46 +2914,103 @@
   $("copyExcelBtn").addEventListener("click", onCopyExcel);
   $("copyExcelBtnOrders").addEventListener("click", onCopyExcel);
 
+  /* ---------- Orders: search, filters, compact expandable cards ---------- */
+  var orderFilter = "all";
+  var orderSearchQ = "";
+  var expandedOrder = null;
+
+  function orderMatches(o) {
+    if (orderFilter === "paid" && !o.paid) return false;
+    if (orderFilter === "unpaid" && o.paid) return false;
+    if (orderFilter === "today" && !isToday(o.date)) return false;
+    if (orderSearchQ) {
+      var hay = (o.customer + " " + o.items.map(function (it) { return it.name; }).join(" ")).toLowerCase();
+      if (hay.indexOf(orderSearchQ) === -1) return false;
+    }
+    return true;
+  }
+
+  function remindMsg(o) {
+    return t("orders.remind.msg", { name: o.customer, no: o.no, total: rm(o.total) });
+  }
+
   function renderOrders() {
     var el = $("orderList");
     if (!orders.length) {
-      el.innerHTML = '<div class="empty">' + t("orders.empty") + '</div>';
+      el.innerHTML = '<div class="empty">' + t("orders.empty") + "</div>" +
+        '<div class="row" style="margin-top:14px;"><a class="btn btn-primary" href="#sell" style="flex:1;text-align:center;text-decoration:none;">' + t("orders.emptyCta") + "</a></div>";
       knownNos = new Set();
       return;
     }
-    var currentNos = new Set(orders.map(function (o) { return o.no; }));
+    var filtered = orders.filter(orderMatches);
+    if (!filtered.length) {
+      el.innerHTML = '<div class="empty">' + t("orders.noMatch") + "</div>";
+      return;
+    }
     var receiptSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg>';
     var delSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>';
-    el.innerHTML = orders.map(function (o) {
+    var currentNos = new Set(orders.map(function (o) { return o.no; }));
+    el.innerHTML = filtered.map(function (o) {
       var isNew = knownNos !== null && !knownNos.has(o.no);
+      var expanded = expandedOrder === o.no;
       var statusLabel = o.paid
         ? t("orders.tag.aria.paid", { no: o.no, name: esc(o.customer) })
         : t("orders.tag.aria.unpaid", { no: o.no, name: esc(o.customer) });
-      return '<div class="order-card' + (isNew ? " enter" : "") + '" data-order="' + o.no + '">' +
-        '<div class="order-top">' +
-          '<div><span class="order-no">#' + o.no + "</span> <span class='order-date'> · " + esc(o.date) + "</span></div>" +
-          '<button class="tag ' + (o.paid ? "paid" : "unpaid") + '" data-paid="' + o.no + '" aria-pressed="' + o.paid + '" aria-label="' + statusLabel + '">' +
-            (o.paid ? t("orders.tag.paid") : t("orders.tag.unpaid")) + "</button>" +
-        "</div>" +
-        '<div class="order-cust">' + esc(o.customer) + "</div>" +
-        '<div class="order-items">' +
-          o.items.map(function (it) { return esc(it.name) + " × " + it.qty; }).join(" · ") +
-        "</div>" +
-        (o.channel && SALE_CHANNELS.indexOf(o.channel) !== -1 && o.channel !== "other"
-          ? '<div class="order-date">' + t("order.channel") + ": " + t("sale." + o.channel) + "</div>"
-          : "") +
-        '<div class="order-total">' + rm(o.total) + "</div>" +
-        '<div class="order-actions">' +
-          '<button class="btn btn-secondary" data-receipt="' + o.no + '">' + receiptSvg + t("orders.receipt") + "</button>" +
-          '<button class="btn btn-outline att-pill" data-atts="' + o.no + '" aria-label="' + esc(t("orders.attachments.aria", { no: o.no })) + '">' + paperclipSvg + '<span data-attcount="' + o.no + '">' + t("orders.attachments") + "</span></button>" +
-          '<button class="btn-text-danger" data-del="' + o.no + '" aria-label="' + esc(t("orders.delete.aria", { no: o.no, name: esc(o.customer) })) + '">' + delSvg + t("orders.delete") + "</button>" +
-        "</div>" +
+      var compact = '<div class="order-compact" data-expand="' + o.no + '" role="button" tabindex="0" aria-expanded="' + expanded + '" aria-label="' + esc(t("orders.expand.aria", { no: o.no, name: o.customer })) + '">' +
+        '<div class="order-compact-left"><span class="order-no">#' + o.no + "</span> <span class='order-date'>" + esc(o.customer) + "</span></div>" +
+        '<div class="order-compact-right"><span class="order-total">' + rm(o.total) + "</span>" +
+        '<button class="tag ' + (o.paid ? "paid" : "unpaid") + '" data-paid="' + o.no + '" aria-pressed="' + o.paid + '" aria-label="' + statusLabel + '">' +
+          (o.paid ? t("orders.tag.paid") : t("orders.tag.unpaid")) + "</button></div>" +
         "</div>";
+      var details = expanded ? (
+        '<div class="order-details">' +
+          '<div class="order-items">' + o.items.map(function (it) { return esc(it.name) + " × " + it.qty; }).join(" · ") + "</div>" +
+          (o.channel && SALE_CHANNELS.indexOf(o.channel) !== -1 && o.channel !== "other"
+            ? '<div class="order-date">' + t("order.channel") + ": " + t("sale." + o.channel) + "</div>"
+            : "") +
+          '<div class="order-att-preview" data-attview="' + o.no + '"></div>' +
+          '<div class="order-actions">' +
+            (!o.paid ? '<button class="btn btn-secondary" data-markpaid="' + o.no + '">' + t("orders.markPaid") + "</button>" : "") +
+            (!o.paid ? '<button class="btn btn-outline" data-remind="' + o.no + '">' + t("orders.remind") + "</button>" : "") +
+            '<button class="btn btn-secondary" data-receipt="' + o.no + '">' + receiptSvg + t("orders.receipt") + "</button>" +
+            '<button class="btn-text-danger" data-del="' + o.no + '" aria-label="' + esc(t("orders.delete.aria", { no: o.no, name: esc(o.customer) })) + '">' + delSvg + t("orders.delete") + "</button>" +
+          "</div>" +
+        "</div>"
+      ) : "";
+      return '<div class="order-card' + (isNew ? " enter" : "") + '" data-order="' + o.no + '">' + compact + details + "</div>";
     }).join("");
     knownNos = currentNos;
 
+    // expand/collapse
+    el.querySelectorAll("[data-expand]").forEach(function (row) {
+      row.addEventListener("click", function (e) {
+        if (e.target.closest("[data-paid]")) return;
+        var no = Number(row.getAttribute("data-expand"));
+        expandedOrder = expandedOrder === no ? null : no;
+        renderOrders();
+      });
+      row.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        if (e.target.closest("[data-paid]")) return;
+        e.preventDefault();
+        var no = Number(row.getAttribute("data-expand"));
+        expandedOrder = expandedOrder === no ? null : no;
+        renderOrders();
+      });
+    });
     el.querySelectorAll("[data-paid]").forEach(function (b) {
-      b.addEventListener("click", function () { togglePaid(Number(b.getAttribute("data-paid"))); });
+      b.addEventListener("click", function (e) { e.stopPropagation(); togglePaid(Number(b.getAttribute("data-paid"))); });
+    });
+    el.querySelectorAll("[data-markpaid]").forEach(function (b) {
+      b.addEventListener("click", function () { togglePaid(Number(b.getAttribute("data-markpaid"))); });
+    });
+    el.querySelectorAll("[data-remind]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var o = orders.find(function (x) { return x.no === Number(b.getAttribute("data-remind")); });
+        copyText(remindMsg(o)).then(function (ok) {
+          toast(ok ? t("orders.remind.copied") : t("excel.copyFailToast"));
+        });
+      });
     });
     el.querySelectorAll("[data-receipt]").forEach(function (b) {
       b.addEventListener("click", function () { showReceipt(Number(b.getAttribute("data-receipt"))); });
@@ -2838,31 +3018,86 @@
     el.querySelectorAll("[data-del]").forEach(function (b) {
       b.addEventListener("click", function () { deleteOrder(Number(b.getAttribute("data-del"))); });
     });
-    el.querySelectorAll("[data-atts]").forEach(function (b) {
-      b.addEventListener("click", function () { showAttachments(Number(b.getAttribute("data-atts"))); });
-    });
 
-    attAll().then(function (all) {
-      var counts = {};
-      all.forEach(function (a) { counts[a.orderNo] = (counts[a.orderNo] || 0) + 1; });
-      el.querySelectorAll("[data-attcount]").forEach(function (span) {
-        var no = Number(span.getAttribute("data-attcount"));
-        var n = counts[no] || 0;
-        span.textContent = n === 0 ? t("orders.attach") : t("orders.attached", { n: n });
+    // proof thumbnails in expanded details
+    el.querySelectorAll("[data-attview]").forEach(function (holder) {
+      var no = Number(holder.getAttribute("data-attview"));
+      attForOrder(no).then(function (list) {
+        if (!list.length) return;
+        holder.innerHTML = '<button class="btn btn-outline att-pill" data-atts="' + no + '" aria-label="' + esc(t("orders.attachments.aria", { no: no })) + '">' + paperclipSvg + t("orders.attached", { n: list.length }) + "</button>";
+        holder.querySelector("[data-atts]").addEventListener("click", function () { showAttachments(no); });
+      }).catch(function () {});
+    });
+  }
+
+  $("orderSearch").addEventListener("input", function () {
+    orderSearchQ = this.value.trim().toLowerCase();
+    renderOrders();
+  });
+  document.querySelectorAll("#orderFilters .filter-chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      orderFilter = chip.getAttribute("data-filter");
+      document.querySelectorAll("#orderFilters .filter-chip").forEach(function (c) {
+        c.setAttribute("aria-pressed", String(c === chip));
       });
-    }).catch(function () {});
+      renderOrders();
+    });
+  });
+
+  /* ---------- Today: stats, greeting, setup checklist ---------- */
+  function isToday(dmy) {
+    return dmy === todayStr();
+  }
+  function renderDash() {
+    $("todayDate").textContent = new Intl.DateTimeFormat(lang, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
+    var salesToday = 0, ordersToday = 0, unpaidTotal = 0;
+    orders.forEach(function (o) {
+      if (isToday(o.date)) { salesToday += o.total; ordersToday++; }
+      if (!o.paid) unpaidTotal += o.total;
+    });
+    countUp($("dashSalesToday"), salesToday, function (v) { return "RM " + v.toFixed(2); });
+    countUp($("dashToCollect"), unpaidTotal, function (v) { return "RM " + v.toFixed(2); });
+    countUp($("dashOrdersToday"), ordersToday, function (v) { return String(Math.round(v)); });
+    renderSetup();
   }
 
-  /* ---------- Dashboard ---------- */
-  function renderDash() {
-    var paid = 0, unpaid = 0;
-    orders.forEach(function (o) {
-      if (o.paid) paid += o.total; else unpaid += o.total;
+  function renderSetup() {
+    var el = $("setupList");
+    var lastBackup = null;
+    try { lastBackup = localStorage.getItem(LS_LAST_BACKUP); } catch (e) {}
+    var steps = [
+      { done: true, label: t("setup.appReady") },
+      { done: products.length > 0, label: t("setup.addProducts"), tab: "more" },
+      { done: orders.length > 0, label: t("setup.firstOrder"), tab: "sell" },
+      { done: !!lastBackup, label: t("setup.firstBackup"), tab: "more" }
+    ];
+    var allDone = steps.every(function (st) { return st.done; });
+    $("setupCard").hidden = allDone;
+    if (allDone) return;
+    el.innerHTML = steps.map(function (st) {
+      return '<div class="setup-row' + (st.done ? " done" : "") + '">' +
+        '<input type="checkbox" ' + (st.done ? "checked" : "") + ' disabled aria-label="' + esc(st.label) + '">' +
+        '<span>' + esc(st.label) + "</span>" +
+        (!st.done && st.tab ? '<button class="btn btn-outline setup-go" data-gotab="' + st.tab + '">' + t("setup.go") + "</button>" : "") +
+        "</div>";
+    }).join("");
+    el.querySelectorAll("[data-gotab]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        location.hash = b.getAttribute("data-gotab");
+      });
     });
-    countUp($("dashOrders"), orders.length, function (v) { return String(Math.round(v)); });
-    countUp($("dashPaid"), paid, function (v) { return "RM" + v.toFixed(2); });
-    countUp($("dashUnpaid"), unpaid, function (v) { return "RM" + v.toFixed(2); });
   }
+
+  $("todayNewOrderBtn").addEventListener("click", function () {
+    location.hash = "sell";
+  });
+
+  /* ---------- What to prepare: tick-off checklist ---------- */
+  var LS_PREP = "prep-checked";
+  var prepChecked = (function () {
+    try { return JSON.parse(localStorage.getItem(LS_PREP)) || {}; } catch (e) { return {}; }
+  })();
+  var prepOrdersSignature = "";
 
   /* ---------- What to prepare ---------- */
   function renderPrep() {
@@ -2874,13 +3109,41 @@
       });
     });
     var names = Object.keys(totals);
+    // reset ticks when orders change (signature = names+quantities)
+    var sig = names.map(function (n) { return n + ":" + totals[n]; }).join("|");
+    if (sig !== prepOrdersSignature) {
+      prepOrdersSignature = sig;
+      prepChecked = {};
+      try { localStorage.setItem(LS_PREP, JSON.stringify(prepChecked)); } catch (e) {}
+    }
+    var prog = $("prepProgress");
     if (!names.length) {
-      el.innerHTML = '<div class="empty">Nothing to prepare yet. Quantities appear once you save orders.</div>';
+      prog.hidden = true;
+      el.innerHTML = '<div class="empty">' + t("prep.empty") + "</div>";
       return;
     }
+    var doneCount = names.filter(function (n) { return prepChecked[n]; }).length;
+    prog.hidden = false;
+    prog.innerHTML = '<div class="prep-progress-bar"><div class="prep-progress-fill" style="width:' +
+      Math.round(100 * doneCount / names.length) + '%"></div></div>' +
+      '<span class="prep-progress-text">' + t("prep.progress", { done: doneCount, total: names.length }) + "</span>";
     el.innerHTML = names.map(function (n) {
-      return '<div class="prep-row"><span>' + esc(n) + '</span><span class="prep-pill">+' + totals[n] + "</span></div>";
+      return '<label class="prep-check-row' + (prepChecked[n] ? " checked" : "") + '">' +
+        '<input type="checkbox" data-prepcheck="' + esc(n) + '"' + (prepChecked[n] ? " checked" : "") +
+        ' aria-label="' + esc(t("prep.check.aria", { name: n, qty: totals[n] })) + '">' +
+        '<span class="prep-name">' + esc(n) + "</span>" +
+        '<span class="prep-pill">+' + totals[n] + "</span>" +
+        "</label>";
     }).join("");
+    el.querySelectorAll("[data-prepcheck]").forEach(function (box) {
+      box.addEventListener("change", function () {
+        var n = box.getAttribute("data-prepcheck");
+        if (box.checked) prepChecked[n] = true;
+        else delete prepChecked[n];
+        try { localStorage.setItem(LS_PREP, JSON.stringify(prepChecked)); } catch (e) {}
+        renderPrep();
+      });
+    });
   }
 
   /* ---------- Expenses ---------- */
@@ -2975,12 +3238,33 @@
     });
   }
 
+  /* ---------- Money: period filters + bar + quick add ---------- */
+  var moneyPeriod = "all";
+  var quickCat = "materials";
+
+  function dmyToDate(dmy) {
+    var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(dmy));
+    return m ? new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])) : null;
+  }
+  function inPeriod(dmy) {
+    if (moneyPeriod === "all") return true;
+    var d = dmyToDate(dmy);
+    if (!d) return moneyPeriod === "all";
+    var now = new Date();
+    if (moneyPeriod === "today") return d.toDateString() === now.toDateString();
+    if (moneyPeriod === "7days") return (now - d) / 86400000 <= 7 && now >= d;
+    if (moneyPeriod === "month") return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+    return true;
+  }
+
   function renderFin() {
     var revenue = 0;
-    orders.forEach(function (o) { revenue += o.total; });
+    var periodOrders = orders.filter(function (o) { return inPeriod(o.date); });
+    periodOrders.forEach(function (o) { revenue += o.total; });
     var spent = 0;
     var byCat = {};
     expenses.forEach(function (e) {
+      if (!inPeriod(e.date)) return;
       spent += e.amount;
       byCat[e.category] = (byCat[e.category] || 0) + e.amount;
     });
@@ -2991,10 +3275,15 @@
     profitEl.textContent = rm(profit);
     profitEl.classList.toggle("fin-profit-pos", profit >= 0);
     profitEl.classList.toggle("fin-profit-neg", profit < 0);
+    // simple comparison bar
+    var maxV = Math.max(revenue, spent, 1);
+    $("finBarIn").style.width = Math.round(100 * revenue / maxV) + "%";
+    $("finBarOut").style.width = Math.round(100 * spent / maxV) + "%";
+    $("finBar").setAttribute("aria-label", t("fin.bar.aria", { in: rm(revenue), out: rm(spent) }));
     var el = $("finByCategory");
     var names = Object.keys(byCat);
     var byChannel = {};
-    orders.forEach(function (o) {
+    periodOrders.forEach(function (o) {
       if (o.channel && SALE_CHANNELS.indexOf(o.channel) !== -1 && o.channel !== "other") {
         byChannel[o.channel] = (byChannel[o.channel] || 0) + o.total;
       }
@@ -3023,6 +3312,52 @@
       el.innerHTML = catHtml + chanHtml;
     }
   }
+
+  function fillQuickCatChips() {
+    var el = $("quickCatChips");
+    el.innerHTML = EXP_CATEGORIES.map(function (c) {
+      return '<button type="button" class="filter-chip' + (c === quickCat ? " active" : "") + '" data-quickcat="' + c + '"' +
+        (c === quickCat ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + t("exp.cat." + c) + "</button>";
+    }).join("");
+    el.querySelectorAll("[data-quickcat]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        quickCat = chip.getAttribute("data-quickcat");
+        fillQuickCatChips();
+      });
+    });
+  }
+
+  $("quickAddExpBtn").addEventListener("click", function () {
+    var amount = parseFloat($("quickExpAmount").value);
+    if (isNaN(amount) || amount <= 0) {
+      toast(t("exp.errAmount"));
+      return;
+    }
+    amount = Math.round(Math.min(99999, amount) * 100) / 100;
+    expenses.unshift({
+      id: Date.now(),
+      desc: t("exp.cat." + quickCat),
+      amount: amount,
+      category: quickCat,
+      channel: "cash",
+      note: "",
+      date: todayStr()
+    });
+    if (safeSave(LS_EXPENSES, expenses)) toast(t("exp.added"));
+    $("quickExpAmount").value = "";
+    renderExpenses();
+    renderFin();
+  });
+
+  document.querySelectorAll("#moneyFilters .filter-chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      moneyPeriod = chip.getAttribute("data-period");
+      document.querySelectorAll("#moneyFilters .filter-chip").forEach(function (c) {
+        c.setAttribute("aria-pressed", String(c === chip));
+      });
+      renderFin();
+    });
+  });
 
   $("addExpenseBtn").addEventListener("click", addExpense);
   $("expAmount").addEventListener("keydown", function (e) {
@@ -3440,6 +3775,7 @@
   function renderAll() {
     fillExpenseSelects();
     fillSaleChannel();
+    fillQuickCatChips();
     renderProducts();
     renderQty();
     renderOrders();
