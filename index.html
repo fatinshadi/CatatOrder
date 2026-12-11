@@ -1408,7 +1408,10 @@
           </div>
           <button class="btn btn-primary btn-add-product" id="quickAddExpBtn" data-i18n="exp.quickAdd">Add</button>
         </div>
-        <div class="chip-row" id="quickCatChips" role="group" aria-label="Expense category"></div>
+        <label for="quickCatInput" style="display:block;font-weight:500;margin:14px 0 6px;font-size:0.875rem;color:var(--body);" data-i18n="exp.category">Category</label>
+        <input type="text" id="quickCatInput" maxlength="30" autocomplete="off" placeholder="e.g. Flour" data-i18n-ph="exp.customPlaceholder" aria-describedby="quickCatHint" style="height:48px;">
+        <p class="form-note" id="quickCatHint" style="margin:6px 0 10px;" data-i18n="exp.customHint">Type any category, or tap a suggestion:</p>
+        <div class="chip-row" id="quickCatChips" role="group" aria-label="Expense categories"></div>
         <details style="margin-top:12px;">
           <summary style="cursor:pointer;font-weight:500;min-height:44px;display:inline-flex;align-items:center;" data-i18n="exp.fullForm">Full expense form</summary>
           <div style="margin-top:10px;">
@@ -1820,6 +1823,8 @@
       "exp.quickAdd": "Add",
       "exp.fullForm": "Full expense form",
       "exp.errAmount": "Type an amount first.",
+      "exp.customPlaceholder": "e.g. Flour",
+      "exp.customHint": "Type any category, or tap a suggestion:",
       "dash.orders": "Orders",
       "dash.paid": "Total paid",
       "dash.unpaid": "Still unpaid",
@@ -3331,7 +3336,7 @@
         e.date,
         "",
         e.desc,
-        t("exp.cat." + (EXP_CATEGORIES.indexOf(e.category) !== -1 ? e.category : "other")),
+        e.customCat || t("exp.cat." + (EXP_CATEGORIES.indexOf(e.category) !== -1 ? e.category : "other")),
         t("exp.channel." + (EXP_CHANNELS.indexOf(e.channel) !== -1 ? e.channel : "other")),
         "",
         "-" + e.amount.toFixed(2),
@@ -3370,7 +3375,7 @@
         date: e.date, sortKey: dmySortKey(e.date),
         type: t("excel.type.expense"),
         desc: e.desc,
-        cls: t("exp.cat." + (EXP_CATEGORIES.indexOf(e.category) !== -1 ? e.category : "other")),
+        cls: e.customCat || t("exp.cat." + (EXP_CATEGORIES.indexOf(e.category) !== -1 ? e.category : "other")),
         amount: "-" + e.amount.toFixed(2),
         channel: t("exp.channel." + (EXP_CHANNELS.indexOf(e.channel) !== -1 ? e.channel : "other")),
         ref: ""
@@ -3396,7 +3401,7 @@
     var totalExp = 0;
     expenses.forEach(function (e) {
       if (!inPeriod(e.date)) return;
-      var label = t("exp.cat." + (EXP_CATEGORIES.indexOf(e.category) !== -1 ? e.category : "other"));
+      var label = e.customCat || t("exp.cat." + (EXP_CATEGORIES.indexOf(e.category) !== -1 ? e.category : "other"));
       byCat[label] = (byCat[label] || 0) + e.amount;
       totalExp += e.amount;
     });
@@ -3777,7 +3782,7 @@
       return;
     }
     el.innerHTML = expenses.map(function (e) {
-      var cat = t("exp.cat." + (EXP_CATEGORIES.indexOf(e.category) !== -1 ? e.category : "other"));
+      var cat = e.customCat || t("exp.cat." + (EXP_CATEGORIES.indexOf(e.category) !== -1 ? e.category : "other"));
       var ch = t("exp.channel." + (EXP_CHANNELS.indexOf(e.channel) !== -1 ? e.channel : "other"));
       return '<div class="product-item">' +
         '<div style="flex:1;min-width:0;">' +
@@ -3799,6 +3804,12 @@
   /* ---------- Money: period filters + bar + quick add ---------- */
   var moneyPeriod = "all";
   var quickCat = "materials";
+  function expenseCategoryLabel(key) {
+    // key may be an internal id or a custom label used as the map key
+    var match = expenses.filter(function (e) { return e.customCat === key; });
+    if (match.length) return key;
+    return t("exp.cat." + (EXP_CATEGORIES.indexOf(key) !== -1 ? key : "other"));
+  }
 
   function dmyToDate(dmy) {
     var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(dmy));
@@ -3824,7 +3835,8 @@
     expenses.forEach(function (e) {
       if (!inPeriod(e.date)) return;
       spent += e.amount;
-      byCat[e.category] = (byCat[e.category] || 0) + e.amount;
+      var key = e.customCat || t("exp.cat." + (EXP_CATEGORIES.indexOf(e.category) !== -1 ? e.category : "other"));
+      byCat[key] = (byCat[key] || 0) + e.amount;
     });
     var profit = revenue - spent;
     $("finRevenue").textContent = rm(revenue);
@@ -3853,7 +3865,7 @@
       names.sort(function (a, b) { return byCat[b] - byCat[a]; });
       catHtml = '<h3 style="margin:18px 0 4px;font-size:1rem;">' + t("fin.byCategory") + "</h3>" +
         names.map(function (n) {
-          var label = t("exp.cat." + (EXP_CATEGORIES.indexOf(n) !== -1 ? n : "other"));
+          var label = expenseCategoryLabel(n);
           return '<div class="fin-cat-row"><span>' + esc(label) + '</span><span class="fin-cat-pill">−' + rm(byCat[n]) + "</span></div>";
         }).join("");
     }
@@ -3873,17 +3885,30 @@
 
   function fillQuickCatChips() {
     var el = $("quickCatChips");
+    var typed = $("quickCatInput") ? $("quickCatInput").value.trim().toLowerCase() : "";
     el.innerHTML = EXP_CATEGORIES.map(function (c) {
-      return '<button type="button" class="filter-chip' + (c === quickCat ? " active" : "") + '" data-quickcat="' + c + '"' +
-        (c === quickCat ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + t("exp.cat." + c) + "</button>";
+      var label = t("exp.cat." + c);
+      var active = typed ? label.toLowerCase() === typed : c === quickCat;
+      return '<button type="button" class="filter-chip' + (active ? " active" : "") + '" data-quickcat="' + c + '"' +
+        (active ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + label + "</button>";
     }).join("");
     el.querySelectorAll("[data-quickcat]").forEach(function (chip) {
       chip.addEventListener("click", function () {
+        // tapping a chip types its label into the input (single source of truth)
+        $("quickCatInput").value = chip.textContent;
         quickCat = chip.getAttribute("data-quickcat");
         fillQuickCatChips();
       });
     });
   }
+
+  $("quickCatInput").addEventListener("input", function () {
+    quickCat = this.value.trim().slice(0, 30);
+    fillQuickCatChips();
+  });
+  $("quickCatInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); $("quickAddExpBtn").click(); }
+  });
 
   $("quickAddExpBtn").addEventListener("click", function () {
     var amount = parseFloat($("quickExpAmount").value);
@@ -3891,18 +3916,26 @@
       toast(t("exp.errAmount"));
       return;
     }
+    // typed category wins; otherwise the selected chip's label
+    var cat = $("quickCatInput").value.trim().slice(0, 30);
+    var isCustom = !!cat;
+    if (!cat) cat = t("exp.cat." + quickCat);
     amount = Math.round(Math.min(99999, amount) * 100) / 100;
     expenses.unshift({
       id: Date.now(),
-      desc: t("exp.cat." + quickCat),
+      desc: cat,
       amount: amount,
-      category: quickCat,
+      category: isCustom ? "custom" : quickCat,
+      customCat: isCustom ? cat : "",
       channel: "cash",
       note: "",
       date: todayStr()
     });
     if (safeSave(LS_EXPENSES, expenses)) toast(t("exp.added"));
     $("quickExpAmount").value = "";
+    $("quickCatInput").value = "";
+    quickCat = "materials";
+    fillQuickCatChips();
     renderExpenses();
     renderFin();
   });
