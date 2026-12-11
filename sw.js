@@ -1,6 +1,6 @@
 // CatatOrder service worker: caches the app shell so it works offline.
 // No analytics, no network data — just the app files.
-var CACHE = "catatorder-v1";
+var CACHE = "catatorder-v2";
 var CORE = ["./", "./index.html", "./sw.js"];
 
 self.addEventListener("install", function (e) {

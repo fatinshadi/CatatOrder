@@ -639,6 +639,69 @@
     .wrap { max-width: 900px; padding-left: 32px; }
   }
 
+
+  /* ---------- Sell tab upgrades ---------- */
+  .tile-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .tile { min-height: 96px; padding: 0; border-radius: 18px; overflow: visible; background: var(--grey-pill); }
+  .tile-tap {
+    display: flex; flex-direction: column; gap: 6px; align-items: flex-start;
+    width: 100%; min-height: 92px; padding: 16px;
+    background: none; border: none; border-radius: 18px;
+    font-family: inherit; color: var(--text); text-align: left; cursor: pointer;
+    transition: background .2s ease, transform .15s ease;
+  }
+  .tile-tap:hover { background: var(--purple-soft); }
+  .tile-tap:active { transform: scale(.96); }
+  .tile .tstepper { padding: 0 16px 14px; }
+  .tile .tname { font-size: 1rem; }
+  .tile .tprice { font-size: 0.875rem; }
+  .tile .tstepper {
+    display: none; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 10px;
+  }
+  .tile .tstepper.show { display: flex; }
+  .tile .tstepper button {
+    width: 40px; height: 40px; min-height: 40px; border-radius: 999px;
+    background: var(--grey-pill); color: var(--text); font-size: 1.125rem; padding: 0;
+  }
+  .tile .tstepper input {
+    width: 84px; height: 40px; text-align: center; padding: 4px 6px;
+    font-size: 0.9375rem;
+  }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .cust-chip {
+    background: var(--grey-pill); color: var(--text);
+    border-radius: 999px; padding: 8px 14px; min-height: 40px;
+    font-family: inherit; font-size: 0.875rem; font-weight: 500;
+    transition: background .2s ease;
+  }
+  .cust-chip:hover { background: var(--purple-soft); }
+  .cart-bar {
+    position: fixed; bottom: calc(64px + env(safe-area-inset-bottom)); left: 0; right: 0;
+    display: flex; align-items: center; gap: 10px;
+    background: var(--card); border-top: 1px solid var(--line);
+    padding: 10px 16px; z-index: 140;
+    max-width: none;
+  }
+  .cart-summary { flex: 1; font-weight: 600; font-size: 0.9375rem; }
+  .cart-save { flex: 0 0 auto; height: 48px; min-width: 140px; }
+  .cart-bar[hidden] { display: none; }
+  @media (min-width: 900px) {
+    .cart-bar { left: 240px; right: 0; bottom: 0; }
+    body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  }
+  #page-sell[hidden] ~ .cart-bar { display: none; }
+  .draft-saved { font-size: 0.75rem; color: var(--muted); margin: 8px 0 0; }
+  .success-card {
+    margin-top: 18px; padding: 18px; border-radius: 18px;
+    background: var(--green-soft);
+    display: flex; flex-direction: column; gap: 10px; align-items: flex-start;
+  }
+  .success-card.enter-success { animation: successIn .4s ease; }
+  @keyframes successIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .success-text { font-weight: 600; font-size: 1rem; margin: 0; }
+  html[data-reduce-motion] .success-card.enter-success { animation: none; }
+
   /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -836,28 +899,45 @@
     <section class="panel panel-purple reveal" aria-labelledby="newOrderHeading">
       <h2 id="newOrderHeading" data-i18n="order.heading">New order</h2>
       <div class="form-card">
-        <p class="form-note" data-i18n="order.allRequired">All fields are required.</p>
+        <p class="form-note" data-i18n="order.hint">Tap a product to add it. Then fill in the customer below.</p>
+        <div id="qtyList" aria-label="Products"></div>
         <label for="custName" data-i18n="order.customer">Customer name</label>
         <input type="text" id="custName" name="customer-name" placeholder="e.g. Aisyah" data-i18n-ph="order.customerPlaceholder" maxlength="60" autocomplete="off" aria-required="true" aria-describedby="orderError">
+        <div id="custChips" class="chip-row" aria-label="Recent customers"></div>
+        <div id="lastOrderRow" hidden style="margin-top:8px;">
+          <button class="btn btn-outline" id="sameAsLastBtn" style="min-height:44px;">Same as last order</button>
+        </div>
         <div class="products-row" style="margin-top:14px;">
           <div class="field field-name">
             <label for="saleChannel" data-i18n="order.channel">Sold via</label>
             <select id="saleChannel"></select>
           </div>
         </div>
-        <div id="qtyList"></div>
-        <div class="total-line"><span data-i18n="order.total">Total</span><span id="orderTotal">RM0.00</span></div>
         <label class="checkbox-line"><input type="checkbox" id="paidCheck"> <span data-i18n="order.paid">Already paid</span></label>
-        <div class="att-thumbs" id="attThumbs"></div>
+        <details id="proofDetails" style="margin-top:14px;">
+          <summary style="cursor:pointer;font-weight:500;min-height:44px;display:inline-flex;align-items:center;" data-i18n="order.attachOptional">Add proof (optional)</summary>
+          <div style="margin-top:10px;">
+            <div class="att-thumbs" id="attThumbs"></div>
+            <button class="btn btn-secondary" id="attachBtn" data-i18n="order.attach">Attach proof</button>
+            <p class="small-note" data-i18n="order.attachNote">Payment proofs may show bank details. Crop out anything you don't need, and delete the proof once payment is confirmed.</p>
+            <input type="file" id="attInput" accept="image/*,application/pdf" multiple hidden>
+          </div>
+        </details>
+        <p class="draft-saved" id="draftSavedText" hidden>Draft saved</p>
         <div class="error-msg" id="orderError" role="alert" hidden></div>
-        <div class="row" style="margin-top:16px;">
-          <button class="btn btn-secondary" id="attachBtn" style="flex:1;" data-i18n="order.attach">Attach proof</button>
-          <button class="btn btn-navy" id="saveOrderBtn" style="flex:1;" data-i18n="order.save">Save order</button>
+        <div class="total-line"><span data-i18n="order.total">Total</span><span id="orderTotal">RM 0.00</span></div>
+        <div id="sellSuccessCard" class="success-card" hidden>
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--green-soft)"/><path d="M7 12.5l3.5 3.5L17 8.5" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p id="sellSuccessText" class="success-text"></p>
+          <div class="row">
+            <button class="btn btn-primary" id="sendReceiptBtn" style="flex:1;" data-i18n="order.sendReceipt">Send receipt</button>
+            <button class="btn btn-secondary" id="newOrderBtn" style="flex:1;" data-i18n="order.newOrder">New order</button>
+          </div>
         </div>
-        <p class="small-note" data-i18n="order.attachNote">Payment proofs may show bank details. Crop out anything you don't need, and delete the proof once payment is confirmed.</p>
-        <input type="file" id="attInput" accept="image/*,application/pdf" multiple hidden>
       </div>
     </section>
+
+
 
       </div>
   <div class="tab-page" id="page-orders" role="tabpanel" aria-labelledby="tab-orders" hidden>
@@ -1000,7 +1080,13 @@
     </div>
 
 </main>
-  <nav class="tabbar" id="tabBar" aria-label="Sections">
+      <!-- sticky cart bar -->
+    <div class="cart-bar" id="cartBar">
+      <span class="cart-summary" id="cartSummary">0 items · RM 0.00</span>
+      <button class="btn btn-navy cart-save" id="cartSaveBtn" data-i18n="order.save">Save order</button>
+    </div>
+
+<nav class="tabbar" id="tabBar" aria-label="Sections">
     <a href="#today" class="tab-link" id="tab-today" data-tab="today" role="tab">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <span data-i18n="tab.today">Today</span>
@@ -1235,6 +1321,16 @@
       "order.attach": "Attach proof",
       "order.save": "Save order",
       "order.attachNote": "Payment proofs may show bank details. Crop out anything you don't need, and delete the proof once payment is confirmed.",
+      "order.hint": "Tap a product to add it. Then fill in the customer below.",
+      "order.attachOptional": "Add proof (optional)",
+      "order.tile.each": "each",
+      "order.sameAsLast": "Same as last order",
+      "order.cartFilled": "Cart filled from the last order. Adjust if needed.",
+      "order.successText": "Order #{no} saved · {total}",
+      "order.sendReceipt": "Send receipt",
+      "order.newOrder": "New order",
+      "order.draftSaved": "Draft saved",
+      "cart.summary": "{n} items · {total}",
       "order.channel": "Sold via",
       "sale.whatsapp": "WhatsApp",
       "sale.instagram": "Instagram",
@@ -1244,8 +1340,8 @@
       "sale.inperson": "In person",
       "sale.other": "Other",
       "sale.none": "",
-      "order.errName": "Error: please enter the customer's name.",
-      "order.errItems": "Error: please add at least one item to the order.",
+      "order.errName": "Add the customer's name to save this order.",
+      "order.errItems": "Add at least one item — tap a product above.",
       "order.savedToast": "Order #{no} saved",
       "order.savedAnnounce": "Order {no} saved for {name}, total {total}",
       "order.bigQty.title": "Are you sure?",
@@ -1902,43 +1998,50 @@
     syncQuantities();
     var el = $("qtyList");
     if (!products.length) {
-      el.innerHTML = '<div class="empty">Add a product first, then tiles will show up here.</div>';
+      el.innerHTML = '<div class="empty">' + t("prod.empty") + "</div>";
       return;
     }
-    var tiles = '<div class="tile-grid">' + products.map(function (p) {
+    // best-sellers first once there is sales data (units sold per product)
+    var soldCount = {};
+    orders.forEach(function (o) {
+      o.items.forEach(function (it) {
+        soldCount[it.name] = (soldCount[it.name] || 0) + it.qty;
+      });
+    });
+    var hasSales = orders.length > 0;
+    var sorted = products.slice().sort(function (a, b) {
+      var d = (soldCount[b.name] || 0) - (soldCount[a.name] || 0);
+      return d !== 0 ? d : 0;
+    });
+    // large tiles with a stepper that appears once qty > 0
+    var tiles = '<div class="tile-grid">' + sorted.map(function (p) {
       var q = quantities.find(function (x) { return x.id === p.id; });
       var qty = q ? q.qty : 0;
-      return '<button type="button" class="tile" data-tile="' + p.id + '" title="Add one ' + esc(p.name) + '" aria-label="Add one ' + esc(p.name) + ' at ' + rm(p.price) + '. Currently ' + qty + ' in the order.">' +
-        '<span class="tqty' + (qty > 0 ? " show" : "") + '" aria-hidden="true">' + qty + "</span>" +
+      return '<div class="tile" data-tile="' + p.id + '">' +
+        '<button type="button" class="tile-tap" data-taptile="' + p.id + '" aria-label="' + esc(t("order.tile.add", { name: p.name, price: rm(p.price), qty: qty })) + '">' +
         '<span class="tname">' + esc(p.name) + "</span>" +
-        '<span class="tprice">' + rm(p.price) + " each · tap to add</span>" +
-        "</button>";
+        '<span class="tprice">' + rm(p.price) + " " + t("order.tile.each") + "</span>" +
+        "</button>" +
+        '<div class="tstepper' + (qty > 0 ? " show" : "") + '" data-stepper="' + p.id + '">' +
+        '<button type="button" class="qty-btn" data-minus="' + p.id + '" aria-label="' + esc(t("order.qty.removeOne", { name: p.name })) + '">−</button>' +
+        '<input type="number" inputmode="numeric" class="qty-input" min="0" max="9999" step="1" value="' + qty + '" data-field="' + p.id + '" aria-label="' + esc(t("order.qty.of", { name: p.name })) + '">' +
+        '<button type="button" class="qty-btn" data-plus="' + p.id + '" aria-label="' + esc(t("order.qty.addOne", { name: p.name })) + '">+</button>' +
+        "</div>" +
+        "</div>";
     }).join("") + "</div>";
 
-    var rows = products.map(function (p) {
-      var q = quantities.find(function (x) { return x.id === p.id; });
-      var qty = q ? q.qty : 0;
-      return '<div class="qty-row">' +
-        '<span class="pname">' + esc(p.name) + " <small>(" + rm(p.price) + ")</small></span>" +
-        '<button class="qty-btn" data-minus="' + p.id + '" aria-label="' + esc(t("order.qty.removeOne", { name: p.name })) + '">−</button>' +
-        '<input type="number" class="qty-input" min="0" max="9999" step="1" value="' + qty + '" data-field="' + p.id + '" aria-label="' + esc(t("order.qty.of", { name: p.name })) + '">' +
-        '<button class="qty-btn" data-plus="' + p.id + '" aria-label="' + esc(t("order.qty.addOne", { name: p.name })) + '">+</button>' +
-        '<div class="psub">' + t("order.subtotal") + " " + rm(qty * p.price) + "</div>" +
-        "</div>";
-    }).join("");
+    el.innerHTML = tiles;
 
-    el.innerHTML = tiles + rows;
-
-    el.querySelectorAll("[data-tile]").forEach(function (t) {
-      t.addEventListener("click", function () {
-        bump(Number(t.getAttribute("data-tile")), 1);
+    el.querySelectorAll("[data-taptile]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        bump(Number(b.getAttribute("data-taptile")), 1);
       });
     });
     el.querySelectorAll("[data-plus]").forEach(function (b) {
-      b.addEventListener("click", function () { bump(Number(b.getAttribute("data-plus")), 1); });
+      b.addEventListener("click", function (e) { e.stopPropagation(); bump(Number(b.getAttribute("data-plus")), 1); });
     });
     el.querySelectorAll("[data-minus]").forEach(function (b) {
-      b.addEventListener("click", function () { bump(Number(b.getAttribute("data-minus")), -1); });
+      b.addEventListener("click", function (e) { e.stopPropagation(); bump(Number(b.getAttribute("data-minus")), -1); });
     });
     el.querySelectorAll("[data-field]").forEach(function (inp) {
       inp.addEventListener("input", function () {
@@ -1950,6 +2053,7 @@
         updateTotal();
         updateTileBadges();
         saveDraft();
+        updateCartBar();
       });
     });
   }
@@ -1958,9 +2062,12 @@
     document.querySelectorAll("[data-tile]").forEach(function (t) {
       var q = quantities.find(function (x) { return x.id === Number(t.getAttribute("data-tile")); });
       var qty = q ? q.qty : 0;
-      var badge = t.querySelector(".tqty");
-      badge.textContent = qty;
-      badge.classList.toggle("show", qty > 0);
+      var stepper = t.querySelector(".tstepper");
+      if (stepper) {
+        stepper.classList.toggle("show", qty > 0);
+        var inp = stepper.querySelector("input");
+        if (inp && document.activeElement !== inp) inp.value = qty;
+      }
     });
   }
 
@@ -1997,6 +2104,69 @@
   }
   function updateTotal() { $("orderTotal").textContent = rm(orderTotal()); }
 
+  /* ---------- Sell tab: cart bar, customer chips, same-as-last ---------- */
+  function cartCount() {
+    return quantities.reduce(function (n, q) { return n + (q.qty > 0 ? 1 : 0); }, 0);
+  }
+  function updateCartBar() {
+    var bar = $("cartBar");
+    var n = cartCount();
+    var show = currentTab === "sell";
+    bar.hidden = !show;
+    if (!show) return;
+    $("cartSummary").textContent = t("cart.summary", { n: n, total: rm(orderTotal()) });
+  }
+
+  function renderCustChips() {
+    var el = $("custChips");
+    var seen = {};
+    var recent = [];
+    orders.forEach(function (o) {
+      var n = o.customer.toLowerCase();
+      if (!seen[n]) { seen[n] = true; recent.push(o.customer); }
+    });
+    recent = recent.slice(0, 6);
+    if (!recent.length) { el.innerHTML = ""; $("lastOrderRow").hidden = true; return; }
+    el.innerHTML = recent.map(function (name) {
+      return '<button type="button" class="cust-chip" data-custchip="' + esc(name) + '">' + esc(name) + "</button>";
+    }).join("");
+    el.querySelectorAll("[data-custchip]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        $("custName").value = chip.getAttribute("data-custchip");
+        saveDraft();
+        updateLastOrderRow();
+        $("saleChannel").focus();
+      });
+    });
+    updateLastOrderRow();
+  }
+
+  function updateLastOrderRow() {
+    var name = $("custName").value.trim().toLowerCase();
+    var last = orders.find(function (o) { return o.customer.toLowerCase() === name; });
+    $("lastOrderRow").hidden = !last;
+    $("sameAsLastBtn").textContent = t("order.sameAsLast");
+  }
+
+  $("sameAsLastBtn").addEventListener("click", function () {
+    var name = $("custName").value.trim().toLowerCase();
+    var last = orders.find(function (o) { return o.customer.toLowerCase() === name; });
+    if (!last) return;
+    quantities = products.map(function (p) {
+      var it = last.items.find(function (x) { return x.id === p.id; });
+      return { id: p.id, qty: it ? it.qty : 0 };
+    });
+    renderQty();
+    updateTotal();
+    saveDraft();
+    updateCartBar();
+    toast(t("order.cartFilled"));
+  });
+
+  $("custName").addEventListener("input", function () {
+    updateLastOrderRow();
+  });
+
   /* ---------- Draft autosave (don't lose work) ---------- */
   function saveDraft() {
     try {
@@ -2006,6 +2176,9 @@
         p: $("paidCheck").checked,
         ch: $("saleChannel").value
       }));
+      $("draftSavedText").hidden = false;
+      clearTimeout(saveDraft._t);
+      saveDraft._t = setTimeout(function () { $("draftSavedText").hidden = true; }, 2500);
     } catch (e) {}
   }
   function restoreDraft() {
@@ -2055,6 +2228,8 @@
       err.textContent = t("order.errItems");
       err.hidden = false;
       announce(err.textContent);
+      var firstTile = document.querySelector(".tile-tap");
+      if (firstTile) firstTile.focus();
       return;
     }
     err.hidden = true;
@@ -2073,23 +2248,49 @@
       nextOrderNo--; // roll back so a retry doesn't skip a number
       return;
     }
+    var savedChannel = $("saleChannel").value;
+    var savedPaid = $("paidCheck").checked;
     quantities = [];
     $("custName").value = "";
     $("paidCheck").checked = false;
-    $("saleChannel").value = "whatsapp";
+    // remember the last payment channel for the next order
+    try { localStorage.setItem("ob_last_channel", savedChannel); } catch (e) {}
+    $("saleChannel").value = savedChannel;
     var recs = pendingAtts.map(function (r, i) {
       return Object.assign({}, r, { orderNo: savedNo, id: Date.now() + i });
     });
     pendingAtts = [];
     renderPendingAtts();
+    $("proofDetails").open = false;
     renderQty();
     updateTotal();
     renderOrders();
     renderPrep();
     renderDash();
+    renderCustChips();
     clearDraft();
+    $("draftSavedText").hidden = true;
+    updateCartBar();
     toast(t("order.savedToast", { no: savedNo }));
     announce(t("order.savedAnnounce", { no: savedNo, name: name, total: rm(savedTotal) }));
+    // success card (stays on the Sell tab)
+    var card = $("sellSuccessCard");
+    $("sellSuccessText").textContent = t("order.successText", { no: savedNo, total: rm(savedTotal) });
+    card.hidden = false;
+    if (!reduceMotion) {
+      card.classList.remove("enter-success");
+      void card.offsetWidth; // restart animation
+      card.classList.add("enter-success");
+    }
+    card.setAttribute("tabindex", "-1");
+    card.focus();
+    var sendBtn = $("sendReceiptBtn");
+    sendBtn.onclick = function () { showReceipt(savedNo); };
+    $("newOrderBtn").onclick = function () {
+      card.hidden = true;
+      var first = document.querySelector(".tile-tap");
+      if (first) first.focus();
+    };
     if (recs.length) {
       attPutAll(recs).then(function () { renderOrders(); });
     }
@@ -2099,7 +2300,15 @@
     checkBackupReminder();
   }
 
-  $("saveOrderBtn").addEventListener("click", function () {
+  function switchToSellThenSave() {
+    if (currentTab !== "sell") {
+      location.hash = "sell";
+      setTimeout(onSaveOrderClick, 350);
+    } else {
+      onSaveOrderClick();
+    }
+  }
+  var onSaveOrderClick = function () {
     var name = $("custName").value.trim().slice(0, 60);
     var bigQty = quantities.some(function (q) { return q.qty >= 500; });
     var dupToday = orders.some(function (o) {
@@ -2134,7 +2343,8 @@
     }
     if (dupToday) { dupCheck(); return; }
     doSaveOrder();
-  });
+  };
+  $("cartSaveBtn").addEventListener("click", switchToSellThenSave);
 
   /* ---------- Orders list ---------- */
   var knownNos = null;
@@ -2682,7 +2892,10 @@
     $("saleChannel").innerHTML = SALE_CHANNELS.map(function (c) {
       return '<option value="' + c + '">' + t("sale." + c) + "</option>";
     }).join("");
-    $("saleChannel").value = "whatsapp";
+    var lastCh = null;
+    try { lastCh = localStorage.getItem("ob_last_channel"); } catch (e) {}
+    if (lastCh && SALE_CHANNELS.indexOf(lastCh) !== -1) $("saleChannel").value = lastCh;
+    else $("saleChannel").value = "whatsapp";
   }
 
   function fillExpenseSelects() {
@@ -3282,6 +3495,8 @@
       });
     }
     announce(t("tab.announced", { name: t("tab." + name) }));
+    updateCartBar();
+    renderCustChips();
     window.scrollTo(0, 0);
     if (focusHeading) {
       var h = document.getElementById(TAB_HEADINGS[name]);
