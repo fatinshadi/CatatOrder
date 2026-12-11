@@ -8,7 +8,8 @@ CatatOrder started as an entry for the ILMUcode Jom Bina hackathon. I missed the
 **Live link:** _https://catat-order.netlify.app/_
 
 <!-- TODO: add a screenshot here -->
-**Screenshot:** _placeholder — drop a screenshot image here_
+**Screenshot:** <img width="1306" height="773" alt="image" src="https://github.com/user-attachments/assets/a74082ad-a5dc-43c2-8ee0-b606d8386eab" />
+
 
 ## Features
 
