@@ -764,6 +764,29 @@
   .fin-bar-out { height: 100%; background: var(--danger); border-radius: 999px; min-width: 2px; transition: width .3s ease; }
   html[data-reduce-motion] .fin-bar-in, html[data-reduce-motion] .fin-bar-out { transition: none; }
 
+
+  /* ---------- Evidence-based refinements ---------- */
+  /* Money tab: quiet, bank-statement surfaces (neutral = trust; desaturate fills) */
+  #page-money .panel { background: var(--card); border: 1px solid var(--line); }
+  #page-money .fin-grid { gap: 40px; padding: 8px 4px 4px; }
+  #page-money .fin-lbl { letter-spacing: .02em; }
+  #page-money .filter-chip { background: transparent; border: 1px solid var(--line); }
+  #page-money .filter-chip[aria-pressed="true"] { background: var(--grey-pill); color: var(--text); border-color: var(--line); }
+  #page-money .fin-bar-track { background: transparent; border: 1px solid var(--line); }
+  #page-money .fin-cat-pill { background: transparent; border: 1px solid var(--line); color: var(--danger); }
+
+  /* Sell tab: Gestalt grouping — customer + channel + paid form one cluster */
+  .order-meta-cluster {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 16px;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .order-meta-cluster label[for="custName"] { margin: 0 0 6px; }
+  .order-meta-cluster .products-row { margin-top: 10px; }
+  .order-meta-cluster .checkbox-line { margin-top: 12px; }
+
   /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -957,19 +980,21 @@
       <div class="form-card">
         <p class="form-note" data-i18n="order.hint">Tap a product to add it. Then fill in the customer below.</p>
         <div id="qtyList" aria-label="Products"></div>
+                <div class="order-meta-cluster">
         <label for="custName" data-i18n="order.customer">Customer name</label>
         <input type="text" id="custName" name="customer-name" placeholder="e.g. Aisyah" data-i18n-ph="order.customerPlaceholder" maxlength="60" autocomplete="off" aria-required="true" aria-describedby="orderError">
         <div id="custChips" class="chip-row" aria-label="Recent customers"></div>
         <div id="lastOrderRow" hidden style="margin-top:8px;">
-          <button class="btn btn-outline" id="sameAsLastBtn" style="min-height:44px;">Same as last order</button>
+        <button class="btn btn-outline" id="sameAsLastBtn" style="min-height:44px;">Same as last order</button>
         </div>
         <div class="products-row" style="margin-top:14px;">
-          <div class="field field-name">
-            <label for="saleChannel" data-i18n="order.channel">Sold via</label>
-            <select id="saleChannel"></select>
-          </div>
+        <div class="field field-name">
+        <label for="saleChannel" data-i18n="order.channel">Sold via</label>
+        <select id="saleChannel"></select>
+        </div>
         </div>
         <label class="checkbox-line"><input type="checkbox" id="paidCheck"> <span data-i18n="order.paid">Already paid</span></label>
+        </div>
         <details id="proofDetails" style="margin-top:14px;">
           <summary style="cursor:pointer;font-weight:500;min-height:44px;display:inline-flex;align-items:center;" data-i18n="order.attachOptional">Add proof (optional)</summary>
           <div style="margin-top:10px;">
