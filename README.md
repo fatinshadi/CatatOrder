@@ -23,6 +23,7 @@ CatatOrder started as an entry for the ILMUcode Jom Bina hackathon. I missed the
 - Copy all records as tab-separated text for Excel or Google Sheets
 - Backup download and safe restore (with a safety copy before restoring)
 - Accessibility menu (reduce motion, larger text, high contrast, dark mode)
+- Responsive and works on phones, tablets and desktop browsers
 - Works offline, with a small on-device helper that answers questions about your sales
 
 ## How to use it
@@ -41,7 +42,7 @@ All data (orders, products and attachments) is stored in your browser — localS
 
 ## Privacy
 
-Data stays on this device only. The app sends nothing to a server — no analytics, no tracking, no cookies. The only outside request is the Poppins font from Google Fonts. Anyone who can open the browser can see the orders, so keep your device locked.
+Data stays on this device only and is not synced automatically between devices. The app sends nothing to a server — no analytics, no tracking, no cookies. The only outside request is the Poppins font from Google Fonts. Anyone who can open the browser can see the orders, so keep your device locked.
 
 ## Accessibility
 
