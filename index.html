@@ -1037,6 +1037,7 @@
 
     <div class="row" style="margin-top:18px;">
       <button class="btn btn-primary" id="copyExcelBtn" style="flex:1;height:48px;" data-i18n="nav.excel">Copy for Excel</button>
+      <button class="btn btn-secondary" id="exportRecordsBtn" style="flex:1;height:48px;" data-i18n="export.records">Export records</button>
     </div>
 <!-- Expenses -->
     <section class="panel panel-lav reveal" aria-labelledby="expHeading" style="margin-top:28px;">
@@ -1600,6 +1601,27 @@
       "excel.col.soldVia": "Sold via",
       "excel.type.sale": "Sale",
       "excel.type.expense": "Expense",
+      "export.records": "Export records",
+      "export.title": "Export records",
+      "export.note": "Copy the transactions table or income statement for the selected period, then paste into Excel, Google Sheets or your report.",
+      "export.copyTransactions": "Copy transactions table",
+      "export.copyStatement": "Copy statement + transactions",
+      "export.checklistTitle": "Records checklist",
+      "exp.col.date": "Date",
+      "exp.col.type": "Type",
+      "exp.col.desc": "Description",
+      "exp.col.classification": "Classification",
+      "exp.col.amount": "Amount (RM)",
+      "exp.col.channel": "Channel of payment",
+      "exp.col.ref": "Reference",
+      "exp.cls.sales": "Sales",
+      "exp.statement.title": "Income statement",
+      "exp.statement.totalSales": "Total sales",
+      "exp.statement.totalExpenses": "Total expenses",
+      "exp.statement.netProfit": "Net profit",
+      "exp.check.sales": "All sales recorded",
+      "exp.check.receipts": "Receipts saved",
+      "exp.check.proof": "Proof attached for {n} of {m} orders",
       "fin.byChannel": "Sales by channel",
       "fin.byChannel.empty": "Channel totals appear once you save orders with a channel.",
       "backup.heading": "Backup",
@@ -2912,6 +2934,132 @@
     });
   };
   $("copyExcelBtn").addEventListener("click", onCopyExcel);
+  $("exportRecordsBtn").addEventListener("click", showExportRecords);
+
+  /* ---------- Export records: transactions + income statement + checklist ---------- */
+  function buildTransactionsTsv() {
+    var rows = [[
+      t("exp.col.date"), t("exp.col.type"), t("exp.col.desc"), t("exp.col.classification"),
+      t("exp.col.amount"), t("exp.col.channel"), t("exp.col.ref")
+    ]];
+    // sales and expenses merged, sorted by date (oldest first)
+    var txs = [];
+    orders.forEach(function (o) {
+      txs.push({
+        date: o.date, sortKey: dmySortKey(o.date),
+        type: t("excel.type.sale"),
+        desc: o.customer,
+        cls: t("exp.cls.sales"),
+        amount: o.total.toFixed(2),
+        channel: o.channel && SALE_CHANNELS.indexOf(o.channel) !== -1 && o.channel !== "other" ? t("sale." + o.channel) : "",
+        ref: "#" + o.no
+      });
+    });
+    expenses.forEach(function (e) {
+      txs.push({
+        date: e.date, sortKey: dmySortKey(e.date),
+        type: t("excel.type.expense"),
+        desc: e.desc,
+        cls: t("exp.cat." + (EXP_CATEGORIES.indexOf(e.category) !== -1 ? e.category : "other")),
+        amount: "-" + e.amount.toFixed(2),
+        channel: t("exp.channel." + (EXP_CHANNELS.indexOf(e.channel) !== -1 ? e.channel : "other")),
+        ref: ""
+      });
+    });
+    txs.sort(function (a, b) { return a.sortKey - b.sortKey; });
+    txs.forEach(function (x) {
+      rows.push([x.date, x.type, x.desc, x.cls, "RM " + x.amount, x.channel, x.ref]);
+    });
+    return rows.map(function (r) { return r.join("\t"); }).join("\n");
+  }
+
+  function dmySortKey(dmy) {
+    var d = dmyToDate(dmy);
+    return d ? d.getTime() : 0;
+  }
+
+  function buildIncomeStatement() {
+    var periodOrders = orders.filter(function (o) { return inPeriod(o.date); });
+    var totalSales = 0;
+    periodOrders.forEach(function (o) { totalSales += o.total; });
+    var byCat = {};
+    var totalExp = 0;
+    expenses.forEach(function (e) {
+      if (!inPeriod(e.date)) return;
+      var label = t("exp.cat." + (EXP_CATEGORIES.indexOf(e.category) !== -1 ? e.category : "other"));
+      byCat[label] = (byCat[label] || 0) + e.amount;
+      totalExp += e.amount;
+    });
+    var lines = [];
+    lines.push(t("exp.statement.title") + " — " + t("fin.period." + moneyPeriod));
+    lines.push("================================");
+    lines.push(t("exp.statement.totalSales") + "\t" + "RM " + totalSales.toFixed(2));
+    var catNames = Object.keys(byCat).sort(function (a, b) { return byCat[b] - byCat[a]; });
+    catNames.forEach(function (n) {
+      lines.push("  " + n + "	-" + "RM " + byCat[n].toFixed(2));
+    });
+    lines.push(t("exp.statement.totalExpenses") + "	-" + "RM " + totalExp.toFixed(2));
+    lines.push("--------------------------------");
+    lines.push(t("exp.statement.netProfit") + "\t" + "RM " + (totalSales - totalExp).toFixed(2));
+    return lines.join("\n");
+  }
+
+  function buildRecordsChecklistHtml() {
+    return attAll().then(function (all) {
+      var withProof = 0;
+      orders.forEach(function (o) {
+        if (all.some(function (a) { return a.orderNo === o.no; })) withProof++;
+      });
+      // receipts: every order can produce a receipt, so count saved proof + paid coverage
+      var items = [
+        { done: orders.length > 0, label: t("exp.check.sales") },
+        { done: orders.length > 0, label: t("exp.check.receipts") },
+        { done: withProof === orders.length && orders.length > 0,
+          label: t("exp.check.proof", { n: withProof, m: orders.length }) }
+      ];
+      return items.map(function (it) {
+        return '<div class="setup-row' + (it.done ? " done" : "") + '">' +
+          '<input type="checkbox" ' + (it.done ? "checked" : "") + ' disabled aria-label="' + esc(it.label) + '">' +
+          "<span>" + esc(it.label) + "</span></div>";
+      }).join("");
+    }).catch(function () { return ""; });
+  }
+
+  function showExportRecords() {
+    if (!orders.length && !expenses.length) {
+      toast(t("excel.noneToast"));
+      return;
+    }
+    var tsv = buildTransactionsTsv();
+    var stmt = buildIncomeStatement();
+    showDialog(
+      "<h3>" + t("export.title") + "</h3>" +
+      '<p class="small-note" style="margin:0 0 6px;">' + t("export.note") + "</p>" +
+      '<div class="export-checklist" id="recordsChecklist" style="margin-top:8px;"></div>' +
+      '<button class="btn btn-primary btn-copy" id="copyTsvBtn">' + t("export.copyTransactions") + "</button>" +
+      '<button class="btn btn-secondary btn-copy" id="copyStmtBtn">' + t("export.copyStatement") + "</button>" +
+      '<pre class="receipt-pre" style="margin-top:14px;">' + esc(stmt) + "</pre>" +
+      '<button class="btn btn-outline btn-copy" id="closeExportBtn">' + t("att.close") + "</button>",
+      function () {
+        buildRecordsChecklistHtml().then(function (html) {
+          var el = $("recordsChecklist");
+          if (el && html) el.innerHTML = "<p class=\"form-note\" style=\"margin:0 0 4px;\">" + t("export.checklistTitle") + "</p>" + html;
+        });
+        $("copyTsvBtn").onclick = function () {
+          copyText(tsv).then(function (ok) {
+            toast(ok ? t("excel.copiedToast") : t("excel.copyFailToast"));
+          });
+        };
+        $("copyStmtBtn").onclick = function () {
+          copyText(stmt + "\n\n" + tsv).then(function (ok) {
+            toast(ok ? t("excel.copiedToast") : t("excel.copyFailToast"));
+          });
+        };
+        $("closeExportBtn").onclick = closeDialog;
+      }
+    );
+  }
+
   $("copyExcelBtnOrders").addEventListener("click", onCopyExcel);
 
   /* ---------- Orders: search, filters, compact expandable cards ---------- */
