@@ -4,11 +4,9 @@ A simple order, receipt and payment tracker for student sellers.
 
 CatatOrder started as an entry for the ILMUcode Jom Bina hackathon. I missed the submission window, so instead I kept building it — first for my MPU3222 group assignment, then for myself. It is free, open source, and works entirely on your device.
 
-<!-- TODO: add live link here once deployed -->
-**Live link:** _placeholder — paste your Netlify link here_
+**Live link:** [catat-order.netlify.app](https://catat-order.netlify.app/)
 
-<!-- TODO: add a screenshot here -->
-**Screenshot:** _placeholder — drop a screenshot image here_
+**Screenshot:** The live app includes the latest interface and feature updates.
 
 ## Features
 
@@ -31,6 +29,10 @@ CatatOrder started as an entry for the ILMUcode Jom Bina hackathon. I missed the
 
 **Deploy:** drag the whole folder (including `sw.js`) onto [app.netlify.com/drop](https://app.netlify.com/drop) for a free live link. No build step is needed.
 
+## EOQ calculator
+
+The advanced EOQ calculator estimates the most economical order size using `EOQ = √(2DS ÷ H)`, where `D` is demand, `S` is the cost of placing an order, and `H` is annual holding cost per unit. It also provides reorder-point guidance using expected sales during the supplier lead time and a safety buffer.
+
 ## Backups
 
 All data (orders, products and attachments) is stored in your browser — localStorage for the small data and IndexedDB for attachments. Nothing is uploaded anywhere, which also means a cleared browser is a wiped app: download a backup regularly from the Backup section and keep the file private (it contains customer names and payment photos, unencrypted).
@@ -42,6 +44,13 @@ Data stays on this device only. The app sends nothing to a server — no analyti
 ## Accessibility
 
 CatatOrder aims to meet WCAG 2.2 Level AA. If something is hard to use, please report it in the [GitHub issues](https://github.com/fatinshadi/CatatOrder/issues). See [ACCESSIBILITY.md](ACCESSIBILITY.md) for what was checked and known gaps.
+
+## Recent updates
+
+- Added the five-tab navigation and multilingual interface
+- Added expenses, financial summaries, stock preparation guidance and the EOQ calculator
+- Added receipt export options, payment-proof attachments and safer backup restore
+- Improved keyboard navigation, focus visibility, reduced-motion support and display preferences
 
 ## Credits
 
