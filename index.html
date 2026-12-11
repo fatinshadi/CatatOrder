@@ -2287,6 +2287,15 @@
       "ai.q.best": "Best seller?",
       "ai.q.backup": "How do I back up?",
       "ai.q.neworder": "New order",
+      "ai.ans.count": "You have {n} order(s) in total.",
+      "ai.ans.count.none": "No orders yet — your first sale will show up here.",
+      "ai.ans.prepare": "You still need to prepare: {list}.",
+      "ai.ans.period": "{n} order(s) {period}, totalling {total}.",
+      "ai.ans.channel": "Sales by channel — {list}.",
+      "ai.ans.channel.none": "No channel data yet. Pick a 'Sold via' channel when saving an order.",
+      "ai.ans.expenses": "{n} expense(s) recorded, totalling {total}.",
+      "ai.ans.customer": "{name} has {n} order(s) totalling {total}.{unpaid}",
+      "ai.ans.customer.unpaid": " {total} still unpaid.",
       "lang.changed": "Language set to English."
     },
 "ms-MY": {
@@ -2687,6 +2696,15 @@
       "ai.q.best": "Produk terlaris?",
       "ai.q.backup": "Macam mana nak backup?",
       "ai.q.neworder": "Order baharu",
+      "ai.ans.count": "Anda ada {n} order kesemuanya.",
+      "ai.ans.count.none": "Belum ada order — jualan pertama anda akan muncul di sini.",
+      "ai.ans.prepare": "Anda perlu siapkan: {list}.",
+      "ai.ans.period": "{n} order {period}, jumlah {total}.",
+      "ai.ans.channel": "Jualan mengikut saluran — {list}.",
+      "ai.ans.channel.none": "Belum ada data saluran. Pilih 'Dijual melalui' bila simpan order.",
+      "ai.ans.expenses": "{n} perbelanjaan direkodkan, jumlah {total}.",
+      "ai.ans.customer": "{name} ada {n} order, jumlah {total}.{unpaid}",
+      "ai.ans.customer.unpaid": " {total} masih belum bayar.",
       "lang.changed": "Bahasa ditetapkan ke Bahasa Melayu."
     },
 "zh-Hans-MY": {
@@ -3087,6 +3105,15 @@
       "ai.q.best": "最畅销产品？",
       "ai.q.backup": "怎么备份？",
       "ai.q.neworder": "新订单",
+      "ai.ans.count": "总共有 {n} 笔订单。",
+      "ai.ans.count.none": "还没有订单 — 第一笔生意会出现在这里。",
+      "ai.ans.prepare": "还需要准备：{list}。",
+      "ai.ans.period": "{period}有 {n} 笔订单，共 {total}。",
+      "ai.ans.channel": "各渠道销售 — {list}。",
+      "ai.ans.channel.none": "还没有渠道数据。保存订单时选一下「销售渠道」。",
+      "ai.ans.expenses": "记录了 {n} 笔开支，共 {total}。",
+      "ai.ans.customer": "{name} 有 {n} 笔订单，共 {total}。{unpaid}",
+      "ai.ans.customer.unpaid": " 其中 {total} 未付款。",
       "lang.changed": "语言已切换为中文。"
     },
 "ta-MY": {
@@ -3487,6 +3514,15 @@
       "ai.q.best": "நல்ல விற்பனை?",
       "ai.q.backup": "பேக்கப் எப்படி?",
       "ai.q.neworder": "புதிய ஆர்டர்",
+      "ai.ans.count": "மொத்தம் {n} ஆர்டர்கள் உள்ளன.",
+      "ai.ans.count.none": "இன்னும் ஆர்டர்கள் இல்லை — உங்கள் முதல் விற்பனை இங்கே தோன்றும்.",
+      "ai.ans.prepare": "தயார் செய்ய வேண்டியது: {list}.",
+      "ai.ans.period": "{period} {n} ஆர்டர்கள், மொத்தம் {total}.",
+      "ai.ans.channel": "வழி வாரியான விற்பனை — {list}.",
+      "ai.ans.channel.none": "இன்னும் வழி தரவு இல்லை. ஆர்டர் சேமிக்கும்போது 'விற்ற வழி' தேர்வு செய்யவும்.",
+      "ai.ans.expenses": "{n} செலவுகள் பதிவு செய்யப்பட்டன, மொத்தம் {total}.",
+      "ai.ans.customer": "{name} க்கு {n} ஆர்டர்கள், மொத்தம் {total}.{unpaid}",
+      "ai.ans.customer.unpaid": " {total} இன்னும் செலுத்தப்படவில்லை.",
       "lang.changed": "மொழி தமிழாக மாற்றப்பட்டது."
     }
   };
@@ -5192,14 +5228,15 @@
     var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(dmy));
     return m ? new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])) : null;
   }
-  function inPeriod(dmy) {
-    if (moneyPeriod === "all") return true;
+  function inPeriod(dmy, override) {
+    var p = override || moneyPeriod;
+    if (p === "all") return true;
     var d = dmyToDate(dmy);
-    if (!d) return moneyPeriod === "all";
+    if (!d) return p === "all";
     var now = new Date();
-    if (moneyPeriod === "today") return d.toDateString() === now.toDateString();
-    if (moneyPeriod === "7days") return (now - d) / 86400000 <= 7 && now >= d;
-    if (moneyPeriod === "month") return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+    if (p === "today") return d.toDateString() === now.toDateString();
+    if (p === "7days") return (now - d) / 86400000 <= 7 && now >= d;
+    if (p === "month") return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
     return true;
   }
 
@@ -5958,6 +5995,81 @@
     if (has("backup", "备份", "பேக்கப்")) {
       return { text: t("ai.ans.backup"), links: [
         { label: t("ai.backupNow"), fn: function () { downloadBackup(); } }
+      ]};
+    }
+
+    // --- expanded data intents ---
+
+    // how many orders (total count)
+    if (has("how many order", "how much order", "order count", "berapa banyak order", "多少订单", "多少笔", "எத்தனை ஆர்டர்")) {
+      return { text: orders.length
+        ? t("ai.ans.count", { n: orders.length })
+        : t("ai.ans.count.none") };
+    }
+
+    // what to prepare (prep list from real orders)
+    if (has("prepare", "pack", "siap", "bungkus", "准备", "包装", "தயார்", "பொதி")) {
+      var prep = {};
+      orders.forEach(function (o) { o.items.forEach(function (it) { prep[it.name] = (prep[it.name] || 0) + it.qty; }); });
+      var pnames = Object.keys(prep);
+      if (!pnames.length) return { text: t("ai.ans.best.none") };
+      var list = pnames.map(function (n) { return n + " × " + prep[n]; }).join(", ");
+      return { text: t("ai.ans.prepare", { list: list }) };
+    }
+
+    // sales this week / month (date ranges)
+    if (has("this week", "week", "minggu ini", "本周", "这周", "இந்த வாரம்")) {
+      var wk = 0, wko = 0;
+      orders.forEach(function (o) { if (inPeriod("7days", o.date)) { wk += o.total; wko++; } });
+      return { text: t("ai.ans.period", { n: wko, period: t("fin.period.7days"), total: rm(wk) }) };
+    }
+    if (has("this month", "month", "bulan ini", "本月", "这个月", "இந்த மாதம்")) {
+      var mo = 0, moo = 0;
+      orders.forEach(function (o) { if (inPeriod("month", o.date)) { mo += o.total; moo++; } });
+      return { text: t("ai.ans.period", { n: moo, period: t("fin.period.month"), total: rm(mo) }) };
+    }
+
+    // sales by channel
+    if (has("channel", "whatsapp sales", "instagram", "saluran", "渠道", "வழி")) {
+      var ch = {};
+      orders.forEach(function (o) {
+        if (o.channel && SALE_CHANNELS.indexOf(o.channel) !== -1 && o.channel !== "other") {
+          ch[t("sale." + o.channel)] = (ch[t("sale." + o.channel)] || 0) + o.total;
+        }
+      });
+      var chNames = Object.keys(ch);
+      if (!chNames.length) return { text: t("ai.ans.channel.none") };
+      chNames.sort(function (a, b) { return ch[b] - ch[a]; });
+      var chList = chNames.map(function (n) { return n + ": " + rm(ch[n]); }).join(", ");
+      return { text: t("ai.ans.channel", { list: chList }), links: [
+        { label: t("ai.goMoney"), fn: function () { location.hash = "money"; } }
+      ]};
+    }
+
+    // expenses total
+    if (has("expense", "spend", "spent", "perbelanjaan", "belanja", "开支", "花", "செலவு")) {
+      var ex = 0;
+      expenses.forEach(function (e) { ex += e.amount; });
+      return { text: t("ai.ans.expenses", { total: rm(ex), n: expenses.length }) };
+    }
+
+    // per-customer lookup: try to match any known customer name in the question
+    var custMatch = null;
+    orders.forEach(function (o) {
+      if (text.indexOf(o.customer.toLowerCase()) !== -1 && o.customer.length > 1) {
+        if (!custMatch || o.customer.length > custMatch.customer.length) custMatch = o;
+      }
+    });
+    if (custMatch) {
+      var cname = custMatch.customer;
+      var corders = orders.filter(function (o) { return o.customer.toLowerCase() === cname.toLowerCase(); });
+      var ctotal = 0, cunpaid = 0;
+      corders.forEach(function (o) { ctotal += o.total; if (!o.paid) cunpaid += o.total; });
+      return { text: t("ai.ans.customer", {
+        name: cname, n: corders.length, total: rm(ctotal),
+        unpaid: cunpaid > 0 ? t("ai.ans.customer.unpaid", { total: rm(cunpaid) }) : ""
+      }), links: [
+        { label: t("ai.goOrders"), fn: function () { location.hash = "orders"; $("orderSearch").value = cname; } }
       ]};
     }
 
