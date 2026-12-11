@@ -699,7 +699,7 @@
   .cart-save { flex: 0 0 auto; height: 48px; min-width: 140px; }
   .cart-bar[hidden] { display: none; }
   @media (min-width: 900px) {
-    .cart-bar { left: calc(240px + max(0px, calc((100vw - 240px - 920px) / 2))); right: max(0px, calc((100vw - 240px - 920px) / 2)); bottom: 0; max-width: 920px; }
+    .cart-bar { left: calc(240px + max(0px, calc((100vw - 240px - 920px) / 2))); right: max(0px, calc((100vw - 240px - 920px) / 2)); bottom: 16px; max-width: 920px; margin: 0; border-radius: 18px; }
     body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   }
   #page-sell[hidden] ~ .cart-bar { display: none; }
@@ -987,6 +987,69 @@
   .welcome-feature p { margin: 0; font-size: 0.875rem; color: var(--body); }
   .welcome-footer-note { text-align: center; color: var(--muted); font-size: 0.8125rem; margin: 28px 0 0; }
   .welcome-overlay.enter { animation: fadeIn .3s ease; }
+
+
+  /* ---------- Per-tab richness: give every tab its moment ---------- */
+  /* SELL: cart bar becomes the engine — gradient, floating */
+  .cart-bar {
+    border-radius: 18px;
+    margin: 0 12px calc(10px + 64px + env(safe-area-inset-bottom));
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(20, 16, 40, 0.16);
+    left: 0; right: 0; bottom: 0;
+    width: auto;
+  }
+  @media (max-width: 899px) {
+    .cart-bar { position: fixed; }
+  }
+  .cart-summary { font-size: 1rem; }
+  /* customer cluster: tinted header accent */
+  .order-meta-cluster { position: relative; overflow: hidden; }
+  .order-meta-cluster::before {
+    content: "";
+    position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: linear-gradient(180deg, var(--purple), #A693F5);
+    border-radius: 4px;
+  }
+
+  /* ORDERS: rows with presence */
+  .order-compact-left .order-no {
+    font-size: 1.125rem; font-weight: 700; letter-spacing: -0.3px;
+  }
+  .order-compact-left .order-date { color: var(--body); font-weight: 500; }
+  .order-compact-right .order-total { font-size: 1.0625rem; }
+  .order-card { border-left: 4px solid transparent; }
+  .order-card:has(.tag.unpaid) { border-left-color: var(--amber-text); }
+  .order-card:has(.tag.paid) { border-left-color: var(--green); }
+  /* search box: focus glow */
+  #orderSearch:focus { box-shadow: 0 0 0 4px rgba(106, 80, 214, 0.15); border-color: var(--purple); }
+
+  /* MONEY: profit becomes the hero band of the tab */
+  .fin-item.tint-neutral {
+    background: linear-gradient(135deg, var(--purple-deep), #2b2470);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(24, 20, 80, 0.30);
+  }
+  .fin-item.tint-neutral .fin-lbl { color: rgba(255,255,255,.72); }
+  .fin-item.tint-neutral .fin-num { color: #fff; }
+  .fin-item.tint-neutral .fin-num.fin-profit-neg { color: #F5C97B; }
+  .fin-grid { gap: 12px; }
+  .fin-item { padding: 14px 16px; }
+  .fin-num { font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 700; letter-spacing: -0.5px; }
+
+  /* MORE: section identity via tinted icon chips */
+  #page-more h2 { display: flex; align-items: center; gap: 10px; }
+  #page-more h2::before {
+    content: "";
+    width: 34px; height: 34px; flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--purple-soft);
+  }
+  #page-more section:nth-of-type(1) h2::before { background: var(--purple-soft); }
+  #page-more section:nth-of-type(2) h2::before { background: var(--green-soft); }
+  #page-more section:nth-of-type(3) h2::before { background: var(--amber-bg); }
+  #page-more section:nth-of-type(4) h2::before { background: var(--grey-pill); }
+  #page-more section:nth-of-type(5) h2::before { background: var(--green-soft); }
 
   /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
