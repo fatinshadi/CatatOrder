@@ -1289,6 +1289,20 @@
     margin: 0; padding-top: 8px; border-top: 1px dashed var(--line);
   }
 
+
+  /* ---------- Info icons with tooltip dialogs ---------- */
+  .info-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; min-width: 20px; min-height: 20px;
+    border: none; border-radius: 999px;
+    background: var(--purple-soft); color: var(--purple);
+    font-size: 0.75rem; font-weight: 700; font-family: inherit;
+    cursor: pointer; margin-left: 5px; vertical-align: 1px;
+    padding: 0; line-height: 1;
+  }
+  .info-btn:hover { background: var(--purple); color: #fff; }
+  .eocq-panel label { display: inline-flex; align-items: center; }
+
   /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -1654,15 +1668,15 @@
               <select id="eocqProduct"></select>
             </div>
             <div>
-              <label for="eocqLead" data-i18n="eocq.lead">Lead time (days)</label>
+              <label for="eocqLead" data-i18n="eocq.lead">Lead time (days)</label><button type="button" class="info-btn" data-info="eocq.info.lead" aria-label="What is lead time?">i</button>
               <input type="number" id="eocqLead" min="0" max="90" step="1" value="3" inputmode="numeric">
             </div>
             <div>
-              <label for="eocqS" data-i18n="eocq.s">Ordering cost (RM per order)</label>
+              <label for="eocqS" data-i18n="eocq.s">Ordering cost (RM per order)</label><button type="button" class="info-btn" data-info="eocq.info.s" aria-label="What is ordering cost?">i</button>
               <input type="number" id="eocqS" min="0" step="0.5" value="5" inputmode="decimal">
             </div>
             <div>
-              <label for="eocqH" data-i18n="eocq.h">Holding cost (RM per unit per year)</label>
+              <label for="eocqH" data-i18n="eocq.h">Holding cost (RM per unit per year)</label><button type="button" class="info-btn" data-info="eocq.info.h" aria-label="What is holding cost?">i</button>
               <input type="number" id="eocqH" min="0.01" step="0.1" value="0.5" inputmode="decimal">
             </div>
             <div class="eocq-results" id="eocqResults"></div>
@@ -1832,7 +1846,7 @@
     <path d="M9 15h6"/>
   </svg>
 </button>
-<div class="assistant-panel" id="assistantPanel" role="dialog" aria-modal="false" aria-labelledby="assistantTitle" hidden>
+<div class="assistant-panel" id="assistantPanel" role="region" aria-label="Assistant" hidden>
   <div class="assistant-head">
     <span class="a-icon" aria-hidden="true">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7v1h1a2 2 0 0 1 0 4h-1v3a2 2 0 0 1-2 2H9a7 7 0 0 1-7-7v-3a7 7 0 0 1 7-7z"/><path d="M9 15h6"/></svg>
@@ -2409,6 +2423,16 @@
       "eocq.q": "EOQ — best order size",
       "eocq.rop": "Reorder point (incl. 2-day safety)",
       "eocq.orders": "Orders per year",
+      "eocq.term.lead": "Lead time",
+      "eocq.info.lead": "How many days pass between placing your order and the stock arriving in your hands. If you buy from the shop nearby, it could be 0–1 days. If the supplier delivers weekly, use 7.",
+      "eocq.term.s": "Ordering cost (S)",
+      "eocq.info.s": "What it costs you to place ONE order — delivery fee, petrol, bus fare, or your time. Not the price of the goods. If ordering is free for you, keep it small (e.g. RM 1).",
+      "eocq.term.h": "Holding cost (H)",
+      "eocq.info.h": "What it costs you to keep ONE unit in storage for a year — spoilage, fridge space, packaging that expires, money tied up. For food that goes bad quickly this is high; for dry goods, low.",
+      "eocq.term.q": "EOQ — Economic Order Quantity",
+      "eocq.info.q": "The order size that keeps your total cost lowest: not too many orders (each costs S), not too much stock sitting around (each unit costs H a year). This is the classic formula taught in business studies: EOQ = √(2DS ÷ H).",
+      "eocq.term.rop": "Reorder point",
+      "eocq.info.rop": "The stock level at which you should place your next order. When your stock drops to this number, order EOQ more. It covers the sales you expect during the lead time, plus a small safety buffer.",
       "ai.ans.count": "You have {n} order(s) in total.",
       "ai.ans.count.none": "No orders yet — your first sale will show up here.",
       "ai.ans.prepare": "You still need to prepare: {list}.",
@@ -2845,6 +2869,16 @@
       "eocq.q": "EOQ — saiz pesanan terbaik",
       "eocq.rop": "Titik pesan semula (termasuk 2 hari selamat)",
       "eocq.orders": "Pesanan setahun",
+      "eocq.term.lead": "Masa menunggu",
+      "eocq.info.lead": "Berapa hari dari anda buat pesanan sampai stok sampai tangan. Kalau beli dekat kedai berdekatan, 0–1 hari. Kalau supplier hantar mingguan, gunakan 7.",
+      "eocq.term.s": "Kos pesanan (S)",
+      "eocq.info.s": "Kos untuk membuat SATU pesanan — fi penghantaran, minyak, tiket bas, atau masa anda. Bukan harga barang. Kalau pesanan percuma untuk anda, kecilkan (cth. RM 1).",
+      "eocq.term.h": "Kos simpan (H)",
+      "eocq.info.h": "Kos untuk menyimpan SATU unit setahun — kerosakan, ruang peti sejuk, bungkusan yang luput, wang yang terikat. Makanan yang cepat rosak nilainya tinggi; barang kering rendah.",
+      "eocq.term.q": "EOQ — Kuantiti Pesanan Ekonomi",
+      "eocq.info.q": "Saiz pesanan yang paling jimat: tidak terlalu kerap pesan (setiap kali kos S), tidak terlalu banyak stok disimpan (setiap unit kos H setahun). Ini formula klasik dalam Pengajian Perniagaan: EOQ = √(2DS ÷ H).",
+      "eocq.term.rop": "Titik pesan semula",
+      "eocq.info.rop": "Tahap stok di mana anda patut buat pesanan seterusnya. Bila stok turun ke angka ini, pesan EOQ lagi. Ia meliputi jualan yang dijangka semasa menunggu barang, plus penampan kecil.",
       "ai.ans.count": "Anda ada {n} order kesemuanya.",
       "ai.ans.count.none": "Belum ada order — jualan pertama anda akan muncul di sini.",
       "ai.ans.prepare": "Anda perlu siapkan: {list}.",
@@ -3281,6 +3315,16 @@
       "eocq.q": "EOQ — 最佳订货量",
       "eocq.rop": "再订货点（含2天安全量）",
       "eocq.orders": "每年订货次数",
+      "eocq.term.lead": "到货时间",
+      "eocq.info.lead": "从下单到货到手之间隔几天。去附近店买就是 0–1 天；供应商每周送货一次就用 7。",
+      "eocq.term.s": "订货成本 (S)",
+      "eocq.info.s": "下一次单要花的钱 — 运费、油钱、车费或你的时间，不是货价。如果下单对你来说免费，就填小一点（比如 RM 1）。",
+      "eocq.term.h": "持有成本 (H)",
+      "eocq.info.h": "存放一件货一年的成本 — 变质、冰箱空间、会过期的包装、占用的资金。快过期食品这项高；干货低。",
+      "eocq.term.q": "EOQ — 经济订货量",
+      "eocq.info.q": "总成本最低的订货量：不要订太频（每次花 S），也不要囤太多（每件每年花 H）。这是商科经典公式：EOQ = √(2DS ÷ H)。",
+      "eocq.term.rop": "再订货点",
+      "eocq.info.rop": "库存降到这个数就该下单了，一次订 EOQ 那么多。它覆盖等货期间预计会卖掉的量，再加一点安全余量。",
       "ai.ans.count": "总共有 {n} 笔订单。",
       "ai.ans.count.none": "还没有订单 — 第一笔生意会出现在这里。",
       "ai.ans.prepare": "还需要准备：{list}。",
@@ -3717,6 +3761,16 @@
       "eocq.q": "EOQ — சிறந்த ஆர்டர் அளவு",
       "eocq.rop": "மீண்டும் ஆர்டர் செய்யும் இடம் (2 நாள் பாதுகாப்பு உட்பட)",
       "eocq.orders": "ஆண்டுக்கு ஆர்டர்கள்",
+      "eocq.term.lead": "பெறும் நேரம்",
+      "eocq.info.lead": "ஆர்டர் செய்ததிலிருந்து சரக்கு கைக்கு வரும் வரை எத்தனை நாட்கள். அருகில் கடையில் வாங்கினால் 0–1 நாள்; வழங்குபவர் வாரம் ஒருமுறை அனுப்பினால் 7.",
+      "eocq.term.s": "ஆர்டர் செலவு (S)",
+      "eocq.info.s": "ஒரு ஆர்டர் செய்ய ஆகும் செலவு — டெலிவரி கட்டணம், பெட்ரோல், பஸ் கட்டணம், உங்கள் நேரம். பொருளின் விலை அல்ல. இலவசம் என்றால் சிறிதாக வைக்கவும் (உதா: RM 1).",
+      "eocq.term.h": "சேமிப்பு செலவு (H)",
+      "eocq.info.h": "ஒரு அலகை ஒரு ஆண்டு வைத்திருக்க ஆகும் செலவு — கெடுதல், ஃபிரிட்ஜ் இடம், காலாவதியாகும் பொதி, முடங்கிய பணம். விரைவில் கெடும் உணவு அதிகம்; உலர் பொருட்கள் குறைவு.",
+      "eocq.term.q": "EOQ — பொருளாதார ஆர்டர் அளவு",
+      "eocq.info.q": "மொத்த செலவு குறைவாக இருக்கும் ஆர்டர் அளவு: அதிகம் ஆர்டர் செய்யாதீர்கள் (ஒவ்வொன்றும் S), அதிகம் சேமிக்காதீர்கள் (ஒரு அலகு ஆண்டுக்கு H). பாடத்தின் சூத்திரம்: EOQ = √(2DS ÷ H).",
+      "eocq.term.rop": "மீண்டும் ஆர்டர் செய்யும் இடம்",
+      "eocq.info.rop": "சரக்கு இந்த எண்ணுக்கு குறையும்போது அடுத்த ஆர்டரை போடுங்கள், EOQ அளவு. பொருள் வரும் வரையிலான எதிர்பார்க்கும் விற்பனையை உள்ளடக்கும், சிறு பாதுகாப்பும்.",
       "ai.ans.count": "மொத்தம் {n} ஆர்டர்கள் உள்ளன.",
       "ai.ans.count.none": "இன்னும் ஆர்டர்கள் இல்லை — உங்கள் முதல் விற்பனை இங்கே தோன்றும்.",
       "ai.ans.prepare": "தயார் செய்ய வேண்டியது: {list}.",
@@ -6511,8 +6565,8 @@
     var r = eocqCalc(p);
     $("eocqResults").innerHTML =
       '<div class="eocq-line"><span>' + t("eocq.d") + ' (' + esc(p.name) + ')</span><b>' + Math.round(r.D) + ' ' + t("eocq.unitsYear") + '</b></div>' +
-      '<div class="eocq-line"><span>' + t("eocq.q") + '</span><b>' + r.eocq + ' ' + t("eocq.units") + '</b></div>' +
-      '<div class="eocq-line"><span>' + t("eocq.rop") + '</span><b>' + r.rop + ' ' + t("eocq.units") + '</b></div>' +
+      '<div class="eocq-line"><span>' + t("eocq.q") + '<button type="button" class="info-btn" data-info="eocq.info.q" aria-label="What is EOQ?">i</button></span><b>' + r.eocq + ' ' + t("eocq.units") + '</b></div>' +
+      '<div class="eocq-line"><span>' + t("eocq.rop") + '<button type="button" class="info-btn" data-info="eocq.info.rop" aria-label="What is the reorder point?">i</button></span><b>' + r.rop + ' ' + t("eocq.units") + '</b></div>' +
       '<div class="eocq-line"><span>' + t("eocq.orders") + '</span><b>' + r.ordersPerYear + '/year</b></div>' +
       '<p class="eocq-formula">EOQ = √(2DS ÷ H) &nbsp;·&nbsp; D=' + Math.round(r.D) + ', S=' + eocqCfg.S + ', H=' + eocqCfg.H + '</p>';
   }
@@ -6533,6 +6587,22 @@
     });
   });
   $("eocqProduct").addEventListener("change", renderEocq);
+
+  /* ---------- Info popups (explain the jargon in plain words) ---------- */
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-info]");
+    if (!btn) return;
+    var key = btn.getAttribute("data-info");
+    var titleKey = key.replace(".info.", ".term.");
+    showDialog(
+      "<h3>" + t(titleKey) + "</h3><p>" + t(key) + "</p>",
+      function (root) {
+        root.querySelector(".dialog").insertAdjacentHTML("beforeend",
+          '<div class="actions"><button class="btn btn-primary" id="dlgOk">' + t("source.ok") + '</button></div>');
+        $("dlgOk").onclick = closeDialog;
+      }
+    );
+  });
 
   /* ---------- Language switcher: apply translations, menu ---------- */
   function applyTranslations() {
