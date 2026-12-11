@@ -1,6 +1,8 @@
 # CatatOrder
 
-A simple order, receipt and payment tracker for student sellers, made for my MPU3222 project.
+A simple order, receipt and payment tracker for student sellers.
+
+CatatOrder started as an entry for the ILMUcode Jom Bina hackathon. I missed the submission window, so instead I kept building it — first for my MPU3222 group assignment, then for myself. It is free, open source, and works entirely on your device.
 
 <!-- TODO: add live link here once deployed -->
 **Live link:** _placeholder — paste your Netlify link here_
