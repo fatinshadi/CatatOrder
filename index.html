@@ -1223,6 +1223,40 @@
   }
   html[data-reduce-motion] .assistant-fab, html[data-reduce-motion] .assistant-panel { transition: none; }
 
+
+  /* ---------- Stock advisor ---------- */
+  .stock-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+  .stock-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 14px 16px;
+    box-shadow: 0 2px 10px rgba(20, 16, 40, 0.05);
+  }
+  .stock-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .stock-head .s-name { font-weight: 600; font-size: 0.9375rem; }
+  .stock-head .s-rate { color: var(--muted); font-size: 0.8125rem; }
+  .stock-stats { display: flex; gap: 20px; margin-top: 10px; flex-wrap: wrap; }
+  .stock-stat .v { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stock-stat .l { font-size: 0.75rem; color: var(--muted); }
+  .stock-stat .v.warn { color: var(--amber-text); }
+  .stock-stat .v.ok { color: var(--green); }
+  .stock-stat .v.bad { color: var(--danger); }
+  .stock-set { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .stock-set label { font-size: 0.8125rem; color: var(--body); }
+  .stock-set input {
+    width: 90px; padding: 8px 10px; font-size: 0.875rem; font-family: inherit;
+    border: 1px solid var(--line); border-radius: 10px;
+    background: var(--bg); color: var(--text); height: 40px;
+  }
+  .stock-set .s-buy { font-weight: 700; color: var(--purple); }
+  .stock-days-chip {
+    display: inline-flex; margin-top: 8px;
+    border-radius: 999px; padding: 4px 12px;
+    font-size: 0.75rem; font-weight: 700;
+    background: var(--grey-pill); color: var(--body);
+  }
+  .stock-days-chip.warn { background: var(--amber-bg); color: var(--amber-text); }
+  .stock-days-chip.bad { background: rgba(163, 74, 46, 0.10); color: var(--danger); }
+
   /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -1574,6 +1608,10 @@
           <button class="btn btn-primary btn-add-product" id="addProductBtn" data-i18n="prod.add">Add product</button>
         </div>
         <div id="productList"></div>
+        <h3 id="stockHeading" style="margin:24px 0 0;font-size:1rem;" data-i18n="stock.heading">Stock advisor</h3>
+        <p class="form-note" data-i18n="stock.note">Enter your current stock for each product. The app works out how long it lasts and suggests how much to buy.</p>
+        <div class="chip-row" id="stockCoverChips" role="group" aria-label="Coverage days"></div>
+        <div class="stock-grid" id="stockGrid"></div>
       </div>
     </section>
 
@@ -2287,6 +2325,22 @@
       "ai.q.best": "Best seller?",
       "ai.q.backup": "How do I back up?",
       "ai.q.neworder": "New order",
+      "stock.heading": "Stock advisor",
+      "stock.note": "Enter your current stock for each product. The app works out how long it lasts and suggests how much to buy.",
+      "stock.cover": "{n} days",
+      "stock.onHand": "On hand",
+      "stock.backlog": "To prepare",
+      "stock.coverLabel": "Days left",
+      "stock.set": "Current stock:",
+      "stock.buyLabel": "Buy",
+      "stock.enough": "enough",
+      "stock.out": "Out of stock",
+      "stock.forever": "No demand yet",
+      "stock.rate": "{n}/day avg",
+      "stock.days": "days of stock left",
+      "ai.goStock": "Go to Stock advisor",
+      "ai.ans.restock": "Based on your sales, restock: {list}",
+      "ai.ans.restock.ok": "Your stock looks healthy — nothing to buy right now.",
       "ai.ans.count": "You have {n} order(s) in total.",
       "ai.ans.count.none": "No orders yet — your first sale will show up here.",
       "ai.ans.prepare": "You still need to prepare: {list}.",
@@ -2696,6 +2750,22 @@
       "ai.q.best": "Produk terlaris?",
       "ai.q.backup": "Macam mana nak backup?",
       "ai.q.neworder": "Order baharu",
+      "stock.heading": "Penasihat stok",
+      "stock.note": "Isi stok semasa setiap produk. App kira berapa lama ia bertahan dan cadangkan berapa perlu dibeli.",
+      "stock.cover": "{n} hari",
+      "stock.onHand": "Stok ada",
+      "stock.backlog": "Untuk siapkan",
+      "stock.coverLabel": "Hari lagi",
+      "stock.set": "Stok semasa:",
+      "stock.buyLabel": "Beli",
+      "stock.enough": "cukup",
+      "stock.out": "Stok habis",
+      "stock.forever": "Belum ada permintaan",
+      "stock.rate": "{n}/hari purata",
+      "stock.days": "hari stok lagi",
+      "ai.goStock": "Pergi ke penasihat stok",
+      "ai.ans.restock": "Berdasarkan jualan anda, restock: {list}",
+      "ai.ans.restock.ok": "Stok anda nampak cukup — tak perlu beli apa-apa sekarang.",
       "ai.ans.count": "Anda ada {n} order kesemuanya.",
       "ai.ans.count.none": "Belum ada order — jualan pertama anda akan muncul di sini.",
       "ai.ans.prepare": "Anda perlu siapkan: {list}.",
@@ -3105,6 +3175,22 @@
       "ai.q.best": "最畅销产品？",
       "ai.q.backup": "怎么备份？",
       "ai.q.neworder": "新订单",
+      "stock.heading": "库存助手",
+      "stock.note": "输入每个产品的现有库存，应用会算出还能撑几天、该买多少。",
+      "stock.cover": "{n} 天",
+      "stock.onHand": "现有",
+      "stock.backlog": "待准备",
+      "stock.coverLabel": "剩余天数",
+      "stock.set": "现有库存：",
+      "stock.buyLabel": "采购",
+      "stock.enough": "足够",
+      "stock.out": "缺货",
+      "stock.forever": "还没有销量",
+      "stock.rate": "日均 {n}",
+      "stock.days": "天库存",
+      "ai.goStock": "去库存助手",
+      "ai.ans.restock": "根据你的销售，建议补货：{list}",
+      "ai.ans.restock.ok": "库存看起来够用 — 现在不用买。",
       "ai.ans.count": "总共有 {n} 笔订单。",
       "ai.ans.count.none": "还没有订单 — 第一笔生意会出现在这里。",
       "ai.ans.prepare": "还需要准备：{list}。",
@@ -3514,6 +3600,22 @@
       "ai.q.best": "நல்ல விற்பனை?",
       "ai.q.backup": "பேக்கப் எப்படி?",
       "ai.q.neworder": "புதிய ஆர்டர்",
+      "stock.heading": "சரக்கு ஆலோசகர்",
+      "stock.note": "ஒவ்வொரு தயாரிப்பின் இப்போதைய சரக்கை நிரப்பவும். எத்தனை நாட்கள் நீடிக்கும், எத்தனை வாங்க வேண்டும் என ஆப் கணக்கிடும்.",
+      "stock.cover": "{n} நாட்கள்",
+      "stock.onHand": "கையில் உள்ளது",
+      "stock.backlog": "தயார் செய்ய",
+      "stock.coverLabel": "நாட்கள் மீதம்",
+      "stock.set": "இப்போதைய சரக்கு:",
+      "stock.buyLabel": "வாங்க",
+      "stock.enough": "போதுமானது",
+      "stock.out": "சரக்கு தீர்ந்தது",
+      "stock.forever": "இன்னும் விற்பனை இல்லை",
+      "stock.rate": "நாள்க்கு {n}",
+      "stock.days": "நாட்கள் சரக்கு",
+      "ai.goStock": "சரக்கு ஆலோசகருக்கு செல்",
+      "ai.ans.restock": "உங்கள் விற்பனையின்படி வாங்கவும்: {list}",
+      "ai.ans.restock.ok": "சரக்கு போதுமாக உள்ளது — இப்போது ஒன்றும் வாங்க வேண்டாம்.",
       "ai.ans.count": "மொத்தம் {n} ஆர்டர்கள் உள்ளன.",
       "ai.ans.count.none": "இன்னும் ஆர்டர்கள் இல்லை — உங்கள் முதல் விற்பனை இங்கே தோன்றும்.",
       "ai.ans.prepare": "தயார் செய்ய வேண்டியது: {list}.",
@@ -5796,6 +5898,7 @@
   }
 
   function renderAll() {
+    renderStock();
     fillExpenseSelects();
     fillSaleChannel();
     fillQuickCatChips();
@@ -6073,6 +6176,23 @@
       ]};
     }
 
+    // --- stock advisor ---
+    if (has("stock", "restock", "buy", "beli", "stok", "库存", "进货", "补货", "சரக்கு")) {
+      if (!products.length) return { text: t("ai.ans.best.none") };
+      var lines = products.map(function (p) {
+        var info = stockInfo(p);
+        return info.buy > 0
+          ? p.name + " +" + info.buy
+          : p.name + " (" + t("stock.enough") + ")";
+      });
+      var anyBuy = products.some(function (p) { return stockInfo(p).buy > 0; });
+      return { text: anyBuy
+          ? t("ai.ans.restock", { list: lines.join(", ") })
+          : t("ai.ans.restock.ok"), links: [
+        { label: t("ai.goStock"), fn: function () { location.hash = "more"; } }
+      ]};
+    }
+
     // --- help topics ---
     if (has("receipt", "resit", "收据", "ரசீது")) {
       return { text: t("ai.ans.receipt") };
@@ -6150,6 +6270,107 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && assistantOpen) aClose();
   });
+
+  /* ---------- Stock advisor (on-device reorder logic) ---------- */
+  var LS_STOCK = "ob_stock";
+  var stockLevels = (function () {
+    try { return JSON.parse(localStorage.getItem(LS_STOCK)) || {}; } catch (e) { return {}; }
+  })();
+  var stockCoverDays = 7; // how many days of demand the "buy" suggestion should cover
+
+  function saveStock() {
+    try { localStorage.setItem(LS_STOCK, JSON.stringify(stockLevels)); } catch (e) {}
+  }
+
+  // average units sold per day over the last 30 days (per product name)
+  function dailyRate(name) {
+    var sold = 0;
+    var cutoff = Date.now() - 30 * 86400000;
+    orders.forEach(function (o) {
+      var d = dmyToDate(o.date);
+      if (!d || d.getTime() < cutoff) return;
+      o.items.forEach(function (it) { if (it.name === name) sold += it.qty; });
+    });
+    // no history yet → treat as small default so suggestions aren't zero
+    return sold > 0 ? sold / 30 : 0.3;
+  }
+
+  // units promised in unpaid (not yet delivered) orders
+  function prepBacklog(name) {
+    var qty = 0;
+    orders.forEach(function (o) {
+      if (o.paid) return; // already fulfilled/collected assumption: unpaid = to prepare
+      o.items.forEach(function (it) { if (it.name === name) qty += it.qty; });
+    });
+    return qty;
+  }
+
+  function stockInfo(p) {
+    var rate = dailyRate(p.name);
+    var backlog = prepBacklog(p.name);
+    var onHand = Number(stockLevels[p.name] || 0);
+    var available = Math.max(0, onHand - backlog);
+    var coverDays = rate > 0 ? available / rate : Infinity;
+    // suggestion: cover the window + clear backlog, minus what's on hand
+    var need = Math.ceil(rate * stockCoverDays + backlog - onHand);
+    return {
+      rate: rate, backlog: backlog, onHand: onHand, available: available,
+      coverDays: coverDays, buy: Math.max(0, need)
+    };
+  }
+
+  function renderStock() {
+    var el = $("stockGrid");
+    var chips = $("stockCoverChips");
+    // coverage window chips: 7/14/30 days
+    var opts = [7, 14, 30];
+    chips.innerHTML = opts.map(function (d) {
+      return '<button type="button" class="filter-chip" data-cover="' + d + '"' +
+        (d === stockCoverDays ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+        t("stock.cover", { n: d }) + "</button>";
+    }).join("");
+    chips.querySelectorAll("[data-cover]").forEach(function (c) {
+      c.addEventListener("click", function () {
+        stockCoverDays = Number(c.getAttribute("data-cover"));
+        renderStock();
+      });
+    });
+    if (!products.length) {
+      el.innerHTML = '<div class="empty">' + t("prod.empty") + "</div>";
+      return;
+    }
+    el.innerHTML = products.map(function (p) {
+      var info = stockInfo(p);
+      var coverTxt = isFinite(info.coverDays)
+        ? (info.coverDays < 1 ? t("stock.out") : Math.floor(info.coverDays) + " " + t("stock.days"))
+        : t("stock.forever");
+      var cls = !isFinite(info.coverDays) ? "" : (info.coverDays < 2 ? "bad" : (info.coverDays < 5 ? "warn" : "ok"));
+      var chipCls = !isFinite(info.coverDays) ? "" : (info.coverDays < 2 ? "bad" : (info.coverDays < 5 ? "warn" : ""));
+      return '<div class="stock-card">' +
+        '<div class="stock-head"><span class="s-name">' + esc(p.name) + '</span>' +
+        '<span class="s-rate">' + t("stock.rate", { n: (Math.round(info.rate * 10) / 10) }) + "</span></div>" +
+        '<div class="stock-stats">' +
+          '<div class="stock-stat"><div class="v">' + info.onHand + '</div><div class="l">' + t("stock.onHand") + '</div></div>' +
+          '<div class="stock-stat"><div class="v">' + info.backlog + '</div><div class="l">' + t("stock.backlog") + '</div></div>' +
+          '<div class="stock-stat"><div class="v ' + cls + '">' + (isFinite(info.coverDays) ? Math.floor(info.coverDays) : "∞") + '</div><div class="l">' + t("stock.coverLabel") + '</div></div>' +
+        "</div>" +
+        '<div class="stock-days-chip ' + chipCls + '">' + coverTxt + "</div>" +
+        '<div class="stock-set">' +
+          '<label for="stock-' + p.id + '">' + t("stock.set") + '</label>' +
+          '<input type="number" min="0" max="99999" step="1" inputmode="numeric" id="stock-' + p.id + '" value="' + info.onHand + '" data-stockset="' + esc(p.name) + '">' +
+          '<span>' + t("stock.buyLabel") + ': <span class="s-buy">' + (info.buy > 0 ? "+" + info.buy : t("stock.enough")) + "</span></span>" +
+        "</div>" +
+        "</div>";
+    }).join("");
+    el.querySelectorAll("[data-stockset]").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        var v = parseInt(inp.value, 10);
+        stockLevels[inp.getAttribute("data-stockset")] = isNaN(v) || v < 0 ? 0 : v;
+        saveStock();
+        renderStock();
+      });
+    });
+  }
 
   /* ---------- Language switcher: apply translations, menu ---------- */
   function applyTranslations() {
