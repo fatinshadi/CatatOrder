@@ -614,8 +614,8 @@
   .tab-link svg path, .tab-link svg circle, .tab-link svg rect { fill: none; }
   .tab-link[aria-current=page] { color: var(--purple); font-weight: 700; }
   .tab-link[aria-current=page] svg path,
-  .tab-link[aria-current=page] svg circle,
   .tab-link[aria-current=page] svg rect { fill: none; stroke-width: 2.5; }
+  .tab-link[aria-current=page] svg circle { fill: currentColor; stroke: none; }
   .tab-link:visited { color: var(--muted); }
   .tab-link[aria-current=page]:visited { color: var(--purple); }
   /* badge: unpaid count on Orders */
@@ -1220,7 +1220,7 @@
       <span data-i18n="tab.money">Money</span>
     </a>
     <a href="#more" class="tab-link" id="tab-more" data-tab="more" role="tab">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       <span data-i18n="tab.more">More</span>
       <span class="tab-dot" id="moreDot" hidden></span>
     </a>
