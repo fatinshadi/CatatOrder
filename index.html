@@ -790,18 +790,8 @@
 
   /* ---------- Visual richness layer (inspired by fintech shots; own implementation) ---------- */
   /* Tinted background: neutral base + faint indigo radial wash */
-  body {
-    background:
-      radial-gradient(120% 60% at 50% -10%, rgba(106, 80, 214, 0.08), transparent 60%),
-      var(--bg);
-    background-attachment: fixed;
-  }
-  [data-theme="dark"] body {
-    background:
-      radial-gradient(120% 60% at 50% -10%, rgba(106, 80, 214, 0.16), transparent 60%),
-      var(--bg);
-    background-attachment: fixed;
-  }
+  
+  
 
   /* Cards: soft shadow + 20px radius */
   .panel {
@@ -1054,6 +1044,77 @@
   #page-more section:nth-of-type(3) h2::before { background: var(--amber-bg); }
   #page-more section:nth-of-type(4) h2::before { background: var(--grey-pill); }
   #page-more section:nth-of-type(5) h2::before { background: var(--green-soft); }
+
+
+  /* ---------- Light-mode parity: same depth and colour as dark ---------- */
+  /* 1. Background wash: stronger in light so it reads as intentional */
+  body {
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(106, 80, 214, 0.13), transparent 60%),
+      radial-gradient(90% 40% at 90% 8%, rgba(23, 122, 75, 0.05), transparent 55%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+
+  /* 2. Today hero: same gradient works in light; strengthen the glows */
+  .panel-dark {
+    background:
+      radial-gradient(80% 120% at 85% -20%, rgba(166, 147, 245, 0.30), transparent 55%),
+      radial-gradient(45% 70% at 12% 110%, rgba(106, 80, 214, 0.40), transparent 60%),
+      linear-gradient(135deg, #191c56 0%, #2b2470 55%, #1c1a52 100%);
+  }
+  /* colour-coded figures readable on the indigo hero in BOTH modes (already fixed colours) */
+
+  /* 3. Cards: light mode gets slightly deeper shadow so edges read */
+  .panel { box-shadow: 0 6px 20px rgba(20, 16, 40, 0.09); }
+  [data-theme="dark"] .panel { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.30); }
+
+  /* 4. Money tiles in light: tints stay soft but gain a border + deeper number colours */
+  .fin-item.tint-in { border: 1px solid rgba(23, 122, 75, 0.25); }
+  .fin-item.tint-in .fin-num { color: #116335; }
+  .fin-item.tint-out { border: 1px solid rgba(185, 58, 58, 0.22); }
+  .fin-item.tint-out .fin-num { color: #9E2F2F; }
+  .fin-item.tint-neutral .fin-num { color: #fff; }
+
+  /* 5. Product tiles: light tints a touch stronger than before */
+  .tile { box-shadow: 0 3px 12px rgba(20, 16, 40, 0.07); }
+  .tile:nth-child(3n+1) { background: #E9E4FC; }
+  .tile:nth-child(3n+2) { background: #DFF2E7; }
+  .tile .tprice { color: #3F3F46; }
+  [data-theme="dark"] .tile:nth-child(3n+1) { background: var(--purple-soft); }
+  [data-theme="dark"] .tile:nth-child(3n+2) { background: var(--green-soft); }
+  [data-theme="dark"] .tile .tprice { color: var(--body); }
+
+  /* 6. Active tab pill in light: visible tint */
+  .tab-link[aria-current="page"]::before { background: #E9E4FC; }
+  [data-theme="dark"] .tab-link[aria-current="page"]::before { background: rgba(166,147,245,0.18); }
+
+  /* 7. Order edge markers: stronger in light */
+  .order-card:has(.tag.unpaid) { border-left-color: #B07818; }
+  .order-card:has(.tag.paid) { border-left-color: #177A4B; }
+  [data-theme="dark"] .order-card:has(.tag.unpaid) { border-left-color: var(--amber-text); }
+  [data-theme="dark"] .order-card:has(.tag.paid) { border-left-color: var(--green); }
+
+  /* 8. Floating chip / prep progress: light background with border */
+  .prep-progress-text { background: #fff; border: 1px solid var(--line); color: var(--body); }
+  [data-theme="dark"] .prep-progress-text { background: var(--grey-pill); border: none; }
+
+  /* 9. Success card: light gets a deeper green border */
+  .success-card { border: 1px solid rgba(23, 122, 75, 0.30); }
+
+  /* 10. Buttons: gradient works on light; add the glow */
+  .btn-primary, .btn-navy { box-shadow: 0 4px 16px rgba(106, 80, 214, 0.30); }
+
+  /* 11. Nav pill in light: blurred like dark */
+  @media (max-width: 899px) {
+    .tabbar {
+      background: color-mix(in srgb, #FFFFFF 84%, transparent);
+      border: 1px solid var(--line);
+    }
+  }
+
+  /* 12. Hero glow: slightly stronger in light */
+  .hero::before { background: radial-gradient(closest-side, rgba(106, 80, 214, 0.18), transparent); }
 
   /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
