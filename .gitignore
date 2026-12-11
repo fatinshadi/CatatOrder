@@ -1,0 +1,10 @@
+# Backup files may contain customer data — never commit them
+*.json
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/
