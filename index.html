@@ -991,16 +991,20 @@
 
   /* ---------- Per-tab richness: give every tab its moment ---------- */
   /* SELL: cart bar becomes the engine — gradient, floating */
-  .cart-bar {
-    border-radius: 18px;
-    margin: 0 12px calc(10px + 64px + env(safe-area-inset-bottom));
-    border: 1px solid var(--line);
-    box-shadow: 0 8px 24px rgba(20, 16, 40, 0.16);
-    left: 0; right: 0; bottom: 0;
-    width: auto;
-  }
   @media (max-width: 899px) {
-    .cart-bar { position: fixed; }
+    .cart-bar {
+      position: fixed;
+      border-radius: 18px;
+      margin: 0 12px;
+      bottom: calc(10px + 64px + env(safe-area-inset-bottom));
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(20, 16, 40, 0.16);
+      left: 0; right: 0;
+      width: auto;
+    }
+  }
+  @media (min-width: 900px) {
+    .cart-bar { border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(20, 16, 40, 0.16); }
   }
   .cart-summary { font-size: 1rem; }
   /* customer cluster: tinted header accent */
