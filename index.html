@@ -910,7 +910,7 @@
       <a href="https://www.linkedin.com/in/fatin-shadi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" data-i18n-aria="footer.li" id="liLink">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
       </a>
-      <button id="sourceLink" aria-label="Source code (link to be added)" data-i18n="source.link">Source</button>
+      <button id="sourceLink" aria-label="Open the CatatOrder source code on GitHub" data-i18n="source.link">Source</button>
       <button id="privacyBtn" data-i18n="footer.privacy">Privacy</button>
       <button id="termsBtn" data-i18n="footer.terms">Terms</button>
       <button id="a11yBtn" data-i18n="footer.accessibility">Accessibility</button>
@@ -2842,16 +2842,9 @@
     );
   });
 
-  /* ---------- Source link (placeholder — fill in the repo URL) ---------- */
+  /* ---------- Source link: opens the GitHub repo in a new tab ---------- */
   $("sourceLink").addEventListener("click", function () {
-    showDialog(
-      "<h3>" + t("source.title") + "</h3><p>" + t("source.body") + "</p>",
-      function (root) {
-        root.querySelector(".dialog").insertAdjacentHTML("beforeend",
-          '<div class="actions"><button class="btn btn-primary" id="dlgOk">OK</button></div>');
-        $("dlgOk").onclick = closeDialog;
-      }
-    );
+    window.open("https://github.com/fatinshadi/catatorder", "_blank", "noopener,noreferrer");
   });
 
   /* ---------- Accessibility settings menu (header icon button) ---------- */
