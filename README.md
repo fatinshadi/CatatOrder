@@ -5,12 +5,10 @@ A simple order, receipt and payment tracker for student sellers.
 CatatOrder started as an entry for the ILMUcode Jom Bina hackathon. I missed the submission window, so instead I kept building it — first for my MPU3222 group assignment, then for myself. It is free, open source, and works entirely on your device.
 
 <!-- TODO: add live link here once deployed -->
-**Live link:** _https://catat-order.netlify.app/_
+**Live link:** _placeholder — paste your Netlify link here_
 
 <!-- TODO: add a screenshot here -->
-**Screenshot:** <img width="1300" height="760" alt="catatorder landing page" src="https://github.com/user-attachments/assets/640f7174-4a1e-423f-af85-579572e4a807" />
-
-**Repository:** [github.com/fatinshadi/CatatOrder](https://github.com/fatinshadi/CatatOrder)
+**Screenshot:** _placeholder — drop a screenshot image here_
 
 ## Features
 
@@ -21,6 +19,7 @@ CatatOrder started as an entry for the ILMUcode Jom Bina hackathon. I missed the
 - Receipts as text, image or PDF, and sharing to WhatsApp, in the language you choose
 - Payment proof attachments (photos and PDFs), compressed and kept on the device
 - Expenses, financial summary and a "What to prepare" list
+- Advanced EOQ calculator with reorder-point guidance for stock planning
 - Copy all records as tab-separated text for Excel or Google Sheets
 - Backup download and safe restore (with a safety copy before restoring)
 - Accessibility menu (reduce motion, larger text, high contrast, dark mode)
