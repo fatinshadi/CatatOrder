@@ -449,6 +449,31 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* ---------- Financial summary ---------- */
+  .fin-grid { display: flex; gap: 36px; flex-wrap: wrap; }
+  .fin-num { font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+  .fin-lbl { font-size: 0.8125rem; color: var(--muted); margin-top: 2px; }
+  .fin-cat-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .fin-cat-row:last-child { border-bottom: none; }
+  .fin-cat-pill { background: var(--grey-pill); color: var(--body); border-radius: 999px; padding: 5px 14px; font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .fin-profit-pos { color: var(--green); }
+  .fin-profit-neg { color: var(--danger); }
+
+  /* select fields match the text inputs */
+  select {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--text);
+    height: 48px;
+    box-sizing: border-box;
+  }
+  select:focus { outline: 2px solid var(--purple); border-color: var(--purple); }
+
   /* ---------- Footer wordmark ---------- */
   .footer { padding: 60px 0 40px; text-align: center; overflow: hidden; }
   .wordmark {
@@ -783,6 +808,53 @@
       <div id="prepList"></div>
     </section>
 
+    <!-- Expenses -->
+    <section class="panel panel-lav reveal" aria-labelledby="expHeading">
+      <h2 id="expHeading" data-i18n="exp.heading">Expenses</h2>
+      <div class="form-card">
+        <p class="form-note" data-i18n="exp.allRequired">All fields are required except the note.</p>
+        <div class="products-row">
+          <div class="field field-name">
+            <label for="expDesc" data-i18n="exp.desc">Description</label>
+            <input type="text" id="expDesc" maxlength="60" placeholder="e.g. Packaging bags" autocomplete="off" aria-required="true">
+          </div>
+          <div class="field field-price">
+            <label for="expAmount" data-i18n="exp.amount">Amount (RM)</label>
+            <input type="number" id="expAmount" min="0" max="99999" step="0.01" placeholder="0.00" autocomplete="off" aria-required="true">
+          </div>
+        </div>
+        <div class="products-row" style="margin-top:12px;">
+          <div class="field field-name">
+            <label for="expCategory" data-i18n="exp.category">Category</label>
+            <select id="expCategory" aria-required="true"></select>
+          </div>
+          <div class="field field-name">
+            <label for="expChannel" data-i18n="exp.channel">Payment channel</label>
+            <select id="expChannel" aria-required="true"></select>
+          </div>
+        </div>
+        <div class="products-row" style="margin-top:12px;">
+          <div class="field field-name">
+            <label for="expNote" data-i18n="exp.note">Note (optional)</label>
+            <input type="text" id="expNote" maxlength="80" autocomplete="off">
+          </div>
+          <button class="btn btn-primary btn-add-product" id="addExpenseBtn" data-i18n="exp.add">Add expense</button>
+        </div>
+        <div id="expenseList"></div>
+      </div>
+    </section>
+
+    <!-- Financial summary -->
+    <section class="panel panel-white reveal" aria-labelledby="finHeading">
+      <h2 id="finHeading" data-i18n="fin.heading">Financial summary</h2>
+      <div class="fin-grid">
+        <div class="fin-item"><div class="fin-num" id="finRevenue">RM 0.00</div><div class="fin-lbl" data-i18n="fin.revenue">Revenue</div></div>
+        <div class="fin-item"><div class="fin-num" id="finExpenses">RM 0.00</div><div class="fin-lbl" data-i18n="fin.expenses">Expenses</div></div>
+        <div class="fin-item"><div class="fin-num" id="finProfit">RM 0.00</div><div class="fin-lbl" data-i18n="fin.profit">Profit</div></div>
+      </div>
+      <div id="finByCategory"></div>
+    </section>
+
     <!-- Orders -->
     <section class="panel panel-lav reveal" aria-labelledby="ordersHeading">
       <h2 id="ordersHeading" data-i18n="orders.heading">Orders</h2>
@@ -862,6 +934,7 @@
   var LS_THEME = "ob_theme";
   var LS_VERSION = "ob_version";        // data version number
   var LS_TRASH = "ob_trash";            // recently deleted orders
+  var LS_EXPENSES = "ob_expenses";      // business expenses (money out)
   var LS_DRAFT = "ob_draft";            // unfinished new-order form
   var LS_LAST_BACKUP = "ob_last_backup";
   var LS_SINCE_BACKUP = "ob_orders_since_backup";
@@ -928,6 +1001,7 @@
   var products = load(LS_PRODUCTS, []);
   var orders = load(LS_ORDERS, []);
   var trash = load(LS_TRASH, []);
+  var expenses = load(LS_EXPENSES, []);
 
   /* ---------- Data version + migration ---------- */
   function migrate() {
@@ -1048,6 +1122,38 @@
       "order.draftRestored": "Unfinished order restored.",
       "prep.heading": "What to prepare",
       "prep.empty": "Nothing to prepare yet. Quantities appear once you save orders.",
+      "exp.heading": "Expenses",
+      "exp.allRequired": "All fields are required except the note.",
+      "exp.desc": "Description",
+      "exp.descPlaceholder": "e.g. Packaging bags",
+      "exp.amount": "Amount (RM)",
+      "exp.category": "Category",
+      "exp.channel": "Payment channel",
+      "exp.note": "Note (optional)",
+      "exp.add": "Add expense",
+      "exp.added": "Expense added",
+      "exp.err": "Please enter a description and an amount.",
+      "exp.empty": "No expenses yet. Track what you spend on the business here.",
+      "exp.remove": "Remove",
+      "exp.removedToast": "Expense deleted.",
+      "exp.cat.materials": "Materials / stock",
+      "exp.cat.packaging": "Packaging",
+      "exp.cat.transport": "Transport / delivery",
+      "exp.cat.ads": "Advertising",
+      "exp.cat.equipment": "Equipment",
+      "exp.cat.other": "Other",
+      "exp.channel.cash": "Cash",
+      "exp.channel.online": "Online transfer",
+      "exp.channel.card": "Card",
+      "exp.channel.ewallet": "e-Wallet",
+      "exp.channel.other": "Other",
+      "fin.heading": "Financial summary",
+      "fin.revenue": "Revenue",
+      "fin.expenses": "Expenses",
+      "fin.profit": "Profit",
+      "fin.byCategory": "Expenses by category",
+      "fin.byCategory.empty": "Expense categories appear once you add expenses.",
+      "fin.received": "{n} of {total} paid",
       "orders.heading": "Orders",
       "orders.empty": "No orders yet. Save your first one above.",
       "orders.tag.paid": "Paid",
@@ -1127,6 +1233,11 @@
       "excel.col.total": "Total",
       "excel.col.paid": "Paid",
       "excel.col.unpaid": "Unpaid",
+      "excel.col.type": "Type",
+      "excel.col.category": "Category",
+      "excel.col.channel": "Channel",
+      "excel.type.sale": "Sale",
+      "excel.type.expense": "Expense",
       "backup.heading": "Backup",
       "backup.download": "Download backup",
       "backup.restore": "Restore backup",
@@ -2244,19 +2355,41 @@
   }
 
   $("copyExcelBtn").addEventListener("click", function () {
-    if (!orders.length) {
+    if (!orders.length && !expenses.length) {
       toast(t("excel.noneToast"));
       return;
     }
-    var rows = [[t("excel.col.no"), t("excel.col.date"), t("excel.col.customer"), t("excel.col.items"), t("excel.col.total"), t("excel.col.paid")]];
+    var rows = [[
+      t("excel.col.type"), t("excel.col.no"), t("excel.col.date"), t("excel.col.customer"),
+      t("excel.col.items"), t("excel.col.category"), t("excel.col.channel"),
+      t("excel.col.total"), t("excel.col.paid")
+    ]];
+    // sales (money in)
     orders.slice().reverse().forEach(function (o) {
       rows.push([
+        t("excel.type.sale"),
         o.no,
         o.date,
         o.customer,
         o.items.map(function (it) { return it.name + " x" + it.qty; }).join(", "),
+        "",
+        "",
         o.total.toFixed(2),
         o.paid ? t("excel.col.paid") : t("excel.col.unpaid")
+      ]);
+    });
+    // expenses (money out)
+    expenses.slice().reverse().forEach(function (e) {
+      rows.push([
+        t("excel.type.expense"),
+        "",
+        e.date,
+        "",
+        e.desc,
+        t("exp.cat." + (EXP_CATEGORIES.indexOf(e.category) !== -1 ? e.category : "other")),
+        t("exp.channel." + (EXP_CHANNELS.indexOf(e.channel) !== -1 ? e.channel : "other")),
+        "-" + e.amount.toFixed(2),
+        t("excel.col.paid")
       ]);
     });
     var tsv = rows.map(function (r) { return r.join("\t"); }).join("\n");
@@ -2354,6 +2487,122 @@
     }).join("");
   }
 
+  /* ---------- Expenses ---------- */
+  var EXP_CATEGORIES = ["materials", "packaging", "transport", "ads", "equipment", "other"];
+  var EXP_CHANNELS = ["cash", "online", "card", "ewallet", "other"];
+
+  function fillExpenseSelects() {
+    var cat = $("expCategory");
+    var ch = $("expChannel");
+    cat.innerHTML = EXP_CATEGORIES.map(function (c) {
+      return '<option value="' + c + '">' + t("exp.cat." + c) + "</option>";
+    }).join("");
+    ch.innerHTML = EXP_CHANNELS.map(function (c) {
+      return '<option value="' + c + '">' + t("exp.channel." + c) + "</option>";
+    }).join("");
+  }
+
+  function addExpense() {
+    var desc = $("expDesc").value.trim().slice(0, 60);
+    var amount = parseFloat($("expAmount").value);
+    if (!desc || isNaN(amount) || amount <= 0) {
+      toast(t("exp.err"));
+      return;
+    }
+    amount = Math.round(Math.min(99999, amount) * 100) / 100;
+    expenses.unshift({
+      id: Date.now(),
+      desc: desc,
+      amount: amount,
+      category: $("expCategory").value,
+      channel: $("expChannel").value,
+      note: $("expNote").value.trim().slice(0, 80),
+      date: todayStr()
+    });
+    if (safeSave(LS_EXPENSES, expenses)) toast(t("exp.added"));
+    $("expDesc").value = "";
+    $("expAmount").value = "";
+    $("expNote").value = "";
+    renderExpenses();
+    renderFin();
+  }
+
+  function deleteExpense(id) {
+    var e = expenses.find(function (x) { return x.id === id; });
+    expenses = expenses.filter(function (x) { return x.id !== id; });
+    if (safeSave(LS_EXPENSES, expenses)) {
+      renderExpenses();
+      renderFin();
+      toast(t("exp.removedToast"), { label: t("del.undo"), fn: function () {
+        expenses.unshift(e);
+        safeSave(LS_EXPENSES, expenses);
+        renderExpenses();
+        renderFin();
+      } }, 10000);
+    }
+  }
+
+  function renderExpenses() {
+    var el = $("expenseList");
+    if (!expenses.length) {
+      el.innerHTML = '<div class="empty">' + t("exp.empty") + "</div>";
+      return;
+    }
+    el.innerHTML = expenses.map(function (e) {
+      var cat = t("exp.cat." + (EXP_CATEGORIES.indexOf(e.category) !== -1 ? e.category : "other"));
+      var ch = t("exp.channel." + (EXP_CHANNELS.indexOf(e.channel) !== -1 ? e.channel : "other"));
+      return '<div class="product-item">' +
+        '<div style="flex:1;min-width:0;">' +
+          '<div class="pname">' + esc(e.desc) + "</div>" +
+          '<div class="order-date">' + esc(cat) + " · " + esc(ch) + " · " + fmtDate(e.date) +
+            (e.note ? " · " + esc(e.note) : "") + "</div>" +
+        "</div>" +
+        '<span class="pprice">−' + rm(e.amount) + "</span>" +
+        '<button class="btn-text-danger" data-expdel="' + e.id + '" aria-label="' + esc(t("orders.delete.aria", { no: e.desc, name: cat })) + '">' + t("exp.remove") + "</button>" +
+        "</div>";
+    }).join("");
+    el.querySelectorAll("[data-expdel]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        deleteExpense(Number(btn.getAttribute("data-expdel")));
+      });
+    });
+  }
+
+  function renderFin() {
+    var revenue = 0;
+    orders.forEach(function (o) { revenue += o.total; });
+    var spent = 0;
+    var byCat = {};
+    expenses.forEach(function (e) {
+      spent += e.amount;
+      byCat[e.category] = (byCat[e.category] || 0) + e.amount;
+    });
+    var profit = revenue - spent;
+    $("finRevenue").textContent = rm(revenue);
+    $("finExpenses").textContent = rm(spent);
+    var profitEl = $("finProfit");
+    profitEl.textContent = rm(profit);
+    profitEl.classList.toggle("fin-profit-pos", profit >= 0);
+    profitEl.classList.toggle("fin-profit-neg", profit < 0);
+    var el = $("finByCategory");
+    var names = Object.keys(byCat);
+    if (!names.length) {
+      el.innerHTML = '<p class="small-note">' + t("fin.byCategory.empty") + "</p>";
+      return;
+    }
+    names.sort(function (a, b) { return byCat[b] - byCat[a]; });
+    el.innerHTML = '<h3 style="margin:18px 0 4px;font-size:1rem;">' + t("fin.byCategory") + "</h3>" +
+      names.map(function (n) {
+        var label = t("exp.cat." + (EXP_CATEGORIES.indexOf(n) !== -1 ? n : "other"));
+        return '<div class="fin-cat-row"><span>' + esc(label) + '</span><span class="fin-cat-pill">−' + rm(byCat[n]) + "</span></div>";
+      }).join("");
+  }
+
+  $("addExpenseBtn").addEventListener("click", addExpense);
+  $("expAmount").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") addExpense();
+  });
+
   /* ---------- Backup ---------- */
   function buildBackupData() {
     return attAll().then(function (all) {
@@ -2363,6 +2612,7 @@
         exported: new Date().toISOString(),
         orders: orders,
         trash: trash,
+        expenses: expenses,
         attachments: all
       };
     });
@@ -2455,13 +2705,16 @@
                 savedAt: new Date().toISOString(),
                 products: products,
                 orders: orders,
-                trash: trash
+                trash: trash,
+                expenses: expenses
               }));
             } catch (e) {}
             orders = data.orders;
             trash = Array.isArray(data.trash) ? data.trash : [];
+            expenses = Array.isArray(data.expenses) ? data.expenses : [];
             safeSave(LS_ORDERS, orders);
             safeSave(LS_TRASH, trash);
+            safeSave(LS_EXPENSES, expenses);
             nextOrderNo = orders.concat(trash.map(function (e) { return e.order; }))
               .reduce(function (m, o) { return Math.max(m, o.no); }, 0) + 1;
             attClear().then(function () {
@@ -2509,9 +2762,11 @@
           orders = safety.orders;
           products = safety.products || products;
           trash = Array.isArray(safety.trash) ? safety.trash : [];
+          expenses = Array.isArray(safety.expenses) ? safety.expenses : [];
           safeSave(LS_ORDERS, orders);
           safeSave(LS_PRODUCTS, products);
           safeSave(LS_TRASH, trash);
+          safeSave(LS_EXPENSES, expenses);
           nextOrderNo = orders.concat(trash.map(function (e) { return e.order; }))
             .reduce(function (m, o) { return Math.max(m, o.no); }, 0) + 1;
           try { localStorage.removeItem(LS_SAFETY); } catch (e) {}
@@ -2540,10 +2795,12 @@
           orders = [];
           products = [];
           trash = [];
+          expenses = [];
           nextOrderNo = 1;
           safeSave(LS_ORDERS, orders);
           safeSave(LS_PRODUCTS, products);
           safeSave(LS_TRASH, trash);
+          safeSave(LS_EXPENSES, expenses);
           clearDraft();
           attClear().then(function () {
             renderAll();
@@ -2755,11 +3012,14 @@
   }
 
   function renderAll() {
+    fillExpenseSelects();
     renderProducts();
     renderQty();
     renderOrders();
     renderTrash();
     renderPrep();
+    renderExpenses();
+    renderFin();
     renderDash();
     renderSettings();
     updateTotal();
