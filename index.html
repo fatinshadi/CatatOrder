@@ -787,6 +787,165 @@
   .order-meta-cluster .products-row { margin-top: 10px; }
   .order-meta-cluster .checkbox-line { margin-top: 12px; }
 
+
+  /* ---------- Visual richness layer (inspired by fintech shots; own implementation) ---------- */
+  /* Tinted background: neutral base + faint indigo radial wash */
+  body {
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(106, 80, 214, 0.08), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  [data-theme="dark"] body {
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(106, 80, 214, 0.16), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+
+  /* Cards: soft shadow + 20px radius */
+  .panel {
+    border-radius: 20px;
+    box-shadow: 0 4px 16px rgba(20, 16, 40, 0.06);
+    border: 1px solid var(--line);
+  }
+  [data-theme="dark"] .panel { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.30); }
+
+  /* Today hero panel: deep gradient + radial glow, huge stat numbers */
+  .panel-dark {
+    background:
+      radial-gradient(80% 120% at 85% -20%, rgba(166, 147, 245, 0.25), transparent 55%),
+      linear-gradient(135deg, #191c56 0%, #2b2470 55%, #1c1a52 100%);
+    border: none;
+    box-shadow: 0 10px 30px rgba(24, 20, 80, 0.35);
+    position: relative;
+    overflow: hidden;
+  }
+  .panel-dark::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(45% 70% at 12% 110%, rgba(106, 80, 214, 0.35), transparent 60%);
+    pointer-events: none;
+  }
+  .dash-item .num { font-size: clamp(1.75rem, 7vw, 2.5rem); }
+  .dash-item .lbl { letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.6875rem; color: rgba(255,255,255,.72); }
+
+  /* Tinted stat tiles on Money (semantics via tint, text contrast untouched) */
+  .fin-item.tint-in { background: var(--green-soft); border-radius: 16px; padding: 12px 16px; }
+  .fin-item.tint-out { background: rgba(185, 58, 58, 0.08); border-radius: 16px; padding: 12px 16px; }
+  [data-theme="dark"] .fin-item.tint-out { background: rgba(240, 142, 142, 0.08); }
+  .fin-item.tint-neutral { background: var(--grey-pill); border-radius: 16px; padding: 12px 16px; }
+
+  /* Floating chips: small pills that sit on card edges */
+  .float-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    border-radius: 999px; padding: 4px 12px;
+    font-size: 0.75rem; font-weight: 700;
+    box-shadow: 0 2px 8px rgba(20, 16, 40, 0.12);
+  }
+
+  /* Product tiles: per-tile tint rotation + bolder price */
+  .tile { background: var(--grey-pill); border: none; box-shadow: 0 2px 10px rgba(20, 16, 40, 0.05); }
+  .tile:nth-child(3n+1) { background: var(--purple-soft); }
+  .tile:nth-child(3n+2) { background: var(--green-soft); }
+  .tile .tprice { font-weight: 600; color: var(--body); }
+
+  /* Primary buttons: gradient + glow */
+  .btn-primary, .btn-navy {
+    background: linear-gradient(135deg, #6A50D6 0%, #14196B 100%);
+    box-shadow: 0 4px 14px rgba(106, 80, 214, 0.35);
+  }
+  [data-theme="dark"] .btn-primary, [data-theme="dark"] .btn-navy {
+    background: linear-gradient(135deg, #A693F5 0%, #6A50D6 100%);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(166, 147, 245, 0.25);
+  }
+
+  /* Sticky bars and dialogs get a touch more depth */
+  .cart-bar, .dialog { box-shadow: 0 8px 30px rgba(20, 16, 40, 0.14); }
+  [data-theme="dark"] .cart-bar, [data-theme="dark"] .dialog { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45); }
+
+  /* Gentle hover lift on interactive cards (off under reduce motion) */
+  .tile-tap:hover { box-shadow: 0 6px 18px rgba(20, 16, 40, 0.10); }
+  @media (prefers-reduced-motion: no-preference) {
+    .tile, .order-card { transition: transform .15s ease, box-shadow .15s ease; }
+    .tile:hover, .order-card:hover { transform: translateY(-1px); }
+  }
+  html[data-reduce-motion] .tile, html[data-reduce-motion] .order-card { transition: none !important; transform: none !important; }
+
+
+  /* ---------- Final polish: hero, floating nav, rhythm ---------- */
+  /* 1. Hero: big arrival moment — larger name, glow, generous space */
+  .hero { padding: 44px 20px 12px; }
+  .hero h1 { font-size: clamp(2rem, 9vw, 3rem); letter-spacing: -1.5px; }
+  .hero p { font-size: 0.9375rem; color: var(--body); margin-top: 8px; }
+  .hero::before {
+    content: "";
+    position: absolute; left: 50%; top: 26px;
+    width: min(420px, 86vw); height: 220px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(106, 80, 214, 0.14), transparent);
+    pointer-events: none;
+  }
+  [data-theme="dark"] .hero::before {
+    background: radial-gradient(closest-side, rgba(166, 147, 245, 0.20), transparent);
+  }
+  .hero { position: relative; }
+
+  /* 2. Floating pill nav (phone): detached, blurred, rounded */
+  @media (max-width: 899px) {
+    .tabbar {
+      left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(20, 16, 40, 0.18);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 6px 10px calc(6px + env(safe-area-inset-bottom) * 0.3);
+    }
+    [data-theme="dark"] .tabbar { background: color-mix(in srgb, #121118 86%, transparent); }
+    body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  }
+  /* active tab gets a soft pill background */
+  .tab-link[aria-current="page"] { position: relative; }
+  .tab-link[aria-current="page"]::before {
+    content: "";
+    position: absolute; inset: 2px 6px;
+    border-radius: 12px;
+    background: var(--purple-soft);
+    z-index: -1;
+  }
+  .tab-link { z-index: 0; border-radius: 14px; }
+  [data-theme="dark"] .tab-link[aria-current="page"]::before { background: rgba(166,147,245,0.18); }
+
+  /* 3. Today hero: stat numbers get colour-coded accents and zero-state warmth */
+  .dash-item .num { text-shadow: 0 2px 12px rgba(0,0,0,0.18); }
+  .dash-item .lbl { margin-top: 6px; }
+  #dashToCollect { color: #F5C97B; }
+  #dashSalesToday { color: #9BE8C0; }
+
+  /* 4. Card rhythm: first panel of each page gets a touch more presence */
+  .tab-page > .panel:first-of-type, .tab-page > section:first-of-type { margin-top: 20px; }
+
+  /* 5. Section headings: small overline style for hierarchy between cards */
+  h2 { letter-spacing: -0.2px; }
+  .panel-dark h2 { font-size: 1.375rem; }
+
+  /* 6. Buttons: refine radius + letter spacing */
+  .btn { letter-spacing: 0.01em; }
+
+  /* 7. order-card hover depth already added; give compact rows a check-circle affordance */
+  .order-compact::after {
+    content: "›";
+    font-size: 1.4rem; font-weight: 700; color: var(--muted);
+    margin-left: 6px; flex-shrink: 0;
+  }
+  .order-compact[aria-expanded="true"]::after { transform: rotate(90deg); color: var(--purple); }
+
+  /* 8. money figures in compact rows: keep type alignment tight */
+  .order-compact-right .order-total { font-weight: 700; }
+
   /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -1050,9 +1209,9 @@
         <button class="filter-chip" data-period="all" aria-pressed="true" data-i18n="fin.period.all">All</button>
       </div>
       <div class="fin-grid">
-        <div class="fin-item"><div class="fin-num" id="finRevenue">RM 0.00</div><div class="fin-lbl" data-i18n="fin.in">Money in</div></div>
-        <div class="fin-item"><div class="fin-num" id="finExpenses">RM 0.00</div><div class="fin-lbl" data-i18n="fin.out">Money out</div></div>
-        <div class="fin-item"><div class="fin-num" id="finProfit">RM 0.00</div><div class="fin-lbl" data-i18n="fin.profit">Profit</div></div>
+        <div class="fin-item tint-in"><div class="fin-num" id="finRevenue">RM 0.00</div><div class="fin-lbl" data-i18n="fin.in">Money in</div></div>
+        <div class="fin-item tint-out"><div class="fin-num" id="finExpenses">RM 0.00</div><div class="fin-lbl" data-i18n="fin.out">Money out</div></div>
+        <div class="fin-item tint-neutral"><div class="fin-num" id="finProfit">RM 0.00</div><div class="fin-lbl" data-i18n="fin.profit">Profit</div></div>
       </div>
       <div class="fin-bar" id="finBar" role="img" aria-label="Money in and money out comparison">
         <div class="fin-bar-row"><span class="fin-bar-lbl" data-i18n="fin.in">Money in</span><div class="fin-bar-track"><div class="fin-bar-in" id="finBarIn"></div></div></div>
@@ -3300,7 +3459,7 @@
     prog.hidden = false;
     prog.innerHTML = '<div class="prep-progress-bar"><div class="prep-progress-fill" style="width:' +
       Math.round(100 * doneCount / names.length) + '%"></div></div>' +
-      '<span class="prep-progress-text">' + t("prep.progress", { done: doneCount, total: names.length }) + "</span>";
+      '<span class="prep-progress-text float-chip" style="background: var(--grey-pill); color: var(--body);">' + t("prep.progress", { done: doneCount, total: names.length }) + "</span>";
     el.innerHTML = names.map(function (n) {
       return '<label class="prep-check-row' + (prepChecked[n] ? " checked" : "") + '">' +
         '<input type="checkbox" data-prepcheck="' + esc(n) + '"' + (prepChecked[n] ? " checked" : "") +
